@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "law_title": "Code de la route",
+    "version_note": "Loi n°2013-011 du 07 juin 2013 — actuellement en vigueur au Togo",
+    "source_url": "https://legaltech-miabeloya.com/public/res/Code-de-la-route.pdf",
+    "checksum_sha256": "2149a3966a04cf1514f07fbefa0caa0f362869e27d49dbdab980237d9a8a1bc3",
+    "articles_extracted": 30,
+    "articles_expected_approx": 29,
+    "highest_article_number": 30,
+    "missing_article_numbers": [],
+    "extraction_warnings": []
+  },
+  "sourceId": "code_route",
+  "title": "Code de la route",
+  "shortTitle": "Code de la route (2013, intégral)",
+  "subtitle": "Loi n°2013-011 du 07 juin 2013",
+  "provenance": "Source : document de séance de l'Assemblée nationale togolaise (legaltech-miabeloya.com, lien transmis directement par l'utilisateur) — texte adopté en séance plénière le 04 juin 2013, signé par le Président de l'Assemblée nationale (El Hadj Abass BONFOH), 3 jours avant sa promulgation sous le numéro Loi n°2013-011 du 07/06/2013 annoncé par l'inventaire du projet. PDF généré par Microsoft Word, pas un scan, 13 pages. Hiérarchie à 2 niveaux (Chapitre > Section, 5 Chapitres), correspondant directement aux champs natifs chapitre/section de corpus.js. Extraction INTÉGRALE du document (30 articles, de l'Article premier à l'Article 30, couverture complète sans trou ni doublon). Empreinte SHA-256 du PDF source : 2149a3966a04cf1514f07fbefa0caa0f362869e27d49dbdab980237d9a8a1bc3",
+  "sections": [
+    {
+      "id": "route-s0",
+      "label": "Chapitre PREMIER - DISPOSITIONS GENERALES",
+      "available": true,
+      "articles": [
+        {
+          "num": "1",
+          "content": "Les dispositions du présent code sont applicables à tous les véhicules et engins immatriculés sur le territoire de la République Togolaise, aux conducteurs et passagers qui y circulent ainsi qu’à tous les usagers de la route, quelle que soit leur nationalité. Elles s’appliquent également aux conducteurs, passagers et véhicules étrangers circulant sous la juridiction d’un Etat membre de l’Union Economique et Monétaire Ouest Africaine (UEMOA) et de la Communauté Economique des Etats de l’Afrique de l’Ouest (CEDEAO), conformément aux accords de réciprocité passés entre les Etats membres de l’Union ou de la Communauté et des Etats tiers en application des conventions internationales. Ces dispositions régissent l’usage des voies routières ouvertes à la circulation. Sont exclus du périmètre d’application du présent code, les chemins de fer et les tramways dans la mesure où ils circulent sur une voie propre.",
+          "needsReview": false,
+          "chapitre": "Chapitre PREMIER - DISPOSITIONS GENERALES",
+          "section": null
+        },
+        {
+          "num": "2",
+          "content": "Aux termes des dispositions du présent code, on entend par : accotements : bandes de terrains aménagées longeant chaque côté de la chaussée et servant spécialement à la circulation des piétons, des animaux et au stationnement des véhicules ; agglomération : tout groupement d’immeubles bâtis, rapprochés sinon contigus, bordant l’un ou l’autre côté de la route et donnant l’aspect d’une rue. Lorsqu’une agglomération est nommément désignée par des signaux de localisation, ses limites s’étendent à toutes les portions de routes incluses entre ces signaux ; analyseur de gaz d’échappement : appareil qui utilise une technologie d’analyse de gaz permettant de fournir des données quantitatives et qualitatives sur les gaz d’échappement d’un moteur avec une fiabilité et une précision acceptables au moins pour le monoxyde de carbone (CO), les hydrocarbures (HC) et le dioxyde de carbone (CO2) ; autoroute : route comportant au moins deux (2) chaussées à sens unique séparées par un terre-plein central, conçues pour une circulation automobile rapide et sûre, aux accès spécialement aménagés et sans croisement à niveau ; carburant : substance qui est brûlée dans le moteur du véhicule et qui sert de source d’énergie pour le propulser ; charge maximum ou charge utile : poids du chargement vérifié par le service ayant délivré le procès-verbal de réception du véhicule ou du type de véhicule correspondant ; chaussée : partie centrale de la route spécialement préparée pour la circulation des véhicules. Elle est généralement goudronnée, empierrée, en terre ou en latérite ; chemin privé : tout chemin de statut privé non-ouvert à la circulation routière quel qu’en soit le propriétaire ; conducteur : toute personne qui assure la direction constante d’un véhicule, d’un cycle, d’un animal ou d’un troupeau et qui doit en avoir la complète maîtrise ; contrôle des émissions de gaz : détermination des niveaux et concentrations des gaz d’échappement d’un véhicule à moteur ; cycle : tout véhicule à deux (2), trois (3) ou quatre (4) roues non pourvu de moteur ; cyclomoteur : tout véhicule à deux (2) roues pourvu d’un moteur dont la cylindrée ne dépasse pas 50 cm3 ; engin : machine mobile qui permet de déplacer des personnes ou des charges d’un point à l’autre ; ensemble de véhicules : ensemble formé par un véhicule tracteur et une ou plusieurs remorques attelées à ce véhicule ; gaz d’échappement : toutes substances émises dans l’atmosphère par le tuyau d’un véhicule à moteur ; intersection : lieu de jonction de deux (2) ou plusieurs chaussées quels que soient le lieu ou les angles des axes de ces chaussées ; motocycle : tout véhicule à deux (2) roues pourvu d’un moteur d’une cylindrée supérieure à 125 cm3 ; opacité : degré par lequel les gaz d’échappement d’un véhicule à moteur diesel obstruent la transmission de la lumière visible ; patrimoine routier : ensemble des infrastructures routières composées de la chaussée, des trottoirs, des accotements, des canalisations, des panneaux de signalisation, des feux tricolores, etc. partie droite : partie de la chaussée qui se trouve du côté droit du conducteur dans son sens de circulation ; partie gauche : partie de la chaussée qui se trouve du côté gauche du conducteur dans son sens de circulation ; piste : route dont l’aménagement n’est pas achevé ; elle peut ne comprendre qu’une chaussée irrégulièrement entretenue ; poids à vide : poids du véhicule en ordre de marche, réservoirs d’eau et carburant remplis, chargé des roues et pneus de rechange ainsi que de l’outillage courant normalement livré avec le véhicule ; poids en charge : poids à vide augmenté de celui du chargement qui comprend le poids du conducteur et du personnel de service, des voyageurs et des marchandises ; poids total autorisé en charge : poids à vide augmenté de la charge maximum ; poids total roulant autorisé : poids maximum du camion et de sa remorque ou du tracteur et de sa semi-remorque en charge ; remorque ou semi-remorque : tout véhicule destiné à être attelé à un véhicule automobile ou à un cycle ; route : voie terrestre aménagée pour permettre la circulation des véhicules à roues ; taxi : voiture affectée au transport public de personnes, comportant outre le siège du conducteur, quatre (4) places assises au maximum, louée individuellement et sans intermédiaire, soit à la distance, soit à la durée ; Taxi-moto : tout vélomoteur affecté au transport public urbain de personnes contre rétribution ; transports privés de marchandises : transports effectués pour ses propres besoins par toute personne physique ou morale, pour déplacer des marchandises ou produits lui appartenant ou faisant l’objet principal de son commerce, de son industrie ou de son exploitation, au moyen de véhicules lui appartenant ou mis à sa disposition exclusive ; transports privés de voyageurs : transports de personnes effectués par tout industriel, commerçant, agriculteur, communauté ou particulier pour son compte exclusif sous la condition que les véhicules utilisés ne transportent que des personnes attachées à son établissement ; transports publics de voyageurs ou de marchandises : services offerts au public, dans un but commercial, pour le transport de voyageurs ou de marchandises, qu’il s’agisse d’entreprises régulières, c'est-à-dire effectuant des transports dans des conditions fixées à l’avance, ou d’entreprises assurant des services occasionnels, c'est-à-dire effectuant des transports à la demande du public ; tricycle ou quadricycle : tout véhicule à trois (3) ou quatre (4) roues dont le poids à vide ne dépasse pas 400 Kilos et pourvu d’un moteur dont la cylindrée est inférieure ou égale à 400 cm3 ; véhicule articulé : tout véhicule automobile suivi d’une remorque sans essieu avant, accouplée de telle manière qu’une partie appréciable du poids de la remorque et de son chargement soit supportée par le véhicule tracteur. Une telle remorque est dénommée semi-remorque ; véhicule automobile : tout véhicule pourvu d’un moteur lui permettant de se déplacer sur la route par ses propres moyens et servant normalement au transport de personnes ou de marchandises ; véhicule terrestre à moteur : véhicule doté d’un moteur destiné à le mouvoir sur le sol et capable de transporter des personnes ou des charges. vélomoteur : tout véhicule à deux (2) roues pourvu d’un moteur dont la cylindrée est supérieure à 50 cm3 et ne dépassant pas 125 cm3 ; voie : partie de la chaussée ayant une largeur suffisante pour assurer la circulation d’une file de véhicules.",
+          "needsReview": false,
+          "chapitre": "Chapitre PREMIER - DISPOSITIONS GENERALES",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "route-s1",
+      "label": "Chapitre II - CONSTATATION DES INFRACTIONS",
+      "available": true,
+      "articles": [
+        {
+          "num": "3",
+          "content": "Les officiers et les agents de police judiciaire sont compétents, conformément aux dispositions du code de procédure pénale, pour rechercher et constater les infractions prévues par le présent code. Sans préjudice de la compétence générale des officiers et des agents de police judiciaire visée à l’alinéa 1, ont compétence pour constater par procès-verbal les contraventions prévues dans les textes d’application, dans la mesure où elles se rattachent à la sécurité et à la circulation routières : - les agents de la gendarmerie ; - les agents de police verbalisateurs ; - les agents assermentés du ministère chargé des transports.",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 1ère - Recherche et constatation des infractions pénales"
+        },
+        {
+          "num": "4",
+          "content": "Les agents chargés de constater les infractions doivent être munis des insignes apparents et extérieurs prouvant leur qualité",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 1ère - Recherche et constatation des infractions pénales"
+        },
+        {
+          "num": "5",
+          "content": "Le conducteur d'un véhicule est responsable pénalement des infractions commises par lui dans la conduite du véhicule. Toutefois, lorsque le conducteur a agi en qualité de préposé, le tribunal pourra, compte tenu des circonstances de fait et des conditions de travail de l'intéressé, décider que le paiement des amendes de police prononcées en vertu du présent code soit, en totalité ou en partie, à la charge du commettant.",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 2 - Responsabilité pénale et civile"
+        },
+        {
+          "num": "6",
+          "content": "Est puni des mêmes peines prévues à l’article 10, quiconque se sera substitué au conducteur d’un véhicule qui vient de causer ou d’occasionner un accident.",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 2 - Responsabilité pénale et civile"
+        },
+        {
+          "num": "7",
+          "content": "Par dérogation aux dispositions de l'article 5, le titulaire du certificat d'immatriculation du véhicule est responsable pécuniairement des infractions à la réglementation sur le stationnement des véhicules ou sur l'acquittement des péages pour lesquelles seule une peine d'amende est encourue, à moins qu'il n'établisse l'existence d'un événement de force majeure ou qu'il ne fournisse des renseignements permettant d'identifier l'auteur véritable de l'infraction. Dans le cas où le véhicule était loué à un tiers, cette responsabilité pèse, avec les mêmes réserves, sur le locataire. Lorsque le certificat d'immatriculation du véhicule est établi au nom d'une personne morale, la responsabilité pécuniaire prévue à l’alinéa 1 incombe, sous les mêmes réserves, au représentant légal de cette personne morale.",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 2 - Responsabilité pénale et civile"
+        },
+        {
+          "num": "8",
+          "content": "Outre les dispositions du code des assurances des Etats membres de la conférence internationale des marchés d’assurances (CIMA), les règles relatives à l'indemnisation des victimes d'accidents de la circulation sont fixées par les dispositions du code civil.",
+          "needsReview": false,
+          "chapitre": "Chapitre II - CONSTATATION DES INFRACTIONS",
+          "section": "Section 2 - Responsabilité pénale et civile"
+        }
+      ]
+    },
+    {
+      "id": "route-s2",
+      "label": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+      "available": true,
+      "articles": [
+        {
+          "num": "9",
+          "content": "Le permis de conduire indique la catégorie ou les catégories de véhicules que son titulaire est autorisé à conduire. Les conditions de délivrance, de retrait, de suspension, d’annulation et de renouvellement du permis de conduire sont déterminées par décret en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 1ère - Permis de conduire"
+        },
+        {
+          "num": "10",
+          "content": "Est puni d’une amende de un million (1 000 000) à deux millions (2 000 000) de FCFA et d’un emprisonnement d’un (1) à trois (3) ans ou de l’une de ces deux (2) seulement, toute personne qui aura conduit un véhicule à moteur avec ou sans remorque, sans être titulaire du permis de conduire valable pour la catégorie du véhicule utilisé. Est puni des mêmes peines quiconque aura permis la conduite d’un véhicule par un tiers non titulaire du permis exigé pour la conduite de ce véhicule. Toutefois, les peines prévues à l’alinéa 1 ne sont pas applicables à toute personne justifiant qu’elle apprend à conduire en se conformant à la réglementation en vigueur.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 1ère - Permis de conduire"
+        },
+        {
+          "num": "11",
+          "content": "Est puni des peines prévues à l’alinéa 1 de l’article 14 : - tout conducteur d’un véhicule à moteur affecté au transport public de voyageurs autre que le propriétaire du véhicule qui ne se sera pas pourvu au préalable d’une autorisation écrite de conduire, revêtue d’une signature dûment certifiée établie à son nom par le propriétaire ou du livret de conducteur en cours de validité ; - toute personne qui aura, volontairement ou par négligence, laissé conduire un véhicule à moteur affecté au transport public de voyageurs par un conducteur non autorisé.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 1ère - Permis de conduire"
+        },
+        {
+          "num": "12",
+          "content": "Est punie d’un emprisonnement d’un (1) à deux (2) ans, toute personne qui, au mépris d’une décision administrative prononçant à son encontre la suspension ou l’annulation du permis de conduire, continuera à conduire un véhicule à moteur pour la conduite duquel une telle pièce est nécessaire ou qui, par une fausse déclaration, obtiendra ou tentera d’obtenir un permis. Est punie de la même peine, toute personne qui, malgré une décision administrative prononçant à son égard la suspension ou l’annulation du permis de conduire, refusera de restituer le permis suspendu ou annulé à l’agent de l’autorité chargé de l’exécution de cette décision.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 1ère - Permis de conduire"
+        },
+        {
+          "num": "13",
+          "content": "Les conditions relatives à l’état technique du véhicule sont fixées par décret en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 2 - Conditions relatives à l’état technique du véhicule"
+        },
+        {
+          "num": "14",
+          "content": "Est punie d’une amende de deux cent mille (200 000) à cinq cent mille (500 000) francs CFA et d’un emprisonnement de six (6) mois à deux (2) ans ou de l’une de ces deux (2) peines seulement, quiconque aura sciemment conduit un véhicule dont l’orientation ou l’aménagement des phares, lanternes, feux et dispositifs accessoires d’éclairage aura été volontairement modifié de telle sorte que cet éclairage cesse d’être conforme aux dispositions réglementaires et constitue un danger pour les autres usagers de la route.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 2 - Conditions relatives à l’état technique du véhicule"
+        },
+        {
+          "num": "15",
+          "content": "Est punie des peines prévues à l’article 10, toute personne qui aura volontairement fait usage d’une plaque ou d’une inscription apposée sur un véhicule à moteur ou remorque, enregistré sous un numéro, un nom ou un domicile faux.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 2 - Conditions relatives à l’état technique du véhicule"
+        },
+        {
+          "num": "16",
+          "content": "Est puni d’une amende de un million (1 000 000) à deux millions (2 000 000) de francs CFA et d’un emprisonnement d’un (1) à cinq (5) ans, quiconque aura édifié ou placé, ou tenté d’édifier ou de placer, sur une voie ouverte à la circulation publique, un objet faisant obstacle au passage des véhicules ou qui aura employé ou tenté d’employer un moyen quelconque pour y mettre obstacle, ou aura donné des instructions, moyens ou facilités quelconques à cet effet.",
+          "needsReview": false,
+          "chapitre": "Chapitre III - CONDITIONS D’UTILISATION DES VOIES OUVERTES A LA CIRCULATION PUBLIQUE",
+          "section": "Section 3 - Entraves à l’usage des voies publiques ouvertes à la circulation routière"
+        }
+      ]
+    },
+    {
+      "id": "route-s3",
+      "label": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+      "available": true,
+      "articles": [
+        {
+          "num": "17",
+          "content": "Est puni d’une amende de un million (1 000 000) à un million cinq cent mille (1 500 000) francs CFA d’amende et d’un emprisonnement d’un (1) à trois (3) ans, tout conducteur dont le véhicule aura causé ou occasionné un accident, qui ne se sera pas arrêté et aura ainsi tenté d’échapper à la responsabilité pénale ou civile qu’il peut encourir.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 1 - Comportement en cas d’accident"
+        },
+        {
+          "num": "18",
+          "content": "Les dispositions relatives aux homicides involontaires commis à l'occasion de la conduite d'un véhicule terrestre à moteur sont fixées par le code pénal.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 1 - Comportement en cas d’accident"
+        },
+        {
+          "num": "19",
+          "content": "Est puni des mêmes peines prévues à l’article 10, tout conducteur d’un véhicule qui aura omis sciemment d’obtempérer à une injonction non équivoque de s’arrêter émanant d’un fonctionnaire ou d’un agent chargé de constater les infractions et muni des insignes extérieurs et apparents de sa qualité ou qui aura refusé de se soumettre à toutes les vérifications prescrites concernant le véhicule ou sa personne.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 2 - Comportement en cas de contrôle routier"
+        },
+        {
+          "num": "20",
+          "content": "Est punie des peines prévues à l’article 10 toute personne qui aura conduit ou tenté de conduire un véhicule alors qu’elle était manifestement en état d’ivresse ou sous l’emprise de stupéfiants.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 3 - Conduite en état d’ivresse ou sous l’effet de stupéfiants"
+        },
+        {
+          "num": "21",
+          "content": "La preuve des faits prévus par l’article 10 pourra être apportée par tout moyen, y compris par vérifications médicales, cliniques et biologiques destinées à déterminer l’existence de drogue ou le taux d’alcool dans l’organisme du présumé délinquant. Dans tous les cas où ces vérifications peuvent être utiles, elles sont également effectuées sur la victime. Les conditions d’application du présent article sont fixées par décret en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 3 - Conduite en état d’ivresse ou sous l’effet de stupéfiants"
+        },
+        {
+          "num": "22",
+          "content": "Le port de la ceinture de sécurité pour les occupants des véhicules et le port du casque pour les usagers des engins à deux (2) roues est obligatoire.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 4 - Obligation de port de ceinture de sécurité et du casque et interdiction de l’usage du téléphone portable et d’autres comportements prohibés"
+        },
+        {
+          "num": "23",
+          "content": "L’usage du téléphone portable par les conducteurs de véhicules et des engins en circulation est interdit.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 4 - Obligation de port de ceinture de sécurité et du casque et interdiction de l’usage du téléphone portable et d’autres comportements prohibés"
+        },
+        {
+          "num": "24",
+          "content": "Des décrets en conseil des ministres précisent les modalités d’application des articles 22 et 23.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 4 - Obligation de port de ceinture de sécurité et du casque et interdiction de l’usage du téléphone portable et d’autres comportements prohibés"
+        },
+        {
+          "num": "25",
+          "content": "Il y a récidive dans tous les cas prévus et selon les modes de preuves déterminés dans le présent code, lorsqu’il a été rendu contre le contrevenant, dans les cinq (5) années précédentes, un premier jugement pour contravention de simple police en application des dispositions du présent code et de ses textes d’application indépendamment du lieu où la première contravention a été commise. Pour la détermination de l’état de récidive, le paiement de l’amende de composition ou de l’amende forfaitaire produit le même effet qu’un premier jugement.",
+          "needsReview": false,
+          "chapitre": "Chapitre IV - COMPORTEMENT DU CONDUCTEUR",
+          "section": "Section 5 - Récidive"
+        }
+      ]
+    },
+    {
+      "id": "route-s4",
+      "label": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+      "available": true,
+      "articles": [
+        {
+          "num": "26",
+          "content": "L'enseignement, à titre onéreux, de la conduite des véhicules à moteur d'une catégorie donnée ainsi que de la sécurité routière est subordonné à la délivrance d'une autorisation administrative. Les conditions de délivrance, de retrait, de suspension et d’annulation de l’autorisation administrative sont déterminées par décret en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+          "section": "Section 1 - Education à la sécurité routière"
+        },
+        {
+          "num": "27",
+          "content": "Sauf le cas de versement d’une amende forfaitaire de police de la circulation, lorsque l’auteur d’une infraction se trouve hors d’état de justifier d’un domicile ou d’un emploi sur le territoire togolais, le véhicule ayant servi à commettre l’infraction pourra être retenu jusqu’au versement à un comptable du trésor public d’une consignation destinée à garantir le paiement des condamnations éventuelles, dont le montant est fixé par le président du tribunal compétent saisi sur simple requête par l’agent ayant constaté l’infraction. Ce dernier statue au bas de la requête dans le délai maximum de cinq (5) jours qui suivent le dépôt de la requête. A défaut de décision dans ce délai ou dès le versement de la consignation, le véhicule sera restitué. Si aucune de ces garanties n’est fournie par l’auteur de l’infraction, le véhicule pourra être mis en fourrière à la charge du propriétaire.",
+          "needsReview": false,
+          "chapitre": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+          "section": "Section 2 - Consignation et mise en fourrière"
+        },
+        {
+          "num": "28",
+          "content": "Les cas et les conditions dans lesquelles pourront être immobilisés, mis en fourrière ou retirés de la circulation les véhicules dont la circulation, le stationnement ou l’abandon compromettrait la sécurité des personnes, la conservation, l’utilisation normale des voies et leurs dépendances, sont fixés par décret en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+          "section": "Section 2 - Consignation et mise en fourrière"
+        },
+        {
+          "num": "29",
+          "content": "Est punie d’une amende de deux cent mille (200 000) à cinq cent mille (500 000) francs CFA en sus de la réparation des dommages causés déterminés par les services compétents, toute personne qui aura, sciemment ou accidentellement, porté atteinte au patrimoine routier.",
+          "needsReview": false,
+          "chapitre": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+          "section": "Section 3 - Dégradation du patrimoine routier national"
+        },
+        {
+          "num": "30",
+          "content": "La présente loi sera exécutée comme loi de l’Etat. Délibéré et adopté le 04 juin 2013 Le Président de l’Assemblée nationale El Hadj Abass BONFOH",
+          "needsReview": false,
+          "chapitre": "Chapitre V - DISPOSITIONS DIVERSES ET FINALES",
+          "section": "Section 3 - Dégradation du patrimoine routier national"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace contributeurs — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-6);">
+    <span class="eyebrow">Espace contributeurs</span>
+    <h1 style="font-size:var(--text-2xl); max-width:640px;">Le projet est un bien commun : il se construit en public.</h1>
+    <p class="text-muted" style="margin:0; max-width:560px;">
+      Code source, corpus de données et méthodologie d'extraction sont ouverts. Trois façons de contribuer,
+      du plus simple au plus technique.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;">
+    <div class="card stack gap-2">
+      <span class="pill pill-accent" style="align-self:flex-start;">Niveau 1</span>
+      <h3 style="font-size:15px;">Signaler une erreur</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">Vous avez repéré une coquille ou un article mal classé ? Le formulaire de la page <a href="/dptat-site/contribuer.html">Contribuer</a> suffit.</p>
+    </div>
+    <div class="card stack gap-2">
+      <span class="pill pill-accent" style="align-self:flex-start;">Niveau 2</span>
+      <h3 style="font-size:15px;">Proposer une source</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">Vous connaissez un PDF officiel d'un code non encore intégré (Code du travail, OHADA…) ? Partagez le lien exact.</p>
+    </div>
+    <div class="card stack gap-2">
+      <span class="pill pill-accent" style="align-self:flex-start;">Niveau 3</span>
+      <h3 style="font-size:15px;">Contribuer au code</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">Le site (HTML/CSS/JS) et le parseur (Rust) sont documentés dans <a href="/dptat-site/docs/ARCHITECTURE.md">/docs</a> pour être repris par n'importe quel développeur.</p>
+    </div>
+  </section>
+
+  <section class="section stack gap-3" style="padding-top:0;">
+    <h2 style="font-size:20px;">La règle d'or du projet</h2>
+    <p class="text-muted" style="margin:0; max-width:720px; line-height:1.6;">
+      <strong>Jamais de texte inventé.</strong> Toute contribution de contenu doit pointer vers un document source
+      officiel vérifiable (Journal Officiel, FAOLEX, site institutionnel). Une contribution sans source vérifiable
+      est refusée, même si l'intention est bonne.
+    </p>
+    <a href="/dptat-site/contribuer.html" class="btn btn-accent" style="align-self:flex-start;">Voir le formulaire de contribution</a>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/dptat-site/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes favoris — Droit Pour Tous Au Togo</title>
+<meta name="description" content="Retrouvez les articles de loi que vous avez mis en favoris sur Droit Pour Tous Au Togo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="section stack gap-6" style="max-width:860px; margin:0 auto;">
+
+  <div class="stack gap-2">
+    <h1 style="font-size:var(--text-2xl); margin:0;">Mes favoris</h1>
+    <p class="text-muted" style="margin:0;">
+      Enregistrés sur cet appareil et ce navigateur uniquement — pas de compte ni de synchronisation entre appareils.
+    </p>
+  </div>
+
+  <div id="favoris-root"></div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  function el(tag, attrs, children) {
+    const node = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (k === 'text') node.textContent = v;
+      else if (k === 'html') node.innerHTML = v;
+      else node.setAttribute(k, v);
+    });
+    (children || []).forEach((c) => node.appendChild(c));
+    return node;
+  }
+
+  function renderSignedOut(root) {
+    root.innerHTML = '';
+    root.appendChild(el('div', {
+      style: 'padding:48px 32px; text-align:center; border:1px dashed var(--color-border-strong); border-radius:16px;',
+    }, [
+      el('p', { style: 'margin:0 0 16px; font-size:14.5px; color:var(--color-muted);', text: 'Vous n’avez pas encore choisi de pseudo, donc aucun favori n’est encore enregistré.' }),
+      (function () {
+        const btn = el('button', { type: 'button', class: 'btn btn-accent', text: 'Choisir un pseudo' });
+        btn.addEventListener('click', () => {
+          if (window.DPTAFavoris) {
+            window.DPTAFavoris.openLoginModal(() => render());
+          }
+        });
+        return btn;
+      })(),
+    ]));
+  }
+
+  function renderEmpty(root, profile) {
+    root.innerHTML = '';
+    root.appendChild(el('div', {
+      style: 'padding:48px 32px; text-align:center; border:1px dashed var(--color-border-strong); border-radius:16px;',
+    }, [
+      el('p', { style: 'margin:0 0 6px; font-size:14.5px; font-weight:600;', text: 'Aucun favori pour l’instant, ' + profile.pseudo + '.' }),
+      el('p', { style: 'margin:0 0 16px; font-size:13.5px; color:var(--color-muted);', text: 'Ouvrez un texte et cliquez sur l’étoile à côté d’un article pour l’ajouter ici.' }),
+      el('a', { href: '/dptat-site/sources.html', class: 'btn btn-outline', text: 'Parcourir les textes' }),
+    ]));
+  }
+
+  function renderList(root, profile, favorites) {
+    root.innerHTML = '';
+
+    const toolbar = el('div', { class: 'row', style: 'justify-content:space-between; align-items:center; margin-bottom:4px;' }, [
+      el('span', { style: 'font-size:13px; color:var(--color-muted);', text: favorites.length + ' article' + (favorites.length === 1 ? '' : 's') + ' enregistré' + (favorites.length === 1 ? '' : 's') + ' — ' + profile.pseudo }),
+    ]);
+    root.appendChild(toolbar);
+
+    const sorted = favorites.slice().sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+
+    const list = el('div', { class: 'stack gap-3' });
+    sorted.forEach((fav) => {
+      const card = el('div', {
+        class: 'card',
+        style: 'display:flex; flex-direction:column; gap:8px; padding:18px 20px;',
+      });
+
+      const top = el('div', { class: 'row', style: 'justify-content:space-between; align-items:flex-start; gap:12px;' });
+      const meta = el('div', { class: 'stack', style: 'gap:2px;' }, [
+        el('a', {
+          href: '/dptat-site/sources.html#' + fav.sourceId + ':' + fav.sectionId,
+          style: 'font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; color:var(--color-accent); text-decoration:none;',
+          text: fav.sourceLabel || fav.sourceId,
+        }),
+        el('span', { style: 'font-size:13px; font-weight:600;', text: fav.articleNum + (fav.sectionLabel ? ' — ' + fav.sectionLabel : '') }),
+      ]);
+      top.appendChild(meta);
+
+      const removeBtn = el('button', {
+        type: 'button',
+        class: 'btn btn-outline',
+        style: 'font-size:12px; padding:7px 12px; flex-shrink:0;',
+        text: 'Retirer',
+      });
+      removeBtn.addEventListener('click', () => {
+        window.DPTAFavoris.removeFavorite(fav.sourceId, fav.articleNum);
+        render();
+      });
+      top.appendChild(removeBtn);
+      card.appendChild(top);
+
+      card.appendChild(el('p', { style: 'margin:0; font-size:14px; line-height:1.6; color:var(--color-ink-soft);', text: fav.content }));
+
+      card.appendChild(el('a', {
+        href: '/dptat-site/sources.html#' + fav.sourceId + ':' + fav.sectionId,
+        style: 'font-size:12.5px; font-weight:600;',
+        text: 'Ouvrir dans le corpus →',
+      }));
+
+      list.appendChild(card);
+    });
+    root.appendChild(list);
+  }
+
+  function render() {
+    const root = document.getElementById('favoris-root');
+    if (!root || !window.DPTAFavoris) return;
+    const profile = window.DPTAFavoris.getProfile();
+    if (!profile) { renderSignedOut(root); return; }
+    const favorites = window.DPTAFavoris.getFavorites();
+    if (!favorites.length) { renderEmpty(root, profile); return; }
+    renderList(root, profile, favorites);
+  }
+
+  window.addEventListener('dptat:favoris-changed', render);
+  window.addEventListener('dptat:profile-changed', render);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>

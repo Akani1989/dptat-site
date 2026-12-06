@@ -1,0 +1,131 @@
+/**
+ * directory.js — Logique de l'annuaire des avocats (/annuaire.html).
+ * ---------------------------------------------------------------------
+ * Charge assets/data/lawyers.json et affiche :
+ *   - une liste de cartes filtrable (par ville et par spécialité, en
+ *     JS pur, sans backend),
+ *   - un panneau de détail à droite avec les coordonnées cliquables
+ *     (mailto:, tel:, lien Google Maps).
+ *
+ * Les filtres sont de vrais filtres fonctionnels (pas une maquette) :
+ * ils recalculent la liste affichée à chaque changement.
+ */
+
+(function () {
+  'use strict';
+
+  let lawyers = [];
+  let provenance = null;
+  let selectedId = null;
+  let filters = { city: '', specialty: '' };
+
+  function telHref(phone) { return 'tel:' + phone.replace(/\s+/g, ''); }
+  function mapHref(address) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address + ', Togo'); }
+
+  function uniqueValues(key) {
+    return [...new Set(lawyers.map((l) => l[key]))].sort();
+  }
+
+  function populateFilterSelect(id, key, allLabel) {
+    const select = document.getElementById(id);
+    select.innerHTML = `<option value="">${allLabel}</option>` +
+      uniqueValues(key).map((v) => `<option value="${v}">${v}</option>`).join('');
+    select.addEventListener('change', () => {
+      filters[key] = select.value;
+      renderList();
+    });
+  }
+
+  function filteredLawyers() {
+    return lawyers.filter((l) =>
+      (!filters.city || l.city === filters.city) &&
+      (!filters.specialty || l.specialty === filters.specialty)
+    );
+  }
+
+  function renderList() {
+    const list = filteredLawyers();
+    const container = document.getElementById('lawyer-list');
+    const countEl = document.getElementById('lawyer-count');
+    countEl.textContent = `${list.length} résultat${list.length > 1 ? 's' : ''}`;
+
+    if (list.length === 0) {
+      container.innerHTML = '<p class="text-muted">Aucun avocat ne correspond à ces filtres.</p>';
+      return;
+    }
+
+    // Si l'élément sélectionné n'est plus dans la liste filtrée, on sélectionne le premier.
+    if (!list.some((l) => l.id === selectedId)) selectedId = list[0].id;
+
+    container.innerHTML = list.map((l) => `
+      <button type="button" data-id="${l.id}" class="card" style="display:flex; align-items:center; gap:12px; text-align:left; width:100%; cursor:pointer; border-color:${l.id === selectedId ? 'var(--color-accent)' : 'var(--color-border)'};">
+        <span class="badge" style="width:40px; height:40px; background:#e8f1fb; color:var(--color-accent); font-size:14px;">${l.initials}</span>
+        <span class="stack" style="gap:2px;">
+          <span style="font-weight:700; font-size:14.5px;">${l.name}</span>
+          <span class="text-muted" style="font-size:12.5px;">${l.city} — ${l.specialty}</span>
+        </span>
+      </button>
+    `).join('');
+
+    container.querySelectorAll('button[data-id]').forEach((btn) => {
+      btn.addEventListener('click', () => { selectedId = btn.dataset.id; renderList(); renderDetail(); });
+    });
+
+    renderDetail();
+  }
+
+  function renderDetail() {
+    const l = lawyers.find((x) => x.id === selectedId);
+    const panel = document.getElementById('lawyer-detail');
+    if (!l) { panel.innerHTML = ''; return; }
+
+    panel.innerHTML = `
+      <div style="height:160px; border-radius:14px; background:linear-gradient(135deg,#e8f1fb,#dce8f5); display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <span class="badge" style="width:64px; height:64px; background:var(--color-accent); font-size:22px;">${l.initials}</span>
+      </div>
+      <h3 style="font-size:17px; margin-bottom:2px;">${l.name}</h3>
+      <p class="text-muted" style="margin:0 0 14px; font-size:13px;">${l.title}</p>
+
+      <div class="stack gap-3" style="font-size:13.5px;">
+        <div><strong>Ville :</strong> ${l.city}</div>
+        <div><strong>Spécialité :</strong> ${l.specialty}</div>
+      </div>
+
+      <div class="stack gap-2" style="margin-top:16px;">
+        <a href="mailto:${l.email}" class="row gap-2" style="padding:10px 12px; border:1px solid var(--color-border); border-radius:10px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          ${l.email}
+        </a>
+        <a href="${telHref(l.phone)}" class="row gap-2" style="padding:10px 12px; border:1px solid var(--color-border); border-radius:10px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.92z"/></svg>
+          ${l.phone}
+        </a>
+        <a href="${mapHref(l.address)}" target="_blank" rel="noopener" class="row gap-2" style="padding:10px 12px; border:1px solid var(--color-border); border-radius:10px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${l.address}
+        </a>
+      </div>
+
+      <p class="text-muted" style="margin-top:16px; font-size:11.5px;">
+        Source : ${provenance.label} — <a href="${provenance.url}" target="_blank" rel="noopener">voir le document</a>.
+      </p>
+    `;
+  }
+
+  async function init() {
+    const res = await fetch('/dptat-site/assets/data/lawyers.json');
+    const data = await res.json();
+    lawyers = data.lawyers;
+    provenance = data.provenance;
+
+    document.getElementById('provenance-note').textContent = provenance.note;
+
+    populateFilterSelect('filter-city', 'city', 'Toutes les villes');
+    populateFilterSelect('filter-specialty', 'specialty', 'Toutes les spécialités');
+
+    selectedId = lawyers[0] ? lawyers[0].id : null;
+    renderList();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

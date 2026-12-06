@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "law_title": "Code minier",
+    "version_note": "Loi n°96-004/PR du 26 février 1996 — texte de base, voir aussi la loi modificative de 2003 (code_minier_modif_2003)",
+    "source_url": "https://finances.gouv.tg/wp-content/uploads/files/2018/07%20-%20Juillet/code_minier_togo.pdf",
+    "checksum_sha256": "eee8224bb250d72f14b53fbb8f4da1ddaddbd594f5ef543a177051b3cd6f7733",
+    "articles_extracted": 65,
+    "highest_article_number": 65,
+    "missing_article_numbers": [],
+    "extraction_warnings": [],
+    "annexes": {
+      "I": "ANNEXE I : DROITS ET FRAIS\n\n1. Droits\nNature du titre                                                                  Montant\n                                                                           (Francs CFA)\nA. Autorisation de prospection ou son renouvellement………...150 000\nB. Permis de recherche ou son renouvellement…………………300 000\nC. Permis d'exploitation pour les matériaux\n   de construction ou son renouvellement……………………....300 000\nD. Permis d'exploitation à petite échelle\n   ou son renouvellement….......................................................600 000\nE. Permis d'exploitation à grande échelle\n   ou son renouvellement………………………………………7 500 000\nF. Autorisation artisanale ou son renouvellement………………150 000\nG. Autorisation de commercialisation ou\n    son renouvellement……………………………………………..15 000\n\nNOTA:\n- Les droits relatifs aux cas non cités feront l’objet d'un arrêté\ninterministériel.\n- Les droits ci-dessus sont perçus par le trésor public au moment de\nl'acquisition du titre minier ou de l'autorisation de commercialisation ou\nau moment de leur renouvellement.\n\n2. Frais\nLes frais représentent les coûts d'instruction des demandes des titres\nminiers et des autorisations de commercialisation et des autres services\nadministratifs. Ils sont fixés par arrêté interministériel du ministre chargé\ndes finances et du ministre chargé des mines set sont perçus par le trésor\npublic avant l'instruction des demandes.",
+      "II": "ANNEXES II : REDEVANCES SUPERFICIAIRES\n\nNature du titre                                                                  Taux\n                                          (Francs CFA par km et par an)\n*A. Autorisation de prospection …......................................................150\n*B. Permis de recherche ……………………………………………2 250\nC. Permis d'exploitation pour les matériaux\n   de Construction………………………………………………….37 500\nD. Permis d'exploitation à petite échelle …………………………75 000\nE. Permis d'exploitation à grande échelle ………………………150 000\nF. Autorisation artisanale …………………………………………15 000\n\n\n*Le taux des redevances superficiaires est augmenté de cent pour cent lors\nde chaque renouvellement.\n\nNOTA:\n\nLes redevances superficiaires sont calculées sur une surface\nminimum d’un km2\n\nLes redevances superficiaires sont payables par anticipation au trésor\npub1ic à la date de délivrance du titre minier et à chaque anniversaire de\ncette date La preuve du payement est fournie au ministre chargé des mines.",
+      "III": "ANNEXE III : REDEVANCES MINIERES\n\nNature des substances                                              Taux\n\n1.   Sur la production des détenteurs de titres miniers\n\nA. Matériaux de construction ………………………….100francs le m3\nB. Minéraux industriels\n    autres que les phosphates………………1% de la valeur marchande\nC. Métaux ferreux\n   et non-ferreux non-précieux………………...........................2% - ‘’ -\nD. Métaux précieux ……………………………………............3% - ‘’ -\nE. Pierres précieuses et semi-précieuses……………………...5% - ‘’ -\nF. Substances minérales stratégiques, hydrocarbures,\n    Eau minérale et gîtes géothermiques……………………………****\n    (voir ci-dessous)\nG. Autres substances minérales ………………………………2% - ‘’ -\nH. Phosphates …………………………………...5% du chiffre d’affaire\n\n2.   Sur autre production\n\nA. Métaux précieux………………………...1% de la valeur marchande\nB. Pierres précieuses\n  et semi-précieuses……………………….2% de la valeur marchande\nC. Autres substances minérales ……………………………………..****\n  (Voir ci- dessous)\n\n****Les taux ou autres modalités de calcul des redevances minières\napplicables aux substances minérales stratégiques, aux hydrocarbures, aux\neaux minérales et aux gîtes géothermiques dans les catégories 1.F et 2.C\nci-dessus sont fixés par décret pris au conseil des ministres\n\n\n\n\n\fNOTA :\n\nLes redevances minières sur les matériaux de construction exploités par le\ntitulaire d’une autorisation artisanale sont calculées par m3 sur le volume\nvendu dans le mois.\n\nLes redevances minières sur les substances minérales exportées sont\npayables au trésor publique avant l’exportation .la preuve du payement\ndoit être exigée par la douane avant que de telles substances ne quittent le\nterritoire national.\n\nLes redevances minières sur les substances minérales qui ne sont\nexportées sont payables au trésor public par le détenteur du titre minier s’il\ns’agit de la production locale et par le premier détenteur d’une autorisation\nde commercialisation dans le cas d’une autre production, dans la première\nquinzaine du mois qui suit celui de la vente de telles substances avant\nl’exportation."
+    }
+  },
+  "sourceId": "code_minier",
+  "title": "Code minier",
+  "shortTitle": "Code minier (1996, texte de base)",
+  "subtitle": "Loi n°96-004/PR du 26 février 1996",
+  "provenance": "Source : finances.gouv.tg (lien transmis directement par l'utilisateur), PDF généré via Acrobat PDFMaker pour Word, pas un scan, 73 pages. Ce PDF regroupe en réalité deux textes distincts concaténés : la loi de base (Loi n°96-004 du 26/02/1996, ce document) et la loi modificative (Loi n°2003-012 du 04/10/2003), traitée séparément sous l'identifiant code_minier_modif_2003, verbatim et sans fusion — choix explicite de l'utilisateur, même principe que le Traité CIMA + Code des assurances CIMA. Hiérarchie à 2 niveaux (Titre > Sous-titre, ce dernier uniquement à l'intérieur du Titre II). Extraction INTÉGRALE de la loi de base (65 articles, de l'Article 1 à l'Article 65, couverture complète sans trou ni doublon). Les 3 annexes tabulaires (droits et frais, redevances superficiaires, redevances minières) sont conservées verbatim dans meta.annexes plutôt que perdues. Empreinte SHA-256 du PDF source : eee8224bb250d72f14b53fbb8f4da1ddaddbd594f5ef543a177051b3cd6f7733",
+  "sections": [
+    {
+      "id": "minier-s0",
+      "label": "Titre I - DISPOSITIOMS GENERALES",
+      "available": true,
+      "articles": [
+        {
+          "num": "1",
+          "content": "OBJET La présente loi à pour objet de favoriser le développement de l’industrie minière en stimulant les investissements en République Togolaise",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "2",
+          "content": "DOMAINE D’APPLICATION La prospection, la recherche, l'exploitation, la détention, le traitement, le transp011, la transformation et le commerce des substances minérales, des hydrocarbures, des eaux minérales et des gîtes géothermiques sur le territoire de la République Togolaise, dans ses eaux territoriales, sa zone économique exclusive et sur son plateau continental sont soumis aux dispositions de la présente loi, au code de l'environnement et aux textes pris pour leur application.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "3",
+          "content": "PROPRIETE DES SUBSTANCES MINERALES Les substances minérales, les hydrocarbures, les eaux minérales et les gîtes géothermiques sont séparés de la propriété du sol. Ils relèvent de la souveraineté de l'Etat et constituent un domaine public particulier régi par la présente loi.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "4",
+          "content": "DEFINITIONS ET CLASSIFICATIONS Par substances minérales, on entend toute matière d'origine naturelle susceptible d'exploitation minière, y compris les minéraux métalliques ferreux et non-ferreux, les minéraux non-métalliques et les combustibles fossiles, à l'exception des hydrocarbures. Pour les besoins du présent code, les substances minérales sont : Classées en matériaux de construction, minéraux industriels, métaux ferreux et non-ferreux non-précieux, métaux précieux, pierres précieuses et semi-précieuses, substances minérales stratégiques et autres minéraux. Les matériaux de construction désignent les substances minérales non métalliques utilisées pour la construction ou les travaux publics. Ils regroupent le sable, le gravier, le granulat, l'argile, la latérite, l'ardoise, le granite le marbre et les pierres ornementales. Les minéraux industriels désignent des minéraux à usage agricole ou industriel. Ils regroupent les phosphates, les nitrates, les sels alcalins et associés les argiles céramiques et autres, le gypse, la barytine, le charbon, le lignite, le soufre, la tourbe, le sable à verre, le talc, le disthène, le rutile, l'ilménite, le calcaire etc. Les métaux ferreux et non-ferreux non-précieux regroupent le cuivre, le plomb, le zinc, le fer et l'aluminium Les métaux précieux regroupent l'argent, l'or, le platine et autres métaux du groupe du platine. Les pierres précieuses et semi-précieuses regroupent le diamant, l'émeraude, le rubis, le saphir, le zircon, l'opale, le jade, le grenat et l'aigue- marine. Les substances minérales stratégiques désignent les minéraux radioactifs. Ils regroupent l'uranium, le lithium, le thorium, le béryllium et leurs composés et les terres rares. D'autres substances minérales peuvent être désignées par décret comme faisant partie de l'une quelconque des catégories ci-dessus. Les hydrocarbures désignent le pétrole brut en forme liquide ou solide, y compris l'asphalte, l'ozocérite et le bitume, et le gaz naturel en forme gazeuse ou liquide, à l'exclusion du charbon, du lignite, du soufre, de la tourbe et des minéraux assimilés Les eaux minérales désignent les eaux ayant les caractéristiques d'eau potable ou les eaux à partir desquelles des substan.ces minérales peuvent être extraites pour exploitation économique. Les gîtes géothermiques désignent les gîtes d'eau qui peuvent être utilisés comme une source de chaleur ou d'énergie. Prospection de zinc (sondage) Zinc prospection (drilling)",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "5",
+          "content": "CONDITIONS JURIDIQUES GENERALES Aucune personne physique ou morale ne peut entreprendre les activités prévues aux titres II et LV de la présente loi sans être titulaire d'un des titres suivants: - une autorisation de prospection; - un permis de recherche; - un permis d'exploitation pour, les matériaux de construction; - un permis d'exploitation à petite ou grande échelle; - une autorisation artisanale; - une autorisation de commercialisation. Par titulaire, on entend le détenteur de l'un des titres ci-dessus mentionnés, tous dénommés \"titre minier\" à l'exception de l'autorisation de commercialisation. Par dérogation à l'interdiction prévue à l'alinéa premier du présent article, le propriétaire ou l'occupant légitime du sol ou le détenteur d'un titre minier a le droit de prendre et d'utiliser, gratuitement et sans en avoir obtenu un titre minier, tous matériaux de construction qui se trouvent dans la superficie dont il est propriétaire, occupant ou détenteur du titre minier pour d’autres substances, à condition que cet usage soit fait pour ses propres besoins et qu’il ne commercialise pas ces matériaux.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "6",
+          "content": "QUALIFICATIONS DES TITULAIRES Nul ne peut être titulaire d’un titre s’il ne justifie des capacités techniques et financières pour mener à bien l’ensemble des activités minières ou de commercialisation. Aucune personne physique ne peut détenir un intérêt direct ou indirect dans un titre minier ou une autorisation de commercialisation, ni en être titulaire si elle : - n’a pas la compétence légale; - est membre, agent ou fonctionnaire du gouvernement togolais ou de ses tribunaux, de ses administrations ou de ses forces armées. Aucune personne morale ne peut être un titulaire si elle: - n’est pas inscrite au registre de commerce en république togolaise; - est en liquidation judiciaire ou en faillite.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "7",
+          "content": "PERSONNES AUTORISEES L'Etat peut autoriser toute personne physique ou morale de nationalité togolaise ou étrangère à entreprendre des activités minières. L'Etat peut aussi se livrer à toutes activités minières directement ou en association avec toute autre personne, soit lui-même soit par une société ou un organisme gouvernemental. Dans le cas où l'Etat participe aux activités minières en association avec une autre personne, sa contribution dans un tel investissement peut être constituée par l'apport de titres miniers, d'un gisement.de travaux ou autres contributions en nature ou des apports en numéraire. Les conditions de la participation de l'Etat, que ce soit en association contractuelle ou dans une société sont précisées dans les conventions d'investissement ou les contrats d'association.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "8",
+          "content": "CONVENTIONS D’INVESTISSEMENT L’Etat peut signer des conventions d'investissement pour les investissements qu'il estime importants pour l'intérêt national relatifs aux activités minières qui visent l'octroi éventuel d'un permis d'exploitation à grande échelle ou pour les investissements relatifs à la prospection, la recherche et l'exploitation des hydrocarbures. Ces conventions fixent les garanties et autres conditions notamment économiques, financières, fiscales, juridiques et sociales attachées aux activités minières. Elles peuvent comporter des dispositions particulières complétant celles de la' présente loi ou préciser certaines conditions d'application. Prospection de zinc (examen de carottes) Zinc prospection (core examination)",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        },
+        {
+          "num": "9",
+          "content": "ZONES ET SUBSTANCES RESERVEES Des décrets peuvent classer certaines régions en zones réservées, en y interdisant les activités minières ou en les y limitant à des titres miniers particuliers ou relatifs à certaines substances minérales. Des décrets peuvent désigner certaines substances minérales comme réservées en interdisant les activités minières les concernant ou en fixant certaines conditions pour ces activités.",
+          "needsReview": false,
+          "chapitre": "Titre I - DISPOSITIOMS GENERALES",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s1",
+      "label": "Titre II - DROITS MINIERS",
+      "available": true,
+      "articles": [
+        {
+          "num": "10",
+          "content": "ACTIVITES DE PROSPECTION Par prospection, on entend toute investigation ou reconnaissance de surface, de sub-surface ou de sous-sol par des travaux miniers ou géologiques légers (géologie générale, méthodes géophysiques et géochimiques, tranchées, puits et sondages) exécutés en vue de la découverte d'un gisement économiquement exploitable. Le droit de prospection ne peut être acquis qu'en vertu d'une autorisation de prospection accordée par arrêté du ministre chargé des mines.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre I - DE LA PROSPECTION"
+        },
+        {
+          "num": "11",
+          "content": "AUTORISATION DE PROSPECTION L'autorisation de prospection confère à son titulaire le droit non exclusif d'entreprendre des activités de prospection pour les substances minérales et dans le périmètre précisé dans l'autorisation. La superficie globale d'un tel périmètre ne peut excéder la10 000 km2. L'autorisation de prospection est valable pour une durée de deux (02) ans. Elle stipule.les engagements minima de travaux et de dépenses incombant au titulaire pendant la période initiale de l'autorisation et chacun de ses deux renouvellements éventuels. L’octroi d'une autorisation de prospection relève des attributions du Ministre chargé des mines et son refus n'ouvre aucun droit d'indemnisation ou de dédommagement. L'autorisation de prospection n'est pas divisible, amodiable, Cessible, transmissible ou susceptible de garantie.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre I - DE LA PROSPECTION"
+        },
+        {
+          "num": "12",
+          "content": "RENOUVELLEMENT DE L’AUTORISATION L'autorisation de prospection peut être renouvelée deux fois, chacune pour une durée d'un (01) an. A chaque renouvellement le titulaire doit renoncer à la moitié de la superficie alors couverte. Les demandes de renouvellement devront être présentées au moins un (1) mois avant l'expiration de la période en cours. Les deux renouvellements sont de droit, à condition que le titulaire ait respecté les obligations de la présente loi et les engagements de travaux et de dépenses applicables à son autorisation et qu'il remplisse les conditions administratives relatives aux demandes de renouvellement.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre I - DE LA PROSPECTION"
+        },
+        {
+          "num": "13",
+          "content": "ACTIVITES DE RECHERCHE Par recherche, on entend tous travaux de géologie et de géophysique en surface ou en profondeur relatifs à la structure et à la géologie souterraine, y compris les essais d'évaluation par excavation, sondage ou forage, l'analyse des propriétés physiques et chimiques, l'étude de la faisabilité économique, ainsi que la formulation d'un programme de développement et d'exploitation d'un gisement. Le droit de recherche ne peut être acquis qu'en vertu d'un permis de recherche accordé par arrêté du ministre chargé des mines. Direction générale des mines et de la géologie : Laboratoire pour analyse de produits pétroliers. Head office of mines and geology: laboratory for oil products analyses.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre II - DE LA RECHERCHE"
+        },
+        {
+          "num": "14",
+          "content": "PERMIS DE RECHERCHE Le permis de recherche confère à son titulaire le droit exclusif d'entreprendre des activités de prospection et de recherche pour les substances minérales et dans le périmètre précisé dans le permis La superficie globale d'un tel périmètre ne peut excéder mille (1.000) km2 Le permis de recherche est valable pour une durée de trois (03) ans. Il stipule les engagements minima de travaux et de' dépenses incombant au titulaire pendant la période initiale du permis et chacun de ses deux renouvellements éventuels. L'octroi d'un permis de recherche relève des attributions du ministre chargé des mines et son refus n'ouvre aucun droit d'indemnisation ou de dédommagement. Le permis de recherche n'est pas divisible, amodiable, transmissible ou susceptible de garantie; mais il est cessible avec l'accord préalable du ministre chargé des mines. Les participations dans les activités de recherche sont également cessibles avec l'accord préalable du ministre chargé des mines.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre II - DE LA RECHERCHE"
+        },
+        {
+          "num": "15",
+          "content": "RENOUVELLEMENT DU PERMIS Le permis de recherche peut être renouvelé deux fois, chacune pour une durée de deux ans. A chaque renouvellement le titulaire doit renoncer. à la moitié de la superficie alors couverte. Les demandes de renouvellement devront être présentées au moins trois (03) mois avant l’expiration de la période en cours. Les deux renouvellements sont de droit, à condition que le titulaire ait respecté les obligations de la présente loi et les engagements de travaux et de dépenses applicables à son permis et qu'il remplisse les conditions administratives relatives aux demandes de renouvellement.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre II - DE LA RECHERCHE"
+        },
+        {
+          "num": "16",
+          "content": "DROITS AUX PERMIS D’EXPLOITATION Le détenteur d'un permis de recherche a en priorité le droit d'obtenir un permis d'exploitation pour les substances minérales et dans le périmètre précisé dans son permis de recherche, pourvu qu'il soit en règle au regard des dispositions de la présente loi, qu'il remplisse les conditions administratives relatives à la demande d'un permis d'exploitation, qu'il démontre l'existence d'un gisement économiquement exploitable et que le programme de développement et d'exploitation du gisement soit jugé acceptable par les autorités compétentes. Ce droit est cessible avec l'accord préalable du ministre chargé des mines. Le droit d'exploitation peut également être conféré pour les gisements non encore attribués à toute personne non détentrice d'un permis de recherche mais remplissant les conditions des articles 6 et 7 du présent code.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre III - DE L’EXPLOITATION"
+        },
+        {
+          "num": "17",
+          "content": "ACTIVITES D’EXPLOITATION Par exploitation on entend toute activité de développement, de mise en exploitation, d'extraction, de détention, de traitement, de transport, d'exportation et de vente des substances minérales. Le droit d'exploitation ne peut être acquis qu'en vertu d'un permis d'exploitation. Le permis d'exploitation pour les matériaux de construction est accordé par arrêté du ministre chargé des mines. Tout autre permis d'exploitation est accordé par décret pris en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre III - DE L’EXPLOITATION"
+        },
+        {
+          "num": "18",
+          "content": "PERMIS D’EXPLOITATION Le permis d'exploitation confère à son titulaire le droit exclusif d'entreprendre des activités de prospection, de recherche et d'exploitation pour les substances minérales et dans le périmètre précisé dans le permis La superficie globale d'un tel périmètre ne peut excéder cent (100) km2 Le permis d'exploitation pour les matériaux de construction s'applique à toute exploitation de ces substances pour les travaux publics ou à toutes autres fins commerciales. Il est valable pour une durée maximale de trois (03) ans. Le permis d'exploitation à petite échelle s'applique à tout investissement dont le montant global hors taxes et hors fonds de roulement est inférieur à trois cent millions (300.000.000) de francs CF A, montant révisable 'périodiquement par arrêté du ministre chargé des mines. Il est valable pour une durée de cinq (05) ans. Le permis d'exploitation à grande échelle s'applique à tout autre investissement plus important. Il est valable pour une durée de vingt (20) ans. Le permis d'exploitation n'est ni divisible ni amodiable, mais il est cessible, transmissible et susceptible de garantie avec l'accord préalable du ministre chargé des mines. Les participations dans les activités ou dans les permis d'exploitation sont également cessibles, transmissibles et susceptibles de garantie avec l'accord préalable du ministre chargé des mines.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre III - DE L’EXPLOITATION"
+        },
+        {
+          "num": "19",
+          "content": "RENOUVELLEMENT DU PERMIS Le permis d'exploitation pour les matériaux de construction peut être renouvelé plusieurs fois, chacune pour une durée maximale d'un (01) an. Le permis d'exploitation à petite échelle peut être renouvelé plusieurs fois, chacune pour une durée de trois (3) ans. Le permis d'exploitation à grande échelle peut être renouvelé plusieurs fois, chacune pour une durée de dix (10) ans. La demande de renouvellement du permis d'exploitation pour les matériaux de construction devra être présentée au moins trois (3) mois avant l'expiration de la période en cours. Les demandes de renouvellement pour les autres permis d'exploitation devront être présentées au moins dix (10) mois avant expiration de la période en cours. Toutes ces demandes devront être accompagnées d'un nouveau programme de développement et d'exploitation et des preuves que le gisement concerné est encore susceptible d'exploitation économique. Les renouvellements d'un permis d'exploitation sont de droit, à condition que le titulaire ait respecté les obligations de la présente loi et les engagements de son programme de développement et d'exploitation, que son nouveau programme soit acceptable et qu'il remplisse les conditions administratives relatives aux demandes de renouvellement.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre III - DE L’EXPLOITATION"
+        },
+        {
+          "num": "20",
+          "content": "CONVERSION DU PERMIS Le détenteur d'un permis d'exploitation à petite échelle a le droit de convertir son titre en permis à grande échelle, pourvu qu'il démontre l'existence d'un gisement exploitable suffisamment important et qu'il envisage l'investissement minimum nécessaire.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre III - DE L’EXPLOITATION"
+        },
+        {
+          "num": "21",
+          "content": "DEFINITION Par activité artisanale on entend les activités de prospection, de recherche et d'exploitation d'une manière essentiellement non mécanisée exercées par des personnes physiques. Le droit d'entreprendre des activités artisanales ne peut être acquis qu'en vertu d'une autorisation artisanale accordée par arrêté du ministre chargé des mines. Direction générale des mines et de la géologie : séparation de minéraux lourds. Head office of mines and geology: heavy minéral separation.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre IV - DES ACTIVITES ARTISANALES"
+        },
+        {
+          "num": "22",
+          "content": "AUTORISATION ARTISANALE L'autorisation artisanale confère à son titulaire. Le droit exclusif ou non- exclusif d'entreprendre des activités artisanales pour les substances minérales et dans le périmètre précisé dans l'autorisation. La superficie globale du périmètre d'une autorisation exclusive ne peut excéder un (01) km2 L'autorisation artisanale est valable pour une durée d'un (01) an. Elle peut être renouvelée plusieurs fois, chacune pour la même durée. Les demandes de renouvellement devront être présentées au moins un mois avant l'expiration de la période en cours. L'octroi et le renouvellement d'une autorisation artisanale relèvent des attributions du ministre chargé des mines et son refus n'ouvre aucun droit d'indemnisation ou de dédommagement L'autorisation artisanale n'est pas divisible, amodiable, cessible, transmissible ou susceptible de garantie.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre IV - DES ACTIVITES ARTISANALES"
+        },
+        {
+          "num": "23",
+          "content": "TRAITEMENT ET TRANSFORMATION Par traitement, on entend toute opération de concentration ou d'enrichissement par des moyens mécaniques ou chimiques. Le droit d'entreprendre le traitement des substances minérales est compr.is d.ans un permis d'exploitation, une autorisation artisanale ou une autorisation de commercialisation, mais toute activité de transformation ne peut être entreprise qu'avec une autorisation à cet effet et selon les dispositions précisées par décret.",
+          "needsReview": false,
+          "chapitre": "Titre II - DROITS MINIERS",
+          "section": "Sous-titre V - DE LA TRANSFORMATION"
+        }
+      ]
+    },
+    {
+      "id": "minier-s2",
+      "label": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+      "available": true,
+      "articles": [
+        {
+          "num": "24",
+          "content": "FORME. CONTENU ET INSTRUCTION DES DEMANDES Les demandes des titres miniers et leurs renouvellements et, s'il y a lieu leurs cessions transmissions et mise en garantie seront dans les formes et accompagnés des renseignements précisés par des textes d'application. Ces demandes sont déposées auprès du ministre chargé des mines, qui doit répondre aux demandeurs dans les trente (30) jours suivant la date de dépôt de la demande. La réponse doit indiquer si la demande peut être accordée ou rejetée ou si elle soulève des objections.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "25",
+          "content": "LIMITES ET SUPERFICIES DES PERIMETRES Les limites de la superficie d'un titre minier constituent une forme rectangulaire, orientée pour les autorisations de prospection et les permis de recherche Nord-Sud et Est-Ouest vrais. Toutefois des dérogations peuvent être accordées sur demande justifiée. Toute superficie rendue d'un périmètre couvert par un titre minier sera dans la forme d'une superficie minimum précisée par des textes d'application.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "26",
+          "content": "MODIFICATION DES TITRES Lorsque le détenteur d'un titre minier détermine l'existence de substances minérales autres que celles pour lesquelles son titre a été accordé, il a le droit de solliciter l'extension de son titre à ces substances pourvu que ces dernières ne soient pas réservées et ne fassent pas l'objet d'un autre titre minier exclusif ou d'une demande pour un tel titre dans le périmètre de son titre. Lorsque le détenteur d'un titre minier exclusif détermine que le périmètre couvert par son titre n'inclut pas l'intégralité d'un gisement, des substances minérales objet de son titre, il a le droit de demander l'extension de son périmètre pour qu'il couvre intégralement ce gisement pourvu que la superficie complémentaire demandée ne soit pas réservée ou assujettie à un autre titre minier exclusif ou à une demande pour un tel titre. La superficie d'un titre minier sera réduite pour exclure toute surface' pour laquelle un autre titre minier exclusif a été émis antérieurement et pour exclure toute surface rendue.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "27",
+          "content": "RENONCIATION ET RENDUS Le détenteur d'un titre minier a le droit de renoncer à son titre ou de rendre tout ou partie de la superficie de son titre à condition qu'il respecte les conditions prévues par la présente loi et ses textes d'application, qu'il ait rempli ses engagements de travaux et de dépenses, qu'il ait enlevé ou abandonné toutes ses installations sur la superficie concernée et ait remis cette dernière en état conformément aux textes relatifs à la protection de l'environnement.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "28",
+          "content": "PROROGATION DES DUREES La durée d'un titre minier sera automatiquement prorogée pour la période nécessaire pour l'instruction de la demande de son renouvellement ou de la demande d'un autre titre minier qui en dérive, ou encore pour une période pour laquelle la suspension des activités· minières a été justifiée pour des raisons de nature économique ou technique ou pour cas de force majeure. Pierres marbrières et pierres ornementales. Marble and ornamental stones. 32: granite porphyroïde (porphyroid granit). 2: marbre gris noir (black grey marble).",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "29",
+          "content": "DROITS ET OBLIGATIONS DU TITULAIRE D'UN TITRE MINIER Le détenteur d'un titre minier aura le droit d'accès et d'occupation de la superficie précisée dans son titre et d'autres surfaces qui pourraient être nécessaires pour ses activités minières. Le détenteur d'un titre minier a la priorité sur le propriétaire ou l'occupant du sol. Le détenteur d'un titre minier ne devra pas entraver les activités du propriétaire ou, de l'occupant légitime du sol ou d'un autre détenteur de droits miniers et devra éviter toute atteinte à la sécurité de ces personnes, à leurs biens ou à un gisement, et il sera responsable pour toutes pertes ou dommages en résultant. Le détenteur d'un titre minier dédommagera le propriétaire ou l'occupant légitime du sol de la perte de jouissance ou d'autres préjudices occasionnés par ses activités minières. En vertu du principe énoncé au troisième alinéa a de l'article 5 de la présente loi, le détenteur d'un permis d'exploitation peut demander au gouvernement de mettre à sa disposition permanente des terrains nécessaires à son exploitation et, le cas échéant, le gouvernement procédera à l'expropriation de terrain pour cause d'utilité publique conformément aux textes applicables, après indemnisation du propriétaire par le détenteur du titre minier. Le détenteur d'un titre minier doit permettre à d'autres détenteurs d'avoir accès aux périmètres de ces derniers, le cas échéant, et d'établir des voies de communication de ces périmètres à la voie publique, pourvu que cela n'entrave pas les activités du premier. Tout titulaire d'un titre minier qui détient des informations sur des substances minérales, des hydrocarbures, des eaux minérales ou des gîtes géothermiques à l'intérieur de son périmètre devra sans délai communiquer ces renseignements au directeur général des mines et de la géologie.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "30",
+          "content": "UTILISATION DES EAUX ET DU BOIS Le détenteur d'un titre minier peut prendre et utiliser les eaux et le bois pour ses activités avec l'accord préalable des ministres concernés; pourvu que cet usage n'entrave pas les droits d'autres personnes.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "31",
+          "content": "PRISE DES ECHANTILLONS Le détenteur d'un titre minier peut extraire, détenir, transporter, exporter et analyser des échantillons de substances minérales du périmètre conféré par son autorisation ou son permis, mais il ne peut pas en vendre ou en céder sans l'accord préalable du directeur général des mines et de la géologie. L'exportation d'échantillons de substances minérales sera soumise au visa du directeur général des mines et de la géologie, lequel visa est exigé à la sortie du territoire.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "32",
+          "content": "CONSTRUCTIONS ET INFRASTRUCTURES Le détenteur d'un titre minier aura le droit de construire et maintenir des campements, des bâtiments, des équipements et machines et des infrastructures d'énergie, de transport, de communication et autres à l'intérieur comme à l'extérieur du périmètre de son titre. La conception, la réalisation et le fonctionnement de ces constructions et infrastructures doivent être conformes aux normes et textes en vigueur. Le détenteur d'un titre minier pourra sur une base non-discriminatoire utiliser les infrastructures publiques et avec l'accord préalable du ministre chargé des mines, les infrastructures d'autres personnes. Le détenteur d'un permis d'exploitation peut être amené à construire et à entretenir des infrastructures conjointement avec d'autres personnes et permettre à d'autres personnes d'utiliser ces installations dont les frais de construction et d'entretien seront partagés, chacun devant en principe participer dans la proportion de son intérêt, pourvu que cette participation ne porte pas atteinte aux conditions économiques d'exploitation ou à la conduite des activités minières.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "33",
+          "content": "CONDUITE DES ACTIVITES Le détenteur d'un titre minier conduira ses activités de façon continue en fonction de la saison dès l'octroi de son titre, sauf suspension justifiée pour des raisons économiques ou techniques ou pour cas de force majeure. Il conduira les activités minières de manière à ne pas compromettre la récupération des réserves, en conformité avec les règles de l'art et tout engagement de travaux et de dépenses ou tout programme de développement et d'exploitation applicable. Il établira et fournira au directeur général des mines et de la géologie des plans annuels de conduite de ses activités et les respectera. Il assurera le développement et l'exploitation des substances minérales d'une manière économique et il veillera au maximum à l'hygiène et à la sécurité de ses employés et d'autres personnes et assurera la protection des biens et des gisements.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "34",
+          "content": "EMPLOI, FORMATION ET FOURNISSEURS A qualification égale, le détenteur d'un titre minier embauchera en priorité des citoyens togolais. Le détenteur d'un titre minier assurera là formation de ses employés et soumettra les 'programmes de formation et de recyclage périodique à la direction générale des mines et de la géologie pour avis. A condition équivalente de concurrence, le détenteur d'un titre minier utilisera en priorité les biens et les services des fournisseurs établis en République Togolaise.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "35",
+          "content": "PROTECTION DE L’ENVIRONNEMENT Le détenteur d'un titre minier évitera au maximum tout impact préjudiciable à l'environnement, notamment la pollution de la terre, de l'atmosphère et des eaux et le dommage ou la destruction de la flore ou de la faune, conformément aux dispositions de la présente loi, du code' de l'environnement et de leurs textes d'application.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "36",
+          "content": "ZONES DE SECURITE L'Etat doit établir des zones de sécurité autour des mines, des édifices, des cimetières, des monuments et sites historiques, des agglomérations, des sources et des voies de communication, des ouvrages publics et autres infrastructures.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "37",
+          "content": "BORNAGE Le détenteur d'un titre minier placera des bornes sur les limites du périmètre de son titre.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "38",
+          "content": "REGISTRES ET RAPPORTS Le détenteur d'un titre minier établira et maintiendra des registres, des plans, des échantillons et d'autres documents et soumettra au directeur général des mines et de la géologie des rapports périodiques et autres renseignements. Direction générale des mines et de la géologie: études microscopiques Head office of mines and geology: microscopie studies",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        },
+        {
+          "num": "39",
+          "content": "ADRESSE ET REPRESENTATION Le détenteur d'un titre minier communiquera au directeur général des mines et de la géologie son adresse aux fins des correspondances et le nom de toute personne dûment habilitée à le représenter ainsi que tout changement d'adresse ou de représentant.",
+          "needsReview": false,
+          "chapitre": "Titre III - DISPOSITIONS COMMUNES AUX TITRES MINIERS",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s3",
+      "label": "Titre IV - HYDROCARBURES",
+      "available": true,
+      "articles": [
+        {
+          "num": "40",
+          "content": "PRINCIPES GENERAUX La prospection, la recherche et l'exploitation des hydrocarbures ne peuvent être autorisées que conformément à une convention d'investissement, sous forme d'un contrat\" de partage de production, d’un contrat de service, d'une concession ou autre. Le ministre chargé des mines peut prendre, en matière de prospection, de recherche et d'exploitation des hydrocarbures, toute disposition relative aux titres miniers qu'il jugera appropriée.",
+          "needsReview": false,
+          "chapitre": "Titre IV - HYDROCARBURES",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s4",
+      "label": "Titre V - EAUX MINERALES ET GITES GEOTHERMIOUES",
+      "available": true,
+      "articles": [
+        {
+          "num": "41",
+          "content": "PRINCIPES GENERAUX La prospection, la recherche et l'exploitation des eaux minérales et des gîtes géothermiques ne peuvent être autorisées que conformément aux formalités précisées par les textes d'application de la présente loi. Toutefois, le propriétaire ou l'occupant légitime du sol ou le détenteur d'un titre minier aura le droit de produire et d'utiliser les eaux minérales qui y sont situées, à condition que cet usage soit pour ses propres besoins et conformément aux autres dispositions de la présente loi et qu’il ne commercialise pas ces eaux. Le ministre chargé des mines peut prendre, en matière de prospection, de recherche et d'exploitation des eaux minérales et des gîtes géothermiques, toute disposition relative aux titres miniers qu'il jugera appropriée.",
+          "needsReview": false,
+          "chapitre": "Titre V - EAUX MINERALES ET GITES GEOTHERMIOUES",
+          "section": null
+        },
+        {
+          "num": "42",
+          "content": "PROSPECTION ET RECHERCHE L'autorisation accordée pour la prospection ou la recherche des eaux minérales ou des gîtes géothermiques précisera sa durée, la superficie couverte et les autres dispositions applicables. Cette autorisation peut aussi spécifier l'emplacement, l'espacement et les autres conditions de forages et sondages exploratoires ainsi que les essais et études qui pourraient être entrepris.",
+          "needsReview": false,
+          "chapitre": "Titre V - EAUX MINERALES ET GITES GEOTHERMIOUES",
+          "section": null
+        },
+        {
+          "num": "43",
+          "content": "EXPLOITATION L'autorisation accordée pour l'exploitation des eaux minérales ou des gîtes géothermiques précisera sa durée, la superficie couverte et les autres dispositions applicables. L'autorisation accordée pour l'exploitation des eaux minérales peut également préciser les quantités et débits de production, lesquels seront limités en principe au niveau permettant aux eaux de se renouveler, les conditions d'extraction, de traitement et de commercialisation ou d'autres dispositions des eaux après traitement. Une telle autorisation peut également limiter les couches et les profondeurs à partir desquelles les eaux peuvent être produites. L'autorisation accordée pour l'exploitation d'un gîte géothermique peut limiter le volume d'eau produit et la teneur calorifique extraite et utilisée. Elle peut également imposer des conditions sur l'extraction et l'évacuation des produits secondaires et sur la production, le traitement, l'usage et la commercialisation de chaleur ou d'énergie et sur la réinjection des eaux pour préserver le gîte.",
+          "needsReview": false,
+          "chapitre": "Titre V - EAUX MINERALES ET GITES GEOTHERMIOUES",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s5",
+      "label": "Titre VI - COMMERCIALISATION",
+      "available": true,
+      "articles": [
+        {
+          "num": "44",
+          "content": "ACTIVITES DE COMMERCIALISATION Par commercialisation, on entend toute activité d'achat, de détention, de traitement, de transport, d'importation, d'exportation et de vente des substances minérales entreprise par une personne qui n'est pas détentrice d'un titre minier. Le droit d'entreprendre la commercialisation ne peut être acquis qu'en vertu d'une autorisation de commercialisation. Pour les métaux précieux et les pierres précieuses cette autorisation est accordée par décret pris en conseil des ministres. Pour les autres substances minérales elle est accordée par arrêté du ministre chargé des mines. Toutefois les détenteurs des titres miniers sont dispensés de cette autorisation pour le; substances minérales qu'ils exploitent dans les périmètres de leurs titres. L'autorisation de commercialisation n'est pas requise, non plus, pour les acheteurs de substances minérales aux fins de les transformer en produits semi-finis ou finis ni pour les commerçants de produits semi-finis ou finis utilisant les substances minérales.",
+          "needsReview": false,
+          "chapitre": "Titre VI - COMMERCIALISATION",
+          "section": null
+        },
+        {
+          "num": "45",
+          "content": "AUTORISATION DE COMMERCIALISATION L'autorisation de commercialisation confère à son titulaire le droit non exclusif d’entreprendre des activités de commercialisation pour les substances minérales et sur le lieu précisé dans l'autorisation. L'autorisation de commercialisation est valable pour deux (02) ans. Elle peut être renouvelée plusieurs fois, chacune pour la même durée. Les demandes de renouvellement devront être présentées au moins trois (03) mois avant l’expiration de la période en cours. L'octroi et le renouvellement d'une autorisation de commercialisation relèvent du pouvoir du gouvernement et leur refus n'ouvre aucun droit d'indemnisation ou de dédommagement. L'autorisation de commercialisation n'est pas divisible amodiable cessible, transmissible ou susceptible de garantie.",
+          "needsReview": false,
+          "chapitre": "Titre VI - COMMERCIALISATION",
+          "section": null
+        },
+        {
+          "num": "46",
+          "content": "OBLIGATIONS DES AUTORISATIONS Les obligations qui incombent aux détenteurs de titres miniers par les articles 24, 33, 34, 35, 36, 38 et 39 de la présente loi sont également applicables aux détenteurs d'autorisation de commercialisation. L'autorisation de commercialisation pourra préciser l'endroit où le détenteur est autorisé à acheter, détenir ou traiter des substances minérales et pourra également préciser les conditions de conduite des activités de commercialisation. Direction générale des mines et de la géologie: laboratoire de contrôle de bijoux et de pierres Précieuses et semi-précieuses Head office of mines and geology: laboratory for jewels, precious And semi-precious stones control.",
+          "needsReview": false,
+          "chapitre": "Titre VI - COMMERCIALISATION",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s6",
+      "label": "Titre VII - DISPOSITIONS ECONOMIQUES",
+      "available": true,
+      "articles": [
+        {
+          "num": "47",
+          "content": "REGIME APPLICABLE Tout titulaire est assujetti aux obligations et bénéficiera c avantages précisés au présent titre. Une convention d'investissement peut en ce qui concerne le détenteur d'un titre minier, arrêter des conditions économiques et fiscales différentes ou peut remplacer le régir économique et fiscal applicable par un accord de partage de production, autre.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "48",
+          "content": "GARANTIES Le gouvernement pourra exiger du demandeur d'un titre minier (d’une autorisation de commercialisation une caution ou tout autre engagement afin de garantir ses obligations dont les conditions et les modalités seront fixées par des textes d'application de la présente loi (précisées dans une convention d'investissement.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "49",
+          "content": "DROIT ET FRAIS Tout titulaire sera assujetti aux droits et frais relatifs à la demande à l'instruction, à l'octroi ou au renouvellement d'un titre minier ou d'une autorisation de commercialisation dont les montants et les modalités de règlement sont précisés en annexe de la présente loi. Les montants des droits et des frais peuvent être réévalués périodiquement par arrêté interministériel du ministre chargé des finances et du ministre chargé des mines.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "50",
+          "content": "REDEVANCES SUPERFICIAIRES T out détenteur d'un titre, minier paiera annuellement par anticipation une redevance superficiaire, pour la superficie objet de son titre dont le montant et les modalités de règlement sont précisés en annexe de la présente loi. Les montants des redevances superficiaires peuvent être réévalués périodiquement par décret pris en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "51",
+          "content": "REDEVANCES MINIERES Tout titulaire paiera une redevance minière sur les substances minérales produites ou vendues dont les montants et les modalités sont précisés en annexe de la présente loi. Le ministre chargé des finances et le ministre chargé des mines peuvent, par arrêté interministériel, préciser les conditions de paiement des redevances minières sur la production achetée aux détenteurs d'autorisations artisanales et sur les ventes qui ne relèvent pas de la production d'un détenteur d'un titre minier, conformément au principe selon lequel la redevance minière n'est imposée qu'une fois sur les mêmes substances minérales. Les redevances minières peuvent être modifiées ultérieurement par décret pris en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "52",
+          "content": "IMPOTS, TAXES ET AUTRES IMPOSITIONS A. Généralités Le titulaire et ses prestataires de services et fournisseurs sont assujettis au régime fiscal de droit commun. Ils peuvent. néanmoins bénéficier des avantages prévus par le présent article 52, ainsi que ceux accordés par l'article 53 de la présente loi ou dans une convention d'investissement. Les dispositions économiques et fiscales de la présente loi et éventuellement celles d'une convention d'investissement remplacent 'celles du code des investissements, de la loi sur la zone franche ou celles de tout autre régime particulier et donc les avantages accordés par ces régimes ne sont pas applicables aux activités minières. B. Impôts directs et taxes assimilées Tout détenteur d'une autorisation artisanale et tout autre titulaire personne physique sont assimilés aux artisans au sens de l'article 33 du code général des impôts et bénéficient des avantages accordés par les articles 121 (5) et 234 (5) dudit code. Tout autre détenteur de titre minier est également exonéré de la taxe professionnelle. Le détenteur d'une autorisation de, prospection ou d'un permis de recherche est exonéré de l'impôt sur le revenu, de l'impôt sur les sociétés et de l'impôt minimum forfaitaire pour ses activités relatives au titre minier. Il en est de même pour le détenteur d'un permis d'exploitation jusqu'à la date de la première production commerciale du titre minier. D'autres avantages relatifs aux impôts directs et taxes assimilées peuvent être accordés par arrêté interministériel du ministre chargé des finances et du ministre chargé des mines. C. Taxes sur la valeur ajoutée (TVA) Le détenteur d'une autorisation de prospection ou d'un permis de recherche, ses prestataires de services et fournisseurs sont exonérés de la taxe sur la valeur ajoutée (TVA) pour tous les services rendus au titulaire, que ce soit à l'étranger ou sur le territoire national, et pour tous les biens d'équipement, machines, véhicules utilitaires, outillages, pièces détachées et produits consommables ( sauf les produits pétroliers) achetés sur le marché intérieur pour les activités minières relatives au titre minier. Il en est de même pour le détenteur d'un permis d'exploitation, ses prestataires de services et fournisseurs jusqu'à la date de la première production commerciale. Les substances minérales destinées à l'exportation sont exonérées de la TVA.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "53",
+          "content": "DROITS ET TAXES DE DOUANE Le détenteur d'une autorisation de prospection ou d'un permis de recherche, ses prestataires de services et fournisseurs bénéficient du régime de, l’admission temporaire pour tous les biens d'équipement, machines, véhicules utilitaires, outillages, pièces détachées et produits consommables (sauf les produits pétroliers) importés pour les activités minières relatives au titre minier. Ces avantages comprennent l'exonération de tout droit et toute taxe de douane, de la taxe de statistique et de la TVA sur l'importation et l'exportation de tous ces biens. Toutefois, les véhicules de tourisme et les biens personnels sont assujettis à la taxe de statistique. Le détenteur d'un permis d'exploitation, ses prestataires de services et fournisseurs bénéficient de l'exonération de tout droit et de toute taxe de douane, de la taxe de statistique et de la TV A sur l'importation et l'exportation de tous les biens d'équipement, machines, véhicules utilitaires et outillages importés pour les activités minières relatives au titre minier jusqu'à la date de la première production commerciale Il n'en est pas de même pour les véhicules de tourisme et les biens personnels qui sont assujettis à la taxe de statistique. L'exportation de toute substance minérale par un titulaire est exonérée de tout droit et de toute taxe de douane de la taxe de statistique et de la TVA. Une convention d'investissement peut stipuler d'autres avantages, dans les conditions prévues par les textes en vigueur.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "54",
+          "content": "REGIME DE CHANGE Le titulaire est soumis au régime de change de droit commun Direction générale des mines et de la géologie: analyse par spectrophotométrie à absorption atomique. Head office of mines and geology: analyse by atomic absorption spectrophotometry (ASS).",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        },
+        {
+          "num": "55",
+          "content": "PARTICIPATION DE L’ETAT Le gouvernement peut dans certaines circonstances appropriées et au nom de l'Etat togolais, participer aux activités de prospection de recherche ou d'exploitation minière ou à la commercialisation des substances minérales Le gouvernement prend une participation gratuite de dix (10) pour cent du capital de l'investissement sauf dans les activités artisanales. Une participation supplémentaire au capital peut aussi être prévue au bénéfice du gouvernement ou du secteur privé togolais, qui en principe, peut atteindre vingt pour cent (20%) de ce capital. Les droits et obligations et les autres modalités de la participation supplémentaire seront précisés dans une convention d'investissement, ou un contrat d'association.",
+          "needsReview": false,
+          "chapitre": "Titre VII - DISPOSITIONS ECONOMIQUES",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s7",
+      "label": "Titre VIII - ADMINISTRATION",
+      "available": true,
+      "articles": [
+        {
+          "num": "56",
+          "content": "POUVOIRS DU MINISTRE CHARGE DES MINES Le ministre chargé des mines est responsable de l'application de la politique minière et de l'exécution de la présente loi et des textes d'application. Il négocie les conventions d'investissement et les contrats d'association et les propose pour approbation par décret pris en conseil des ministres.",
+          "needsReview": false,
+          "chapitre": "Titre VIII - ADMINISTRATION",
+          "section": null
+        },
+        {
+          "num": "57",
+          "content": "POUVOIRS DU DIRECTEUR GENERAL DES MINES ET DE LA GEOLOGIE ET DE SES AGENTS Sous l'autorité du ministre chargé des mines, le directeur général des mines et de la géologie veille à l'exécution de la présente loi et des textes d'application. Il exerce la surveillance administrative et technique des activités minières et de la commercialisation des substances minérales. Le directeur général recueille, élabore; conserve et diffuse la documentation sur le' sous-sol de la République Togolaise et ses substances minérales. Le directeur général établit et maintient des cartes, des plans, des registres, des correspondances et autres documents concernant toute zone et toute substance minérale réservées et tous droits miniers et autorisations de commercialisation. Cette documentation est publique, exceptés la correspondance et autres documents concernant des titres ou autorisations auxquels s'applique une obligation de confidentialité. Le directeur général et ses agents ont droit d'accès à tout moment à toute activité minière et de commercialisation pour se renseigner sur les conditions relatives à ces activités. Ils sont habilités à examiner les registres, les plans, les livres de comptes et les autres documents d'un titulaire, à prendre des échantillons de substances minérales sur tout lieu de prospection, de recherches, d'exploitation ou de commercialisation et à donner des instructions relatives à la bonne conduite de ces activités. Ils constatent toute infraction aux dispositions de la présente loi ou des textes d'application ils adressent aux contrevenants toute notification prévue par la présente loi ou ses textes d'application. Le directeur général reçoit, garde ou fait garder sous secret professionnel tout rapport et autres documents ou renseignements fournis par les titulaires. La confidentialité de ces données s'impose à tout agent et couvre toute là durée du titre minier ou de l'autorisation de commercialisation concernée. Le directeur général exige et fait recouvrer tous droits et frais, redevances superficiaires et redevances minières Direction générale des mines et de la géologie: Four de fusion Head office of mines and geology: smelting furnace.",
+          "needsReview": false,
+          "chapitre": "Titre VIII - ADMINISTRATION",
+          "section": null
+        },
+        {
+          "num": "58",
+          "content": "INFRACTIONS ET PENALITES. A. Est puni d'une amende de 1.000.000 à 5.000.000 francs CFA et d'un emprisonnement d'un mois à un an ou de l'une de ces deux peines seulement quiconque : 1. se livre d'une façon illicite à l'extraction, à l'achat ou à la vente des substances minérales; dans ces cas, ces substances sont saisies et leur confiscation est prononcée par les tribunaux; 2. fait sciemment une fausse déclaration pour obtenir un titre minier ou une autorisation de commercialisation ou tient sciemment de faux registres, plans, livres de comptes ou autres 'documents ou dépose sciemment de faux rapports ou autres documents ou dépose sciemment de faux rapports ou autres documents ; 3. contrevient, de façon, grave et répétée, aux obligations concernant l'hygiène ou la sécurité des personnes, des biens, ou aux obligations sur l'environnement, un gisement ou autres aspects techniques; 4. manque, de façon substantielle et répétée, à des obligations administratives ou fiscales; 5. commet de façon continue ou répétée des actes ou négligences sanctionnées à l'alinéa B du présent article. Le gouvernement peut, par acte ayant la même nature que l'acte d'octroi du titre minier ou de l'autorisation de commercialisation, annuler tout titre ou toute autorisation d'une personne condamnée pour l'une des infractions précisées ci-dessus. B. Est puni d'une amende de 100.000 à 1.000.000 francs CFA quiconque: 1. détruit, déplace ou modifie d'une façon illicite des bornes de délimitation des périmètres ; 2. falsifie les inscriptions portées sur un titre minier ou une autorisation de commercialisation; 3. achète des substances minérales auprès d'une personne qui n'est pas titulaire de titre minier, sans prendre les précautions d'usage pour connaître le statut de la personne avec laquelle il traite; 4. fournit des renseignements matériellement inexacts relatifs à une demande pour un titre minier ou une autorisation de commercialisation, manque d'établir les registres, les plans, les livres de comptes ou autres· documents exigés, les tient dans un état incomplet ou inexact ou néglige de déposer des rapports ou autres documents ou de donner les avis exigés; 5. conduit les activités d'une manière qui ne respecte pas les règles de l’art ou qui met en danger des personnes, des biens, l'environnement ou un gisement; 6. manque d'effectuer, en temps utile, un paiement dû au gouvernement, sauf en cas de contestation de bonne foi. 7. refuse d'accorder à l'administration l'accès aux activités ou aux registres, plans, livres de comptes et autres documents ou d'exécuter un ordre légitime émanant du directeur général ou de ses agents; 8. commet de façon continue ou répétée des actes ou négligences sanctionnées à 1’alinéa C du présent article. C. Est puni d'une amende de 500.000 à 1.000.000 francs CFA quiconque: 1. néglige de tenir les registres, les plans, les livres de comptes et autres documents d'une manière complète, exacte et à jour; 2. néglige de déposer des rapports et autres documents en temps utile; 3. manque de mener ses activités d'une manière régulière et prudente ou d'observer des règlements ou des instructions même si cela de m.et pas en danger l'hygiène ou la sécurité des personnes et des biens ou l’environnement ou un gisement. D. Les peines prévues aux alinéas A, B, et C du présent article pourront être portées jusqu'au double en cas de récidive dans les douze mois qui suivent la première condamnation. E. D’autres infractions et peines peuvent être fixées par la loi. F. Les taux de l’ensemble de ces amendes peuvent être révisés par la loi.",
+          "needsReview": false,
+          "chapitre": "Titre VIII - ADMINISTRATION",
+          "section": null
+        },
+        {
+          "num": "59",
+          "content": "CONSTAT DES INFRACTIONS Les infractions à la présente loi ou aux textes d'application sont constatées par les agents assermentés de la direction générale des mines et de la géologie et par tous autres agents spécialement habilités à cet effet, lesquels pourront, s'il y a lieu, procéder aux enquêtes, saisies et perquisitions et dresser procès-verbal de leurs constatations. Les procès-verbaux dressés en vertu du présent article font foi jusqu'à preuve contraire.",
+          "needsReview": false,
+          "chapitre": "Titre VIII - ADMINISTRATION",
+          "section": null
+        },
+        {
+          "num": "60",
+          "content": "DIFFERENDS En cas de désaccord entre le titulaire et le représentant du gouvernement sur un engagement relatif aux travaux et aux dépenses ou sur un programme de développement et d'exploitation. Sur des informations fournies dans une demande de titre minier, sur un plan de conduite des activités, sur un programme d'emploi, de formation ou de fournisseurs, ou sur toute autre gestion de nature administrative ou technique, le gouvernement et le titulaire peuvent désigner un ou plusieurs experts indépendants pour résoudre ce litige. Toutefois, à moins que le ministre chargé des mines n'en décide ou qu'une convention d'investissement n'en dispose autrement, les experts n'interviendront qu'à titre consultatif. Tout contrevenant à la présente loi ou aux textes d'application aura le doit d'être entendu par le ministre chargé des mines et de présenter toutes les explications et les preuves susceptibles de réfuter ou d'atténuer l'infraction invoquée. Toutefois, la décision du ministre en ce qui concerne l'infraction sera définitive, sous réserve du recours prévu à l'alinéa suivant. Toute personne qui conteste une décision rendue dans les matières visées aux alinéas ci-dessus peut saisir les juridictions compétentes de la République Togolaise ou, si cela est prévu dans une convention d'investissement, un tribunal arbitral. Les droits d'une telle personne seront suspendus en attendant le règlement du litige à moins que la personne concernée ne fournisse une garantie en forme et montant acceptables au ministre chargé des mines. Pendant ce temps et sous l'autorité du ministre, le directeur général des mines et de la géologie peut prendre toutes mesures conservatoires qu'il juge nécessaires pour la protection des personnes, des biens, de l'environnement ou d'un gisement.",
+          "needsReview": false,
+          "chapitre": "Titre VIII - ADMINISTRATION",
+          "section": null
+        }
+      ]
+    },
+    {
+      "id": "minier-s8",
+      "label": "Titre IX - DISPOSITIONS FINALES",
+      "available": true,
+      "articles": [
+        {
+          "num": "61",
+          "content": "DROITS ET ACCORDS ANTERIEURS Les autorisations, permis et concessions portant sur les activités minières ou de commercialisation en cours de validité à la date d'entrée en vigueur de la présente loi restent valables pour la durée, les superficies et les substances minérales pour lesquelles ils ont été délivrés. Néanmoins, les bénéficiaires de ces autorisations, permis, concessions ou accords devront se conformer à toutes les obligations découlant de la présente loi et des textes d'application qui ne sont pas contraires à leurs titres ou aux accords qui leur sont applicables.",
+          "needsReview": false,
+          "chapitre": "Titre IX - DISPOSITIONS FINALES",
+          "section": null
+        },
+        {
+          "num": "62",
+          "content": "ABROGATION DE TEXTES ANTERIEURS Sont abrogées toutes dispositions antérieures contraires à la présente loi et notamment: 1. le décret du 27 février 1924 modifié par le décret du 22 juillet 1924 réglementant les autorisations personnelles en matière minière; 2. l'arrêté n° 205-53/ TP du 23 mars 1953 plaçant les substances minérales de la 1ère catégorie (métaux précieux et pierres précieuses) sous le régime de la réserve; 3. l'ordonnance n°39 du 24 octobre 1967 fixant les conditions d'ouverture de bureau d'achat de diamants; 4. l'ordonnance n° 35 du 18 octobre 1973 fixant le régime des mines et des carrières; 5. le décret n073-174 du 18 octobre 1973 portant application de l'ordonnance n035 du 18 octobre 1973 ; 6. l'arrêté interministériel n° 008/MIMREH/MFE du 16 octobre 1979 remplaçant les arrêtés n° 38/MTP/MFE du 27 décembre 1968 et n°65/MTP/MFE du 21 novembre 1970 portant fixation de redevances pour extraction de carrières.",
+          "needsReview": false,
+          "chapitre": "Titre IX - DISPOSITIONS FINALES",
+          "section": null
+        },
+        {
+          "num": "63",
+          "content": "DISPOSITION PARTICULIERE Une loi déterminera les conditions dans lesquelles l'exploitation des ressources minières dans une localité devra contribuer au développement local et régional. Pierres marbrières et pierres ornementales. Marble and ornamental stones. 37: granite vert (greenish granite). 20: gneiss finement lité (thinly bedded gneiss). 30: cipolin vert (greenish cipolin).",
+          "needsReview": false,
+          "chapitre": "Titre IX - DISPOSITIONS FINALES",
+          "section": null
+        },
+        {
+          "num": "64",
+          "content": "TEXTES REGLEMENTAIRES D’APPLICATION Les textes réglementaires d’application préciseront les dispositions particulières de la présente loi.",
+          "needsReview": false,
+          "chapitre": "Titre IX - DISPOSITIONS FINALES",
+          "section": null
+        },
+        {
+          "num": "65",
+          "content": "La présente loi sera exécutée comme loi de l’Etat; elle sera publiée au journal officiel de la République togolaise.",
+          "needsReview": false,
+          "chapitre": "Titre IX - DISPOSITIONS FINALES",
+          "section": null
+        }
+      ]
+    }
+  ]
+}

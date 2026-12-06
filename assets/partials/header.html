@@ -1,0 +1,398 @@
+<!--
+  Header partagé par toutes les pages du site.
+  Chargé dynamiquement par assets/js/app.js (fonction loadPartials), qui fait
+  un fetch() de ce fichier et l'injecte dans <div id="site-header"></div>.
+
+  Pourquoi un partial plutôt que de dupliquer ce code dans chaque page ?
+  -> Un seul endroit à modifier pour changer la navigation sur les 10+ pages
+     du site. C'est l'équivalent "sans build step" d'un composant <Header />.
+
+  Tous les liens sont en chemin absolu depuis la racine (/xxx.html) : le site
+  doit donc être servi depuis sa racine (voir README.md, section "Lancer en
+  local"). Ouvrir un fichier directement avec file:// ne fonctionnera pas
+  pour fetch() — c'est une limitation du navigateur, pas un bug du site.
+-->
+<div class="relative" id="mega-nav-root">
+  <header class="site-header" id="site-header-el">
+    <a href="/dptat-site/index.html" class="brand">
+      <span class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M5 7v7a7 7 0 0 0 14 0V7"/></svg>
+      </span>
+      <span class="stack" style="line-height:1.1;">
+        <span class="brand-name">Droit Pour Tous</span>
+        <span class="brand-sub">AU TOGO</span>
+      </span>
+    </a>
+
+    <button type="button" class="mobile-nav-toggle btn btn-outline" id="mobile-nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <nav class="mega-nav" aria-label="Navigation principale" id="mega-nav">
+      <a href="/dptat-site/recherche.html">Rechercher</a>
+
+      <button type="button" data-menu="corpus" aria-expanded="false" aria-controls="panel-corpus">
+        Corpus juridique
+        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <button type="button" data-menu="annuaire" aria-expanded="false" aria-controls="panel-annuaire">
+        Annuaire des avocats
+        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <button type="button" data-menu="espaces" aria-expanded="false" aria-controls="panel-espaces">
+        Espaces
+        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+
+      <a href="/dptat-site/contribuer.html">Contribuer</a>
+    </nav>
+
+    <div class="row gap-3" style="align-items:center;">
+      <div class="row gap-2" id="account-widget" style="align-items:center;"></div>
+
+      <a href="https://github.com/" class="btn btn-primary" id="code-source-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.4 7.86 10.94.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.52 11.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        Code source
+      </a>
+    </div>
+  </header>
+
+  <div class="mega-overlay" id="mega-overlay"></div>
+
+  <!-- Panneau "Corpus juridique" -->
+  <div class="mega-panel" data-panel="corpus" id="panel-corpus">
+    <div class="mega-panel-list">
+      <span class="eyebrow" style="padding:0 10px 10px;">Textes disponibles</span>
+      <a href="/dptat-site/sources.html#constitution" class="mega-row" style="--row-index:0;">
+        <span class="badge" style="background:#1b5fa8;">CO</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Constitution</span>
+          <span class="mega-row-desc">125 articles, texte intégral sourcé</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_civil" class="mega-row" style="--row-index:1;">
+        <span class="badge" style="background:#2a7d6b;">CC</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code civil</span>
+          <span class="mega-row-desc">1956 — intégral (2212/2281 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_penal" class="mega-row" style="--row-index:2;">
+        <span class="badge" style="background:#9a3324;">CP</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code pénal</span>
+          <span class="mega-row-desc">2015 — intégral (1206 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#auscgie" class="mega-row" style="--row-index:3;">
+        <span class="badge" style="background:#6a3d9a;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">AUSCGIE (OHADA)</span>
+          <span class="mega-row-desc">2014 — intégral (1103 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cpf" class="mega-row" style="--row-index:4;">
+        <span class="badge" style="background:#b5651d;">PF</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code des personnes et de la famille</span>
+          <span class="mega-row-desc">2012 — intégral (734 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#foncier" class="mega-row" style="--row-index:5;">
+        <span class="badge" style="background:#1f7a4d;">FD</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code foncier et domanial</span>
+          <span class="mega-row-desc">2018 — intégral (724 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cgi" class="mega-row" style="--row-index:6;">
+        <span class="badge" style="background:#8a1f2b;">CGI</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code général des impôts</span>
+          <span class="mega-row-desc">2025 — intégral (1197 articles, CGI + LPF)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cpp" class="mega-row" style="--row-index:7;">
+        <span class="badge" style="background:#4a3b8a;">CPP</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de procédure pénale</span>
+          <span class="mega-row-desc">1983 — intégral (562 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#enfant" class="mega-row" style="--row-index:8;">
+        <span class="badge" style="background:#0f7a8c;">ENF</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de l'enfant</span>
+          <span class="mega-row-desc">2007 — intégral (457 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#marine_marchande" class="mega-row" style="--row-index:9;">
+        <span class="badge" style="background:#0a5c7a;">MM</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de la marine marchande</span>
+          <span class="mega-row-desc">2016 — intégral (539 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#auscoop" class="mega-row" style="--row-index:10;">
+        <span class="badge" style="background:#6a4c93;">CO</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">AUSCOOP (OHADA)</span>
+          <span class="mega-row-desc">Sociétés coopératives — 2010, intégral (397 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#travail" class="mega-row" style="--row-index:11;">
+        <span class="badge" style="background:#b5651d;">CT</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code du travail</span>
+          <span class="mega-row-desc">2021 — intégral (378 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cima_assurances" class="mega-row" style="--row-index:12;">
+        <span class="badge" style="background:#2d6a4f;">CIMA</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code des assurances CIMA</span>
+          <span class="mega-row-desc">2019 — intégral, 8 Livres (644 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cima_traite" class="mega-row" style="--row-index:13;">
+        <span class="badge" style="background:#2d6a4f;">CIMA</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Traité CIMA</span>
+          <span class="mega-row-desc">1992 — intégral (69 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#cpc" class="mega-row" style="--row-index:14;">
+        <span class="badge" style="background:#1d4e89;">CPC</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de procédure civile</span>
+          <span class="mega-row-desc">2021 — intégral (345 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#aupsrve" class="mega-row" style="--row-index:15;">
+        <span class="badge" style="background:#90949c;">VE</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">AUPSRVE (OHADA)</span>
+          <span class="mega-row-desc">2023 — intégral (448 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#decentralisation" class="mega-row" style="--row-index:16;">
+        <span class="badge" style="background:#90949c;">DL</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Décentralisation et libertés locales</span>
+          <span class="mega-row-desc">2019 — intégral (319 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#audcg" class="mega-row" style="--row-index:17;">
+        <span class="badge" style="background:#90949c;">CG</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA : Droit commercial général (AUDCG)</span>
+          <span class="mega-row-desc">2010 — intégral (307 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_electoral" class="mega-row" style="--row-index:18;">
+        <span class="badge" style="background:#90949c;">EL</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code électoral du Togo</span>
+          <span class="mega-row-desc">2024 — intégral (261 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#aupcap" class="mega-row" style="--row-index:19;">
+        <span class="badge" style="background:#90949c;">CP</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">AUPCAP (OHADA)</span>
+          <span class="mega-row-desc">2015 — intégral (377 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_douanes" class="mega-row" style="--row-index:20;">
+        <span class="badge" style="background:#90949c;">DO</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code des douanes du Togo</span>
+          <span class="mega-row-desc">2018 — 396 articles + 78 lexique (401 attendus)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#aus" class="mega-row" style="--row-index:21;">
+        <span class="badge" style="background:#90949c;">AS</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA : Sûretés (AUS)</span>
+          <span class="mega-row-desc">2010 — intégral (228 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_presse" class="mega-row" style="--row-index:22;">
+        <span class="badge" style="background:#90949c;">PR</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de la presse et de la communication</span>
+          <span class="mega-row-desc">2020 — intégral (180 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_sante_publique" class="mega-row" style="--row-index:23;">
+        <span class="badge" style="background:#e0588a;">SP</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de la santé publique</span>
+          <span class="mega-row-desc">2009 — intégral (622 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_route" class="mega-row" style="--row-index:24;">
+        <span class="badge" style="background:#4a7fd6;">CR</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code de la route</span>
+          <span class="mega-row-desc">2013 — intégral (30 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_minier" class="mega-row" style="--row-index:25;">
+        <span class="badge" style="background:#8a6d3b;">CM</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code minier</span>
+          <span class="mega-row-desc">1996 — texte de base (65 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#code_minier_modif_2003" class="mega-row" style="--row-index:26;">
+        <span class="badge" style="background:#8a6d3b;">CM</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Code minier — loi modificative</span>
+          <span class="mega-row-desc">2003 — Loi n°2003-012</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#auctmr" class="mega-row" style="--row-index:27;">
+        <span class="badge" style="background:#2e7d6b;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA — Transport de marchandises par route</span>
+          <span class="mega-row-desc">2003 — intégral (31 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#aua" class="mega-row" style="--row-index:28;">
+        <span class="badge" style="background:#2e7d6b;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA — Droit de l'arbitrage (AUA)</span>
+          <span class="mega-row-desc">2017 — intégral (36 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#mediation" class="mega-row" style="--row-index:29;">
+        <span class="badge" style="background:#2e7d6b;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA — Médiation</span>
+          <span class="mega-row-desc">2017 — intégral (18 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#audcif" class="mega-row" style="--row-index:30;">
+        <span class="badge" style="background:#2e7d6b;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA — Droit comptable et information financière</span>
+          <span class="mega-row-desc">2017 — intégral (123 articles)</span>
+        </span>
+      </a>
+      <a href="/dptat-site/sources.html#sycebnl" class="mega-row" style="--row-index:31;">
+        <span class="badge" style="background:#2e7d6b;">OH</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">OHADA — Système comptable des entités à but non lucratif</span>
+          <span class="mega-row-desc">2022 — Acte uniforme (28 articles)</span>
+        </span>
+      </a>
+    </div>
+    <div class="mega-panel-preview">
+      <span class="eyebrow text-accent">Article premier — Constitution</span>
+      <blockquote style="margin:0; font-size:13.5px; line-height:1.55; color:var(--color-ink); border-left:2px solid var(--color-accent); padding-left:12px;">« La République togolaise est un Etat de droit, laïc, démocratique et social […] »</blockquote>
+      <a href="/dptat-site/sources.html#constitution" style="font-size:12.5px; font-weight:600;">Lire le texte complet →</a>
+    </div>
+  </div>
+
+  <!-- Panneau "Annuaire des avocats" -->
+  <div class="mega-panel" data-panel="annuaire" id="panel-annuaire">
+    <div class="mega-panel-list">
+      <span class="eyebrow" style="padding:0 10px 10px;">Annuaire</span>
+      <a href="/dptat-site/annuaire.html" class="mega-row" style="--row-index:0;">
+        <span class="badge" style="background:#1b5fa8;">RE</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Rechercher un avocat</span>
+          <span class="mega-row-desc">Filtrer par ville ou spécialité</span>
+        </span>
+      </a>
+      <a href="/dptat-site/annuaire.html#carte" class="mega-row" style="--row-index:1;">
+        <span class="badge" style="background:#2a7d6b;">CA</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Carte interactive</span>
+          <span class="mega-row-desc">Cabinets situés à Lomé</span>
+        </span>
+      </a>
+      <a href="/dptat-site/contribuer.html" class="mega-row" style="--row-index:2;">
+        <span class="badge" style="background:#90949c;">AJ</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Ajouter mon cabinet</span>
+          <span class="mega-row-desc">Rejoindre l'annuaire</span>
+        </span>
+      </a>
+    </div>
+    <div class="mega-panel-preview">
+      <span class="eyebrow text-accent">Chiffre vérifié</span>
+      <span style="font-size:26px; font-weight:800;">5 avocats</span>
+      <span style="font-size:12.5px; line-height:1.5; color:var(--color-muted);">Référencés à Lomé — source : liste de l'Ambassade d'Allemagne à Lomé, 29/07/2025.</span>
+      <a href="/dptat-site/annuaire.html" style="font-size:12.5px; font-weight:600;">Voir l'annuaire →</a>
+    </div>
+  </div>
+
+  <!-- Panneau "Espaces" (par profil) -->
+  <div class="mega-panel" data-panel="espaces" id="panel-espaces">
+    <div class="mega-panel-list">
+      <span class="eyebrow" style="padding:0 10px 10px;">Un espace pour chaque profil</span>
+      <a href="/dptat-site/espaces/etudiants.html" class="mega-row" style="--row-index:0;">
+        <span class="badge" style="background:#2a3138;">ET</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Étudiants</span>
+          <span class="mega-row-desc">Fiches de révision issues du corpus sourcé</span>
+        </span>
+      </a>
+      <a href="/dptat-site/espaces/citoyens.html" class="mega-row" style="--row-index:1;">
+        <span class="badge" style="background:#3a3d42;">CI</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Citoyens</span>
+          <span class="mega-row-desc">Consultation libre et gratuite</span>
+        </span>
+      </a>
+      <a href="/dptat-site/espaces/cabinets.html" class="mega-row" style="--row-index:2;">
+        <span class="badge" style="background:#15171a;">CB</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Cabinets</span>
+          <span class="mega-row-desc">Accès multi-utilisateurs</span>
+        </span>
+      </a>
+      <a href="/dptat-site/espaces/contributeurs.html" class="mega-row" style="--row-index:3;">
+        <span class="badge" style="background:#1b5fa8;">CT</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Contributeurs</span>
+          <span class="mega-row-desc">Code ouvert, signalement, sources</span>
+        </span>
+      </a>
+      <a href="/dptat-site/atelier.html" class="mega-row" style="--row-index:4;">
+        <span class="badge" style="background:#012c1f;">AT</span>
+        <span class="stack" style="gap:1px;">
+          <span class="mega-row-title">Atelier professionnel</span>
+          <span class="mega-row-desc">Avocats, huissiers : onglets, délais, export PDF</span>
+        </span>
+      </a>
+    </div>
+    <div class="mega-panel-preview">
+      <span class="eyebrow text-accent">Projet ouvert</span>
+      <span style="font-size:14.5px; font-weight:700;">Construit avec la communauté</span>
+      <span style="font-size:12.5px; line-height:1.5; color:var(--color-muted);">Chaque profil a un espace pensé pour son usage : révision, consultation, gestion de cabinet ou contribution au corpus.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation mobile simplifiée (pas de mega menu, juste une liste) -->
+<nav class="mobile-nav" id="mobile-nav" hidden
+     style="position:fixed; inset:0; top:var(--header-height); z-index:70; background:#fff; padding:var(--space-6);">
+  <div class="stack gap-4">
+    <a href="/dptat-site/index.html">Accueil</a>
+    <a href="/dptat-site/recherche.html">Rechercher</a>
+    <a href="/dptat-site/sources.html">Corpus juridique</a>
+    <a href="/dptat-site/annuaire.html">Annuaire des avocats</a>
+    <a href="/dptat-site/espaces/etudiants.html">Espace étudiants</a>
+    <a href="/dptat-site/espaces/citoyens.html">Espace citoyens</a>
+    <a href="/dptat-site/espaces/cabinets.html">Espace cabinets</a>
+    <a href="/dptat-site/espaces/contributeurs.html">Espace contributeurs</a>
+    <a href="/dptat-site/atelier.html">Atelier professionnel</a>
+    <a href="/dptat-site/mes-favoris.html">Mes favoris</a>
+    <a href="/dptat-site/contribuer.html">Contribuer</a>
+  </div>
+</nav>

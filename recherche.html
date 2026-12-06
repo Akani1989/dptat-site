@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechercher — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>mark { background: #fde68a; padding: 0 2px; border-radius: 3px; }</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="section stack gap-6" style="max-width:860px; margin:0 auto;">
+  <div class="stack gap-2">
+    <h1 style="font-size:var(--text-2xl);">Rechercher dans le corpus</h1>
+    <p class="text-muted" style="margin:0;">
+      Recherche plein texte, exécutée entièrement dans votre navigateur (aucune donnée n'est envoyée à un serveur).
+      <span id="search-status"></span>
+    </p>
+  </div>
+
+  <form id="search-form" class="row" style="align-items:stretch; border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+    <div style="flex:1; position:relative;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#90949c" stroke-width="2" style="position:absolute; left:18px; top:50%; transform:translateY(-50%);" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search-input" type="text" autofocus placeholder="Ex : président, mariage, collectivités territoriales…"
+             style="width:100%; box-sizing:border-box; height:52px; padding:0 18px 0 48px; font-size:15px; font-family:inherit; border-radius:var(--radius-md) 0 0 var(--radius-md); border:1px solid var(--color-border-strong); border-right:none; background:var(--color-bg-soft);">
+    </div>
+    <button type="submit" class="btn btn-accent" style="border-radius:0 var(--radius-md) var(--radius-md) 0; height:52px; padding:0 28px;">Rechercher</button>
+  </form>
+
+  <div id="search-results"></div>
+
+  <p class="text-muted" style="font-size:12.5px;">
+    Le corpus indexé ici est volontairement limité (Constitution complète, extrait de test du Code civil).
+    Voir <a href="/dptat-site/sources.html">Sources</a> pour la liste des textes disponibles et leur statut.
+  </p>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+<script src="/dptat-site/assets/js/search.js" defer></script>
+</body>
+</html>

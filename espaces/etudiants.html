@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace étudiants — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-6);">
+    <span class="eyebrow">Espace étudiants</span>
+    <h1 style="font-size:var(--text-2xl); max-width:640px;">Réviser avec le texte exact, pas un résumé approximatif.</h1>
+    <p class="text-muted" style="margin:0; max-width:560px;">
+      Chaque article affiché ici est le texte officiel, découpé automatiquement depuis le document source —
+      jamais reformulé par une IA. Pratique pour préparer un exposé, un partiel ou un oral sans craindre une
+      citation inexacte.
+    </p>
+  </section>
+
+  <section class="section" style="padding-top:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;">
+    <div class="card stack gap-2">
+      <span class="eyebrow text-accent">1. Trouver</span>
+      <h3 style="font-size:15px;">Rechercher un article</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">Utilisez la <a href="/dptat-site/recherche.html">recherche plein texte</a> pour localiser un article par mot-clé (ex : « mariage », « collectivités »).</p>
+    </div>
+    <div class="card stack gap-2">
+      <span class="eyebrow text-accent">2. Lire en contexte</span>
+      <h3 style="font-size:15px;">Voir le Titre / Chapitre</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">La <a href="/dptat-site/sources.html">visionneuse de corpus</a> affiche le sommaire complet : un article seul se comprend rarement sans son chapitre.</p>
+    </div>
+    <div class="card stack gap-2">
+      <span class="eyebrow text-accent">3. Citer correctement</span>
+      <h3 style="font-size:15px;">Référence exacte</h3>
+      <p class="text-muted" style="margin:0; font-size:13.5px; line-height:1.55;">Chaque texte affiche sa référence officielle (numéro de loi, Journal Officiel) à recopier dans vos travaux.</p>
+    </div>
+  </section>
+
+  <section class="section stack gap-4" style="padding-top:0;">
+    <h2 style="font-size:20px;">Pourquoi faire confiance au texte affiché ?</h2>
+    <p class="text-muted" style="margin:0; max-width:720px; line-height:1.6;">
+      Le projet applique une règle stricte : <strong>aucun texte n'est reformulé ni généré</strong>. Un programme
+      (écrit en Rust, open-source) télécharge le PDF officiel, vérifie son empreinte numérique (SHA-256), puis
+      découpe le texte article par article. Tout passage ambigu est marqué « à vérifier » plutôt que deviné.
+      Voir la section <a href="/dptat-site/index.html#tracabilite">Traçabilité</a> sur l'accueil pour un exemple concret,
+      et <a href="/dptat-site/docs/ARCHITECTURE.md">la documentation technique</a> pour le détail du pipeline.
+    </p>
+    <a href="/dptat-site/sources.html" class="btn btn-accent" style="align-self:flex-start;">Parcourir le corpus</a>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/dptat-site/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribuer — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="section stack gap-8" style="max-width:920px; margin:0 auto;">
+
+  <div class="stack gap-2">
+    <h1 style="font-size:var(--text-2xl);">Contribuer au projet</h1>
+    <p class="text-muted" style="margin:0;">Signalez une erreur, proposez une source, ou rejoignez l'annuaire — chaque contribution est vérifiée avant publication.</p>
+  </div>
+
+  <!-- Workflow pédagogique -->
+  <section class="stack gap-4">
+    <h2 style="font-size:18px;">Comment une contribution est traitée</h2>
+    <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;">
+      <div class="card stack gap-1">
+        <span class="eyebrow text-accent">1</span>
+        <strong style="font-size:13.5px;">Réception</strong>
+        <p class="text-muted" style="margin:0; font-size:12.5px; line-height:1.5;">Le message arrive par email avec le type de contribution.</p>
+      </div>
+      <div class="card stack gap-1">
+        <span class="eyebrow text-accent">2</span>
+        <strong style="font-size:13.5px;">Vérification</strong>
+        <p class="text-muted" style="margin:0; font-size:12.5px; line-height:1.5;">On confronte l'information à une source officielle (Journal Officiel, site institutionnel…).</p>
+      </div>
+      <div class="card stack gap-1">
+        <span class="eyebrow text-accent">3</span>
+        <strong style="font-size:13.5px;">Intégration</strong>
+        <p class="text-muted" style="margin:0; font-size:12.5px; line-height:1.5;">Si confirmée, la correction ou l'ajout est intégré aux données du site (voir /assets/data).</p>
+      </div>
+      <div class="card stack gap-1">
+        <span class="eyebrow text-accent">4</span>
+        <strong style="font-size:13.5px;">Publication</strong>
+        <p class="text-muted" style="margin:0; font-size:12.5px; line-height:1.5;">Le site est republié ; la source de la correction reste traçable dans l'historique du dépôt.</p>
+      </div>
+    </div>
+    <p class="text-muted" style="margin:0; font-size:12.5px;">
+      Une contribution sans source vérifiable n'est pas publiée — voir la « règle d'or » de l'
+      <a href="/dptat-site/espaces/contributeurs.html">espace contributeurs</a>.
+    </p>
+  </section>
+
+  <!-- Formulaire -->
+  <section class="card stack gap-4">
+    <h2 style="font-size:18px; margin:0;">Envoyer une contribution</h2>
+    <form id="contribute-form" class="stack gap-4">
+      <label class="stack gap-1">
+        <span class="eyebrow">Type de contribution</span>
+        <select id="contribute-type" style="padding:10px 14px; border-radius:9px; border:1px solid var(--color-border-strong);">
+          <option>Signaler une erreur de texte</option>
+          <option>Proposer une source (nouveau code, décret…)</option>
+          <option>Ajouter / corriger une fiche de l'annuaire</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label class="stack gap-1">
+        <span class="eyebrow">Votre message</span>
+        <textarea id="contribute-message" rows="6" placeholder="Décrivez précisément l'erreur ou la source (lien du document officiel si possible)…"
+                  style="padding:12px 14px; border-radius:9px; border:1px solid var(--color-border-strong); font-family:inherit; font-size:14px; resize:vertical;"></textarea>
+      </label>
+      <label class="stack gap-1">
+        <span class="eyebrow">Votre contact (optionnel)</span>
+        <input id="contribute-contact" type="text" placeholder="Email ou téléphone pour qu'on vous réponde"
+               style="padding:10px 14px; border-radius:9px; border:1px solid var(--color-border-strong);">
+      </label>
+      <button type="submit" class="btn btn-accent" style="align-self:flex-start;">Envoyer par email</button>
+      <p id="contribute-status" class="text-muted" style="margin:0; font-size:12.5px;"></p>
+    </form>
+    <p class="text-muted" style="margin:0; font-size:11.5px;">
+      Ce formulaire ouvre votre client mail habituel avec le message pré-rempli (le site est statique et ne
+      stocke aucune donnée de formulaire sur un serveur). Voir <code>assets/js/contribute.js</code> pour les
+      options d'évolution (formulaire hébergé, Issue GitHub automatique…).
+    </p>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="/dptat-site/assets/js/app.js" defer></script>
+<script src="/dptat-site/assets/js/contribute.js" defer></script>
+</body>
+</html>

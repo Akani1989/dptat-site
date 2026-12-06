@@ -1,0 +1,4 @@
+tools/corpus_parser/target/
+*.pyc
+__pycache__/
+.DS_Store
