@@ -26,7 +26,13 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: var(--font-base);
-  background: var(--color-bg);
+  /* Fond dégradé doux (pastel bleu/lavande) : fixe par rapport à la fenêtre
+     (et non au document) pour ne pas se répéter/sauter visiblement sur les
+     longues pages. Toutes les sections de contenu restent sur une surface
+     blanche opaque (.card, .site-header, etc.) par-dessus — ce dégradé n'est
+     vu que dans les marges/espaces entre ces surfaces. */
+  background: var(--bg-gradient-soft);
+  background-attachment: fixed;
   color: var(--color-ink);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -135,7 +141,45 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   background: var(--color-bg);
+  /* Ombre légère : sur le fond dégradé (voir body ci-dessus), une carte
+     blanche sans ombre se fond visuellement dans l'arrière-plan clair —
+     l'ombre la détache, comme les cartes de la maquette de référence. */
+  box-shadow: var(--shadow-sm);
 }
+
+/* Variante "dégradée" d'un bouton plein — réservée aux actions mises en
+   avant visuellement (ex. envoyer un message à l'assistant) : même rôle
+   que .btn-accent, mais surface en --gradient-brand plutôt qu'en couleur
+   plate. Toujours utilisée avec du texte blanc dessus (contraste vérifié
+   aux deux extrémités du dégradé). */
+.btn-gradient {
+  background: var(--gradient-brand); color: #fff;
+  box-shadow: 0 6px 18px -4px rgba(91, 79, 214, 0.45);
+}
+.btn-gradient:hover { filter: brightness(1.06); }
+.btn-gradient:disabled { filter: grayscale(0.4) brightness(1.15); box-shadow: none; }
+
+/* Pilule "teintée douce" : même rôle qu'une .pill-muted mais teintée dans
+   l'accent plutôt qu'en gris neutre — pour une étiquette informative liée
+   au contenu (ex. "Droit Togolais"), jamais pour une action. */
+.pill-soft-accent {
+  background: rgba(27, 95, 168, 0.1); color: var(--color-accent-dark);
+  border: 1px solid rgba(27, 95, 168, 0.18);
+}
+
+/* ---------- 4ter. Pertinence qualitative (assistant de recherche) --------
+   Jamais de faux pourcentage de confiance (le score interne est un simple
+   score de classement, pas une probabilité calibrée) : trois paliers
+   textuels calculés depuis le vrai score de assets/js/legal-search-core.js,
+   relatif au meilleur résultat de la recherche en cours — voir
+   relevanceTier() dans assets/js/assistant.js. */
+.relevance-pill {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-pill);
+  white-space: nowrap; flex-shrink: 0;
+}
+.relevance-pill.high { background: rgba(27, 95, 168, 0.12); color: var(--color-accent-dark); }
+.relevance-pill.medium { background: var(--color-bg-soft); color: var(--color-ink-soft); border: 1px solid var(--color-border); }
+.relevance-pill.low { background: transparent; color: var(--color-faint); border: 1px dashed var(--color-border-strong); }
 
 .badge {
   display: inline-flex;
@@ -213,9 +257,17 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
    dans header.html, qui documentait l'intention mais n'était pas définie). */
 #mega-nav-root { position: relative; }
 
+/* Décalage horizontal du header "flottant" par rapport au bord de la
+   fenêtre (voir .site-header ci-dessous) — réutilisé tel quel pour
+   recaler .mega-panel et .mega-overlay, qui se positionnent par rapport
+   au même conteneur mais ne doivent PAS bouger avec le header : sans ce
+   recalage, le panneau déroulant et le voile d'arrière-plan resteraient
+   décalés de --header-float-inset une fois le header lui-même inséré. */
+:root { --header-float-inset: 16px; }
+
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--header-float-gap);
   z-index: 50;
   display: flex;
   align-items: center;
@@ -223,18 +275,29 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   gap: var(--space-6);
   flex-wrap: wrap;
   padding: var(--space-4) var(--space-12);
-  border-bottom: 1px solid var(--color-border);
+  margin: var(--header-float-gap) var(--header-float-inset) 0;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
   /* Verre : la barre flotte au scroll et laisse deviner le contenu derrière
      elle, flouté — voir --glass-* dans tokens.css. */
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--shadow-md);
   transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) var(--ease-liquid), background var(--duration-base) ease;
 }
 .site-header.has-open-menu {
-  border-bottom-color: transparent;
+  border-color: transparent;
   background: var(--glass-bg-strong);
-  box-shadow: 0 1px 0 var(--color-border), 0 18px 30px -24px rgba(21, 23, 26, 0.18);
+  box-shadow: var(--shadow-lg);
+}
+@media (max-width: 720px) {
+  /* Même logique que .container/.section ci-dessus : moins de marge perdue
+     sur petit écran. --header-float-inset reste la seule source de vérité
+     pour .mega-panel (recalé ci-dessous), donc on la réduit ici plutôt que
+     de surcharger .site-header localement. */
+  :root { --header-float-inset: 8px; }
+  .site-header { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); }
 }
 @supports not (backdrop-filter: blur(1px)) {
   .site-header { background: var(--color-bg); }
@@ -304,8 +367,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 .mega-panel {
   position: absolute;
   top: 100%;
-  left: var(--space-12);
-  right: var(--space-12);
+  left: calc(var(--space-12) + var(--header-float-inset));
+  right: calc(var(--space-12) + var(--header-float-inset));
   /* Verre un peu plus opaque que --glass-bg : ce panneau porte beaucoup de
      texte (mega-row-title/desc) sur un fond qui peut être très chargé
      (le mega-overlay flouté derrière) — priorité à la lisibilité. */
@@ -464,7 +527,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 /* ---------- 8. Responsive -------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .mega-panel { left: var(--space-4); right: var(--space-4); }
+  .mega-panel { left: calc(var(--space-4) + var(--header-float-inset)); right: calc(var(--space-4) + var(--header-float-inset)); }
 }
 
 @media (max-width: 640px) {

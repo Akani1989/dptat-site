@@ -59,6 +59,23 @@
     return html;
   }
 
+  /**
+   * Étiquette de pertinence QUALITATIVE (jamais un pourcentage inventé — le
+   * score interne de legal-search-core.js est un score de classement, pas
+   * une probabilité calibrée : afficher "98%" donnerait une fausse précision
+   * scientifique à un simple tri). On calcule trois paliers à partir de
+   * deux signaux réels : le score du résultat RELATIF au meilleur résultat
+   * de cette recherche, et la couverture des mots de la requête (tous
+   * trouvés ou seulement une partie).
+   */
+  function relevanceTier(result, words, topScore) {
+    const fullCoverage = result._matchDistinct >= words.length;
+    const ratio = topScore > 0 ? result._matchScore / topScore : 1;
+    if (fullCoverage && ratio >= 0.6) return { cls: 'high', label: 'Pertinence élevée' };
+    if (ratio >= 0.3) return { cls: 'medium', label: 'Pertinence moyenne' };
+    return { cls: 'low', label: 'Pertinence faible' };
+  }
+
   function scrollToBottom(log) {
     log.scrollTop = log.scrollHeight;
     log.closest('main') && window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
@@ -87,15 +104,22 @@
       `;
     }
     const top = results.slice(0, 5);
-    const cards = top.map((r) => `
-      <a href="${r.sourceHref}" class="result-card">
+    const topScore = top[0]._matchScore || 0;
+    const cards = top.map((r, i) => {
+      const tier = relevanceTier(r, words, topScore);
+      return `
+      <a href="${r.sourceHref}" class="result-card${i === 0 ? ' is-top-result' : ''}">
         <div class="result-head">
           <span class="result-num">${escapeHtml(String(r.num))} <span class="result-section">— ${escapeHtml(r.sectionLabel)}</span></span>
-          <span class="result-source">${escapeHtml(r.sourceLabel)}</span>
+          <span class="row gap-2" style="flex-wrap:nowrap;">
+            <span class="relevance-pill ${tier.cls}">${tier.label}</span>
+            <span class="result-source">${escapeHtml(r.sourceLabel)}</span>
+          </span>
         </div>
         <p class="result-excerpt">${buildExcerpt(r.content, words, 320)}</p>
       </a>
-    `).join('');
+    `;
+    }).join('');
     const intro = top.length === 1
       ? 'Voici ce que dit le texte officiel à ce sujet :'
       : `Voici ${top.length} articles du corpus qui correspondent à votre question, du plus au moins pertinent :`;

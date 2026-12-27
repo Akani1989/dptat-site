@@ -149,7 +149,14 @@
       scored.push({ entry, score, distinct });
     }
     scored.sort((a, b) => b.score - a.score || b.distinct - a.distinct);
-    return scored.slice(0, limit).map((s) => s.entry);
+    // On attache le score et le nombre de mots distincts trouvés à chaque
+    // entrée retournée (sans rien retirer : /recherche.html continue de lire
+    // les mêmes champs qu'avant). Ça sert à /assistant.html pour calculer une
+    // pertinence RELATIVE au meilleur résultat — jamais un pourcentage de
+    // confiance absolu, que ce score ne permet pas d'estimer honnêtement
+    // (ce n'est pas une probabilité calibrée). Voir relevanceTier() dans
+    // assets/js/assistant.js.
+    return scored.slice(0, limit).map((s) => ({ ...s.entry, _matchScore: s.score, _matchDistinct: s.distinct }));
   }
 
   /** Essaie de trouver un article précis par code + numéro (ex: "code_civil", "1737"). */
