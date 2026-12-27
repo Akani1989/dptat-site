@@ -14,6 +14,18 @@
   #map { height: 360px; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border); }
   .maplibregl-popup-content { font-family: Inter, sans-serif; font-size: 13px; padding: 10px 12px; }
   .maplibregl-popup-content strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
+
+  /* Carrousel défilant des avocats (données réelles, dupliquées pour une
+     boucle visuelle continue — voir le commentaire dans directory.js). */
+  .lawyer-carousel { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .lawyer-carousel-track { display: flex; gap: 12px; width: max-content; animation: lawyer-scroll 34s linear infinite; }
+  .lawyer-carousel:hover .lawyer-carousel-track, .lawyer-carousel-track:focus-within { animation-play-state: paused; }
+  .lawyer-carousel-card { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; cursor: pointer; font-size: 13px; white-space: nowrap; }
+  .lawyer-carousel-card:hover, .lawyer-carousel-card:focus-visible { border-color: var(--color-accent); }
+  @keyframes lawyer-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .lawyer-carousel-track { animation: none; overflow-x: auto; }
+  }
 </style>
 </head>
 <body>
@@ -26,7 +38,15 @@
     <p class="text-muted" style="margin:0;" id="provenance-note">—</p>
   </div>
 
+  <div class="lawyer-carousel" aria-label="Défilement des avocats de l'annuaire">
+    <div class="lawyer-carousel-track" id="lawyer-carousel-track"></div>
+  </div>
+
   <div class="row gap-3" style="flex-wrap:wrap;">
+    <label class="stack gap-1" style="flex:1 1 220px;">
+      <span class="eyebrow">Rechercher</span>
+      <input type="search" id="filter-search" placeholder="Nom, ville, spécialité…" style="padding:9px 14px; border-radius:9px; border:1px solid var(--color-border-strong); background:#fff; font-size:13.5px; width:100%;">
+    </label>
     <label class="stack gap-1">
       <span class="eyebrow">Ville</span>
       <select id="filter-city" style="padding:9px 14px; border-radius:9px; border:1px solid var(--color-border-strong); background:#fff; font-size:13.5px;"></select>

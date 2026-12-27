@@ -1,14 +1,40 @@
 /**
  * directory.js — Logique de l'annuaire des avocats (/annuaire.html).
  * ---------------------------------------------------------------------
- * Charge assets/data/lawyers.json et affiche :
+ * Charge les données des avocats et affiche :
  *   - une liste de cartes filtrable (par ville et par spécialité, en
  *     JS pur, sans backend),
  *   - un panneau de détail à droite avec les coordonnées cliquables
- *     (mailto:, tel:, lien Google Maps).
+ *     (mailto:, tel:, lien Google Maps),
+ *   - une carte MapLibre GL avec un marqueur par avocat géolocalisé.
  *
  * Les filtres sont de vrais filtres fonctionnels (pas une maquette) :
  * ils recalculent la liste affichée à chaque changement.
+ *
+ * --- Points d'extension prévus (non implémentés ici) --------------------
+ *
+ * 1) Source de données swappable (fichier statique → vraie API) :
+ *    toutes les données passent par `loadLawyerData()`, qui aujourd'hui
+ *    fait un simple `fetch('/dptat-site/assets/data/lawyers.json')`. Le jour où
+ *    l'annuaire est alimenté par une vraie API (ex. un futur backend du
+ *    "Projet 2", ou un registre public du Barreau), il suffit de
+ *    remplacer le corps de cette seule fonction — tout le reste du
+ *    fichier (filtres, rendu, carte) consomme déjà `{ lawyers, provenance }`
+ *    sans savoir d'où ça vient. Ne pas éparpiller des `fetch()` ailleurs
+ *    dans ce fichier.
+ *
+ * 2) Greffon d'animation/visuel 3D sur la carte :
+ *    après le chargement de la carte, `initMap()` appelle
+ *    `window.DPTAT_MAP_PLUGINS` (tableau de fonctions `(map, maplibregl) => void`,
+ *    vide par défaut) — voir plus bas. MapLibre GL supporte nativement
+ *    l'inclinaison de caméra (pitch) et les couches `fill-extrusion`
+ *    (bâtiments en relief) à partir d'une source vectorielle ; un futur
+ *    greffon peut ajouter une telle source + couche ici, ou toute autre
+ *    animation (ex. une bibliothèque three.js superposée au canvas de la
+ *    carte), sans toucher au reste de la logique de l'annuaire. Aucune
+ *    source vectorielle 3D réelle de Lomé n'étant disponible gratuitement
+ *    à ce jour, ce point reste un greffon vide et honnête plutôt qu'un
+ *    faux effet 3D.
  */
 
 (function () {
@@ -17,9 +43,23 @@
   let lawyers = [];
   let provenance = null;
   let selectedId = null;
-  let filters = { city: '', specialty: '' };
+  let filters = { city: '', specialty: '', q: '' };
+
+  function normalize(s) {
+    return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   let map = null;
   let markers = {};
+
+  /**
+   * Point d'extension : liste de greffons appelés avec (map, maplibregl)
+   * une fois la carte chargée (`map.on('load')`). Vide par défaut — voir
+   * l'en-tête du fichier. Un futur greffon (ex. bâtiments 3D, animation)
+   * peut pousser une fonction ici depuis un autre script chargé avant
+   * directory.js, sans modifier ce fichier.
+   *   window.DPTAT_MAP_PLUGINS.push(function (map, maplibregl) { ... });
+   */
+  window.DPTAT_MAP_PLUGINS = window.DPTAT_MAP_PLUGINS || [];
 
   function telHref(phone) { return 'tel:' + phone.replace(/\s+/g, ''); }
   function mapHref(address) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address + ', Togo'); }
@@ -39,10 +79,44 @@
   }
 
   function filteredLawyers() {
+    const q = normalize(filters.q);
     return lawyers.filter((l) =>
       (!filters.city || l.city === filters.city) &&
-      (!filters.specialty || l.specialty === filters.specialty)
+      (!filters.specialty || l.specialty === filters.specialty) &&
+      (!q || [l.name, l.city, l.specialty].some((field) => normalize(field).includes(q)))
     );
+  }
+
+  /**
+   * Carrousel défilant en haut de page : une carte par avocat (données
+   * réelles, jamais inventées), dupliquées une fois pour permettre une
+   * boucle visuelle continue en CSS (translateX(-50%) sur une piste deux
+   * fois plus longue que son contenu réel). Cliquer une carte sélectionne
+   * l'avocat, comme un clic sur la liste ou sur un marqueur de la carte.
+   */
+  function renderCarousel() {
+    const track = document.getElementById('lawyer-carousel-track');
+    if (!track || lawyers.length === 0) return;
+
+    const cardHTML = (l) => `
+      <button type="button" class="lawyer-carousel-card" data-id="${l.id}">
+        <span class="badge" style="width:26px; height:26px; background:#e8f1fb; color:var(--color-accent); font-size:11px;">${l.initials}</span>
+        ${l.name} — ${l.city}
+      </button>
+    `;
+    track.innerHTML = lawyers.map(cardHTML).join('') + lawyers.map(cardHTML).join('');
+
+    track.querySelectorAll('button[data-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedId = btn.dataset.id;
+        filters = { city: '', specialty: '', q: '' };
+        document.getElementById('filter-city').value = '';
+        document.getElementById('filter-specialty').value = '';
+        document.getElementById('filter-search').value = '';
+        renderList();
+        focusMarker(selectedId);
+      });
+    });
   }
 
   function renderList() {
@@ -103,8 +177,12 @@
       },
       center: [1.2159, 6.1304],
       zoom: 12.5,
+      // maxPitch > 0 : la caméra peut déjà s'incliner (Ctrl+glisser, ou
+      // map.easeTo({pitch:...}) programmatique) — utile si un futur
+      // greffon ajoute des bâtiments en relief (fill-extrusion).
+      maxPitch: 60,
     });
-    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
     map.on('load', () => {
       lawyers.forEach((l) => {
@@ -127,6 +205,12 @@
         markers[l.id] = marker;
       });
       updateMarkerStyles();
+
+      // Point d'extension 3D/animation — voir l'en-tête du fichier.
+      window.DPTAT_MAP_PLUGINS.forEach((plugin) => {
+        try { plugin(map, maplibregl); }
+        catch (e) { console.error('[annuaire] greffon carte en erreur :', e); }
+      });
     });
   }
 
@@ -184,9 +268,18 @@
     `;
   }
 
-  async function init() {
+  /**
+   * Source de données de l'annuaire — point d'extension API, voir
+   * l'en-tête du fichier. Retourne { lawyers: [...], provenance: {...} }.
+   * Aujourd'hui : fichier statique versionné avec le site.
+   */
+  async function loadLawyerData() {
     const res = await fetch('/dptat-site/assets/data/lawyers.json');
-    const data = await res.json();
+    return res.json();
+  }
+
+  async function init() {
+    const data = await loadLawyerData();
     lawyers = data.lawyers;
     provenance = data.provenance;
 
@@ -195,7 +288,11 @@
     populateFilterSelect('filter-city', 'city', 'Toutes les villes');
     populateFilterSelect('filter-specialty', 'specialty', 'Toutes les spécialités');
 
+    const searchInput = document.getElementById('filter-search');
+    searchInput.addEventListener('input', () => { filters.q = searchInput.value; renderList(); });
+
     selectedId = lawyers[0] ? lawyers[0].id : null;
+    renderCarousel();
     initMap();
     renderList();
   }
