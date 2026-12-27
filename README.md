@@ -56,6 +56,12 @@ Un site 100% statique (HTML/CSS/JS, sans backend, sans base de données) qui aff
 Et un outil séparé, **`tools/corpus_parser`**, écrit en Rust, qui transforme un PDF officiel en JSON structuré
 (article par article). C'est le pipeline qui *alimente* le site statique — il tourne à la demande (pas en continu).
 
+Et un second outil séparé, **`tools/mcp_server`**, un serveur [MCP](https://modelcontextprotocol.io) qui expose
+le même corpus (recherche, lecture d'un article précis, vérification de source, annuaire des avocats) à un
+assistant IA compatible (Claude Desktop, Claude Code...). Comme `corpus_parser`, il tourne à la demande, en local,
+sur la machine de qui veut s'en servir — il ne fait pas partie du site statique et ne casse pas sa promesse
+« zéro serveur ». Voir `tools/mcp_server/README.md`.
+
 ## 2. Structure du projet
 
 ```
