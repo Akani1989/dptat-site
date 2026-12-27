@@ -11,19 +11,24 @@
  *     (affichage immédiat depuis le cache, re-téléchargement en arrière-plan
  *     pour la prochaine visite — c'est la resynchronisation automatique).
  *   - Pages (navigation) : réseau d'abord, avec repli sur le cache si hors-ligne.
- *   - Tuiles de carte / polices / CDN (autre origine) : non interceptées,
+ *   - Tuiles de carte (MapLibre/OSM, autre origine) : non interceptées,
  *     laissées au comportement par défaut du navigateur.
+ *   - Police Inter : auto-hébergée depuis ce site (assets/fonts/inter/,
+ *     voir assets/css/fonts.css) depuis le 27/12/2026 — plus de dépendance
+ *     à Google Fonts, donc précachée comme n'importe quel autre fichier
+ *     statique du site (nécessaire pour un rendu correct hors-ligne).
  *
  * Pour ajouter un nouveau texte au corpus : ajouter son fichier JSON à
  * CORPUS_DATA ci-dessous (liste régénérée à la main pour l'instant).
  */
 
-const CACHE_VERSION = 'dptat-v2';
+const CACHE_VERSION = 'dptat-v3';
 
 const APP_SHELL = [
   '/dptat-site/',
   '/dptat-site/index.html',
   '/dptat-site/annuaire.html',
+  '/dptat-site/assistant.html',
   '/dptat-site/atelier.html',
   '/dptat-site/contribuer.html',
   '/dptat-site/mes-favoris.html',
@@ -33,14 +38,27 @@ const APP_SHELL = [
   '/dptat-site/espaces/citoyens.html',
   '/dptat-site/espaces/contributeurs.html',
   '/dptat-site/espaces/etudiants.html',
+  '/dptat-site/pratique/index.html',
+  '/dptat-site/pratique/logement.html',
   '/dptat-site/assets/css/main.css',
   '/dptat-site/assets/css/tokens.css',
+  '/dptat-site/assets/css/fonts.css',
+  '/dptat-site/assets/fonts/inter/inter-latin-400-normal.woff2',
+  '/dptat-site/assets/fonts/inter/inter-latin-500-normal.woff2',
+  '/dptat-site/assets/fonts/inter/inter-latin-600-normal.woff2',
+  '/dptat-site/assets/fonts/inter/inter-latin-700-normal.woff2',
+  '/dptat-site/assets/fonts/inter/inter-latin-800-normal.woff2',
   '/dptat-site/assets/js/app.js',
+  '/dptat-site/assets/js/assistant.js',
   '/dptat-site/assets/js/atelier.js',
   '/dptat-site/assets/js/contribute.js',
   '/dptat-site/assets/js/corpus.js',
   '/dptat-site/assets/js/directory.js',
+  '/dptat-site/assets/js/fiches.js',
+  '/dptat-site/assets/js/legal-search-core.js',
+  '/dptat-site/assets/js/quiz.js',
   '/dptat-site/assets/js/search.js',
+  '/dptat-site/assets/js/sources-data.js',
   '/dptat-site/assets/partials/footer.html',
   '/dptat-site/assets/partials/header.html',
 ];

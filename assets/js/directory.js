@@ -152,6 +152,38 @@
   }
 
   /**
+   * Chargement à la demande de MapLibre GL (JS + CSS, ~220 Ko) : sur un
+   * réseau très lent, cette bibliothèque (et les tuiles OSM qui suivent)
+   * étaient la première cause des ~35s avant affichage complet de la
+   * page (voir claude/tests-reels-constats-27-12-2026.md dans le projet
+   * claude.ai). Elle n'est donc plus chargée automatiquement : seulement
+   * quand la personne clique sur le bouton "Afficher la carte" — voir
+   * l'écouteur sur #map-load-btn plus bas. Retourne une promesse résolue
+   * une fois `window.maplibregl` disponible (ne recharge rien si déjà fait).
+   */
+  function loadMapLibre() {
+    if (typeof maplibregl !== 'undefined') return Promise.resolve();
+    if (window.__dptaMapLibrePromise) return window.__dptaMapLibrePromise;
+
+    if (!document.querySelector('link[data-maplibre-css]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+      link.setAttribute('data-maplibre-css', '');
+      document.head.appendChild(link);
+    }
+
+    window.__dptaMapLibrePromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('Échec du chargement de MapLibre GL'));
+      document.body.appendChild(script);
+    });
+    return window.__dptaMapLibrePromise;
+  }
+
+  /**
    * Carte MapLibre GL — un marqueur par avocat ayant des coordonnées réelles
    * (voir lawyers.json champ "geo", jamais inventées : géocodées via
    * OpenStreetMap Nominatim, avec la précision honnêtement indiquée —
@@ -160,6 +192,9 @@
    */
   function initMap() {
     if (typeof maplibregl === 'undefined' || !document.getElementById('map')) return;
+
+    const loadBtn = document.getElementById('map-load-btn');
+    if (loadBtn) loadBtn.remove();
 
     map = new maplibregl.Map({
       container: 'map',
@@ -293,8 +328,22 @@
 
     selectedId = lawyers[0] ? lawyers[0].id : null;
     renderCarousel();
-    initMap();
     renderList();
+
+    const loadBtn = document.getElementById('map-load-btn');
+    if (loadBtn) {
+      loadBtn.addEventListener('click', () => {
+        loadBtn.disabled = true;
+        loadBtn.textContent = 'Chargement de la carte…';
+        loadMapLibre()
+          .then(() => initMap())
+          .catch((err) => {
+            console.error('[annuaire]', err);
+            loadBtn.disabled = false;
+            loadBtn.textContent = '🗺️ Afficher la carte des avocats (réessayer)';
+          });
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

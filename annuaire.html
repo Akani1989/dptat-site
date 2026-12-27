@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annuaire des avocats — Droit Pour Tous Au Togo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/dptat-site/assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dptat-site/assets/css/fonts.css">
 <link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
 <link rel="stylesheet" href="/dptat-site/assets/css/main.css">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-  #map { height: 360px; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border); }
+  /*
+    MapLibre GL (JS + CSS, ~220 Ko) n'est plus chargé automatiquement à
+    l'arrivée sur la page : mesuré jusqu'à ~35s avant l'événement `load`
+    sur un réseau très dégradé (voir claude/tests-reels-constats-27-12-2026.md),
+    en grande partie à cause de cette bibliothèque + des tuiles OSM. Elle
+    n'est désormais chargée que si la personne clique sur le bouton
+    "Afficher la carte" ci-dessous (voir assets/js/directory.js,
+    loadMapLibre()) — la liste et le détail des avocats restent, eux,
+    disponibles immédiatement, sans attendre la carte.
+  */
+  #map { height: 360px; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-soft); display: flex; align-items: center; justify-content: center; }
+  #map-load-btn { font: inherit; }
   .maplibregl-popup-content { font-family: Inter, sans-serif; font-size: 13px; padding: 10px 12px; }
   .maplibregl-popup-content strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
 
@@ -81,7 +90,9 @@
     <span class="text-muted" id="lawyer-count" style="align-self:end; margin-bottom:9px; font-size:13px;"></span>
   </div>
 
-  <div id="map"></div>
+  <div id="map">
+    <button type="button" id="map-load-btn" class="btn">🗺️ Afficher la carte des avocats</button>
+  </div>
   <p class="text-muted" style="margin:0; font-size:11.5px;">Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>. Certaines positions sont approximatives (quartier ou ville) quand l'adresse exacte n'a pas pu être localisée — voir le détail de chaque avocat.</p>
 
   <div class="row gap-6" style="align-items:flex-start; flex-wrap:wrap;">
@@ -93,7 +104,6 @@
 <div id="site-footer"></div>
 
 <script src="/dptat-site/assets/js/app.js" defer></script>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 <script src="/dptat-site/assets/js/directory.js" defer></script>
 </body>
 </html>
