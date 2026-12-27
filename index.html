@@ -48,8 +48,23 @@
   }
   .min-cat:hover{background:var(--glass-bg-strong); border-color:var(--color-border-strong);}
   .min-cat:active{transform:scale(.95);}
+  .min-situations{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; max-width:1040px; margin:0 auto;}
+  @media (max-width: 900px){ .min-situations{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width: 560px){ .min-situations{grid-template-columns:1fr;} }
+  .min-situation{
+    text-decoration:none; color:#1a1a1a; border-radius:14px; padding:18px 18px 16px; text-align:left;
+    display:flex; flex-direction:column; gap:6px; min-height:44px; box-sizing:border-box;
+    background:var(--glass-bg); border:1px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    transition:background var(--duration-base) var(--ease-liquid), border-color var(--duration-base) ease, transform var(--duration-fast) var(--ease-liquid);
+  }
+  .min-situation:hover{background:var(--glass-bg-strong); border-color:var(--color-border-strong);}
+  .min-situation:active{transform:scale(.97);}
+  .min-situation strong{font-size:14px; line-height:1.35;}
+  .min-situation span{font-size:12px; color:var(--color-faint);}
   @supports not (backdrop-filter: blur(1px)) {
-    .min-glass, .min-pill, .min-cat { background: rgba(255,255,255,.95); }
+    .min-glass, .min-pill, .min-cat, .min-situation { background: rgba(255,255,255,.95); }
   }
 </style>
 </head>
@@ -102,6 +117,54 @@
       <a href="/dptat-site/sources.html#auscgie" class="min-cat">Sociétés (OHADA)</a>
       <a href="/dptat-site/sources.html" class="min-cat" style="background:var(--color-ink); color:#fff; border-color:var(--color-ink);">Tout voir →</a>
     </div>
+  </section>
+
+  <!-- ===== SITUATIONS CONCRÈTES (entrée par problème vécu, pas par taxonomie juridique) =====
+       Chaque carte pointe vers une recherche pré-remplie dans le moteur plein-texte réel
+       (recherche.html?q=...) : aucun texte n'est résumé ni interprété ici, on affiche
+       uniquement les vrais articles du corpus qui correspondent aux mots de la requête. -->
+  <section class="section stack gap-4">
+    <div class="stack gap-1" style="text-align:center;">
+      <h2 style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--color-faint); margin:0;">Ou par situation vécue</h2>
+      <p class="text-muted" style="margin:0; font-size:13px;">Chaque carte lance une vraie recherche dans le corpus — pas un résumé, pas une réponse générée.</p>
+    </div>
+    <div class="min-situations">
+      <a href="/dptat-site/recherche.html?q=garde%20%C3%A0%20vue" class="min-situation">
+        <strong>On me convoque pour une garde à vue</strong>
+        <span>Procédure pénale →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=plainte" class="min-situation">
+        <strong>Je veux porter plainte</strong>
+        <span>Procédure pénale →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=licenciement" class="min-situation">
+        <strong>Mon employeur veut me licencier</strong>
+        <span>Code du travail →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=accident%20du%20travail" class="min-situation">
+        <strong>J'ai eu un accident du travail</strong>
+        <span>Code du travail →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=loyer" class="min-situation">
+        <strong>Mon propriétaire augmente mon loyer</strong>
+        <span>Droit civil →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=divorce" class="min-situation">
+        <strong>Je me marie ou je divorce</strong>
+        <span>Code des personnes et de la famille →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=pension%20alimentaire" class="min-situation">
+        <strong>Je veux la pension alimentaire de mes enfants</strong>
+        <span>Code des personnes et de la famille →</span>
+      </a>
+      <a href="/dptat-site/recherche.html?q=succession" class="min-situation">
+        <strong>Je prépare une succession ou un héritage</strong>
+        <span>Droit civil →</span>
+      </a>
+    </div>
+    <p style="text-align:center; margin:0;">
+      <a href="/dptat-site/annuaire.html" class="btn btn-outline">Je préfère parler à un avocat →</a>
+    </p>
   </section>
 
   <!-- ===== TRAÇABILITÉ (pédagogique : explique la méthode) ===== -->
