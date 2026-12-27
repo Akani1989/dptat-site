@@ -80,13 +80,24 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 .text-muted { color: var(--color-muted); }
 .text-accent { color: var(--color-accent); }
 
+/* Agrandit la zone tactile d'un lien texte à ~44px (repère Apple HIG) sans
+   changer son rendu visuel ni décaler la mise en page : la marge négative
+   compense le padding ajouté. Utile pour un lien de fin de paragraphe
+   ("Lire le texte complet →") qui doit rester discret visuellement. */
+.tap-link { display: inline-block; padding: 14px 2px; margin: -14px -2px; }
+
 /* ---------- 4. Composants ------------------------------------------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);
+  /* min-height 44px : repère Apple HIG pour une cible tactile, quel que
+     soit le padding défini par ailleurs (ex. les petits boutons du widget
+     compte, qui mesuraient 35px avant ce correctif). */
+  min-height: 44px;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: var(--text-sm);
