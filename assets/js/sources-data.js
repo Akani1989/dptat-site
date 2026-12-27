@@ -42,4 +42,5 @@ window.DPTA_SOURCES = [
   { id: 'mediation', url: '/dptat-site/assets/data/mediation.json', label: 'OHADA — Médiation (2017, intégral)' },
   { id: 'audcif', url: '/dptat-site/assets/data/audcif.json', label: 'OHADA — Droit comptable et information financière (2017, intégral)' },
   { id: 'sycebnl', url: '/dptat-site/assets/data/sycebnl.json', label: 'OHADA — Système comptable des entités à but non lucratif (2022, Acte uniforme)' },
+  { id: 'cide', url: '/dptat-site/assets/data/cide.json', label: 'CIDE — Convention relative aux droits de l’enfant, ONU (1989, intégral)' },
 ];

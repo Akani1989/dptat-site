@@ -1659,6 +1659,57 @@ sans aucun écart constaté.
 
 **Couverture finale** : 28 articles, 5 chapitres, zéro trou, zéro doublon, zéro anomalie.
 
+### §1.31 — CIDE, Convention relative aux droits de l'enfant (ONU, 1989) : premier texte du lot « droits humains » de la Priorité 2, et une compilation UN unique qui couvre tout le lot à venir
+
+**Premier texte du lot thématique « droit international des droits humains »** (CEDEF, CAT, CERD, PIDCP,
+PIDESC, CIDE, CRPD — voir `references/inventaire.md`, Priorité 2), entamé après que les cinq Actes uniformes
+OHADA de cette même priorité ont été intégralement traités (§1.26 à §1.30). Choisi en premier pour sa clarté
+(texte universel bien documenté, source officielle propre) et parce que le Togo l'a ratifié dès 1990.
+
+**Source : une compilation officielle du HCDH qui contient aussi, dans d'autres sections, tous les autres
+textes attendus de ce même lot.** `references/onu_principaux_instruments_droits_homme_2014.pdf` — « Principaux
+instruments internationaux relatifs aux droits de l'homme » (symbole ONU ST/HR/3/Rev.1), publication du
+Haut-Commissariat des Nations Unies aux droits de l'homme, édition 2014, téléchargée depuis
+`digitallibrary.un.org` (bibliothèque numérique officielle de l'ONU). Le texte de la CIDE elle-même y est
+l'exemplaire authentique publié au Recueil des traités des Nations Unies (vol. 1577, n° I-27531). Ce document
+de 344 pages contient, en plus de la CIDE : la Déclaration universelle, le CERD, le PIDESC, le PIDCP, le CEDEF,
+le CAT et le CRPD (avec leurs protocoles facultatifs) — soit la quasi-totalité du lot « droits humains » de cet
+inventaire en une seule source vérifiée, qui n'aura donc pas à être retéléchargée pour les textes suivants de
+ce même lot. Empreinte SHA-256 enregistrée dans `references/README.md`.
+
+**Repérage par ancres textuelles, pas par numéro de page imprimé — un piège découvert en cours de route.**
+Une première tentative a utilisé les numéros de page de la table des matières du document lui-même
+(« Convention relative aux droits de l'enfant .... 119 », protocole suivant à la page 147) avec
+`pdftotext -f 119 -l 146`. Résultat silencieusement faux : 43 articles sur 54 extraits, les articles 44 à 54
+manquants, et le début du texte mélangé à la fin du protocole facultatif CEDEF précédent. Cause : les numéros
+de page imprimés dans la table des matières de ce document ne correspondent pas à la numérotation interne des
+pages du PDF (décalage dû aux pages de garde non numérotées en chiffres arabes). Corrigé en abandonnant
+entièrement l'approche par numéro de page : le script (`tools/build_cide_json.py`) extrait désormais le texte
+intégral du PDF sans restriction de pages, puis repère le début et la fin de la convention par du texte qui lui
+est propre et ne peut se confondre avec un autre texte du même document (`Adoptée par l'Assemblée générale dans
+sa résolution 44/25`, et le titre du protocole facultatif suivant). Cette méthode par ancre textuelle, plus
+robuste, sera réutilisée pour extraire les prochains textes de la même compilation.
+
+**PDF typographié propre, extraction automatique sans transcription manuelle.** Un seul passage de nettoyage
+nécessaire : les en-têtes/pieds de page répétés à chaque saut de page (numéro de page seul, ou titre courant
+« Convention relative aux droits de l'enfant NNN »), retirés par expression régulière avant structuration — et
+un bug de première version corrigé en relecture (des retours à la ligne internes restaient littéralement dans
+le texte des articles faute d'un remplacement complet par des espaces ; corrigé et revérifié avant intégration,
+voir le code de `normalize_para` dans le script).
+
+**Structure** : Préambule (conservé dans `meta.preambule`), puis trois parties (« Première partie » : articles
+substantiels, 1-41 ; « Deuxième partie » : mécanisme de suivi — Comité des droits de l'enfant, articles 42-45 ;
+« Troisième partie » : clauses finales, articles 46-54). Numérotation continue de « premier » à 54, zéro trou,
+zéro doublon, zéro anomalie.
+
+**Un point documenté plutôt que tranché silencieusement** : la formule de clôture non numérotée
+(« EN FOI DE QUOI les plénipotentiaires soussignés... ont signé la présente Convention. ») suit directement
+l'Article 54 dans le texte officiel sans porter son propre numéro. Conservée intégralement et rattachée au
+contenu de l'Article 54 plutôt que supprimée (voir `meta.extraction_warnings`), conformément au principe
+« jamais couper de contenu réel, même quand il ne rentre pas proprement dans la structure attendue ».
+
+**Couverture finale** : 54 articles, 3 parties, zéro trou, zéro doublon, zéro anomalie de fond.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1732,8 +1783,12 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   anomalies propres à chacun — scans OCR relus page par page, hiérarchies à 1-5 niveaux, numéros d'article
   récupérés ou documentés comme manquants selon le principe « jamais inventer »). Priorité 1 de l'inventaire
   (grands codes togolais) est désormais entièrement couverte, hors les deux textes reportés (sécurité sociale,
-  justice militaire) ; le travail se poursuit en Priorité 2 (droit régional/international ratifié par le Togo),
-  où reste le Système comptable des entités à but non lucratif (2022) parmi les Actes uniformes OHADA.
+  justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
+- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989)** est désormais extraite intégralement
+  (54 articles, voir §1.31 ci-dessus) — premier texte du lot « droits humains » de la Priorité 2 (CEDEF, CAT,
+  CERD, PIDCP, PIDESC, CIDE, CRPD). Les six textes restants de ce lot sont dans la même compilation officielle
+  du HCDH déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas
+  à être retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés

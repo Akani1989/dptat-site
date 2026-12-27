@@ -41,6 +41,13 @@
     return stripAccents(String(str || '').toLowerCase());
   }
 
+  // ATTENTION : cette liste est une copie distincte de window.DPTA_SOURCES
+  // (assets/js/sources-data.js) — /recherche.html et /assistant.html ne
+  // chargent pas sources-data.js, donc cette liste doit être tenue à jour
+  // manuellement en parallèle à chaque nouvelle source. Oubli réel constaté
+  // à l'intégration de la CIDE (§1.31, docs/ARCHITECTURE.md) : le texte
+  // apparaissait bien dans /sources.html (qui lit sources-data.js) mais
+  // restait introuvable par la recherche tant qu'il manquait ici.
   const SOURCES = [
     { id: 'constitution', url: '/dptat-site/assets/data/constitution.json' },
     { id: 'code_civil', url: '/dptat-site/assets/data/code_civil.json' },
@@ -74,6 +81,7 @@
     { id: 'mediation', url: '/dptat-site/assets/data/mediation.json' },
     { id: 'audcif', url: '/dptat-site/assets/data/audcif.json' },
     { id: 'sycebnl', url: '/dptat-site/assets/data/sycebnl.json' },
+    { id: 'cide', url: '/dptat-site/assets/data/cide.json' },
   ];
 
   async function buildIndex() {
