@@ -438,6 +438,29 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 }
 .footer-col a { font-size: 13px; color: var(--color-ink-soft); }
 
+.footer-icon-link {
+  /* 44x44 : repère tactile Apple HIG, déjà appliqué ailleurs sur le site
+     (voir claude/tests-reels-constats-27-12-2026.md). */
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border-strong); color: var(--color-ink-soft);
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+.footer-icon-link:hover { background: var(--color-bg-soft); color: var(--color-ink); }
+
+.footer-bottom-bar {
+  padding: var(--space-4) var(--space-12);
+  border-top: 1px solid var(--color-border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2);
+  font-size: 12px; color: var(--color-faint);
+}
+.footer-bottom-bar a { color: var(--color-faint); text-decoration: underline; }
+.footer-bottom-bar a:hover { color: var(--color-ink-soft); }
+
+@media (max-width: 640px) {
+  .footer-bottom-bar { padding: var(--space-4) var(--space-5); text-align: center; justify-content: center; }
+}
+
 /* ---------- 8. Responsive -------------------------------------------------- */
 
 @media (max-width: 900px) {

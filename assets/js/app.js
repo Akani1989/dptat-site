@@ -397,7 +397,10 @@
       markActiveLink();
       renderAccountWidget();
     });
-    loadPartial('/dptat-site/assets/partials/footer.html', 'site-footer');
+    loadPartial('/dptat-site/assets/partials/footer.html', 'site-footer', () => {
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
     initOfflineMode();
   }
 
