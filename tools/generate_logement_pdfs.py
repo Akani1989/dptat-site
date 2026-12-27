@@ -113,13 +113,14 @@ class DocBuilder:
         self.c.setFillColor(colors.black)
 
     def _draw_title(self, title: str):
+        page_center = PAGE_W / 2
         self.c.setFillColor(INK)
         self.c.setFont("Helvetica-Bold", 16)
-        self.c.drawString(MARGIN, self.y, title)
+        self.c.drawCentredString(page_center, self.y, title)
         self.y -= 10
         self.c.setFont("Helvetica", 8.5)
         self.c.setFillColor(INK_SOFT)
-        self.c.drawString(MARGIN, self.y, "Droit Pour Tous Au Togo — modèle fondé sur le Code civil togolais")
+        self.c.drawCentredString(page_center, self.y, "Droit Pour Tous Au Togo — modèle fondé sur le Code civil togolais")
         self.c.setFillColor(colors.black)
         self.y -= 12
         self.c.setStrokeColor(ACCENT)
