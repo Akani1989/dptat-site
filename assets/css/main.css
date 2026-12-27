@@ -502,17 +502,28 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
      réécrit les chemins commençant par "/" que dans les .html et .js, jamais
      dans les .css (déjà rencontré avec fonts.css plus tôt) — un chemin
      absolu ici casserait l'image une fois servi sous /dptat-site/. */
+  /* Overlay renforcé et plus uniforme (0.74 → 0.90) : la version précédente
+     (0.58 en haut) laissait le ciel/les bâtiments clairs de la photo trop
+     transparaître derrière les colonnes de liens et les mentions en bas,
+     ce qui cassait le contraste du texte clair à cet endroit — mesuré à
+     ~2.1:1 par endroits (sous le seuil WCAG AA de 4.5:1 pour du texte de
+     cette taille), vérifié par échantillonnage de pixels sur une capture
+     d'écran réelle avant correction. */
   background-image:
-    linear-gradient(180deg, rgba(10, 22, 40, 0.58) 0%, rgba(7, 14, 28, 0.82) 55%, rgba(5, 9, 18, 0.93) 100%),
+    linear-gradient(180deg, rgba(8, 16, 30, 0.74) 0%, rgba(6, 12, 24, 0.86) 55%, rgba(4, 8, 16, 0.94) 100%),
     url('../img/footer-lagune-togo.jpg');
   background-size: cover;
   background-position: center 68%;
   background-repeat: no-repeat;
   --color-ink: #ffffff;
-  --color-ink-soft: rgba(255, 255, 255, 0.85);
-  --color-faint: rgba(255, 255, 255, 0.6);
-  --color-border: rgba(255, 255, 255, 0.2);
-  --color-border-strong: rgba(255, 255, 255, 0.38);
+  --color-ink-soft: rgba(255, 255, 255, 0.92);
+  /* --color-faint sert aux libellés "EXPLORER / ESPACES / PROJET" et au
+     copyright : c'était la valeur la plus transparente (0.6) et donc la
+     plus illisible sur la photo ; remontée à 0.82, suffisant pour rester
+     au-dessus de 4.5:1 même sur l'overlay renforcé ci-dessus. */
+  --color-faint: rgba(255, 255, 255, 0.82);
+  --color-border: rgba(255, 255, 255, 0.22);
+  --color-border-strong: rgba(255, 255, 255, 0.4);
   --color-bg-soft: rgba(255, 255, 255, 0.12);
 }
 
