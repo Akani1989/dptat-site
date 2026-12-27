@@ -391,10 +391,14 @@ Cloudflare Pages, ou même un simple serveur Apache/Nginx. Il suffit de copier l
    Si le texte a une structure différente de la Constitution (ce sera probablement le cas), il faudra adapter
    les expressions régulières dans `tools/corpus_parser/src/main.rs` — voir les commentaires du fichier et
    `docs/ARCHITECTURE.md` section "Limites connues du parseur".
-3. Transformer la sortie en JSON consommé par le site, sur le modèle de
-   `tools/build_constitution_json.py` (ou l'adapter pour qu'il gère plusieurs sources).
-4. Ajouter le fichier `assets/data/<id>.json` à la liste `SOURCES` dans `assets/js/corpus.js` (pour la
-   visionneuse) et dans `assets/js/search.js` (pour la recherche).
+3. Transformer la sortie (`articles.json`) en JSON consommé par le site (`assets/data/<id>.json` :
+   regroupement par section, libellés lisibles, texte de provenance). **Note (27/12/2026)** : les scripts
+   `tools/build_<texte>_json.py` cités dans `docs/ARCHITECTURE.md` documentent la méthode suivie pour chaque
+   texte déjà intégré, mais la plupart n'ont pas été conservés dans ce dépôt (seul `tools/build_sycebnl_json.py`
+   existe réellement) — à écrire au cas par cas en s'inspirant de la forme des fichiers déjà présents dans
+   `assets/data/` plutôt qu'en s'attendant à trouver un script existant à copier.
+4. Ajouter l'entrée du nouveau texte dans `assets/js/sources-data.js` (liste canonique partagée par la
+   visionneuse, l'atelier et le générateur de fiches) et dans `assets/js/search.js` (pour la recherche).
 5. Mettre à jour le panneau "Corpus juridique" dans `assets/partials/header.html` pour sortir le texte de l'état
    "verrouillé" (`is-locked`).
 

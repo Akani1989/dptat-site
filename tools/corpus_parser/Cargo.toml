@@ -1,0 +1,17 @@
+[package]
+name = "corpus_parser"
+version = "0.1.0"
+edition = "2021"
+description = "Extraction brute et générique d'un PDF de texte de loi vers un JSON plat d'articles (voir docs/ARCHITECTURE.md §1)."
+
+[[bin]]
+name = "corpus_parser"
+path = "src/main.rs"
+
+[dependencies]
+pdf-extract = "0.7"
+sha2 = "0.10"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

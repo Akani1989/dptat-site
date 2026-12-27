@@ -37,6 +37,16 @@ Deux étapes distinctes, pour une raison précise :
 Séparer ces deux étapes permet de garder le parseur Rust réutilisable pour n'importe quel projet juridique,
 sans qu'il soit pollué par des détails de présentation web.
 
+> **Note sur l'état réel de ces outils (27/12/2026).** `tools/corpus_parser` existe bel et bien dans ce dépôt
+> (voir son propre README dans `tools/corpus_parser/`) et couvre le cas générique décrit ci-dessus — PDF à
+> couche de texte, numérotation française standard. En revanche, les scripts `tools/build_<texte>_json.py`
+> cités tout au long des sections 1.1 à 1.30 ci-dessous **documentent la méthode suivie pour chaque texte au
+> moment de son intégration, mais n'ont pas été conservés dans ce dépôt** : seul `tools/build_sycebnl_json.py`
+> existe réellement. Les sections qui suivent restent donc une référence précieuse sur *comment* chaque texte
+> a été traité (quelle source, quelle méthode d'extraction, quelles anomalies), mais ne sont pas un script
+> prêt à relancer — l'ajout d'un nouveau texte nécessite d'écrire son propre script de mise en forme, au cas
+> par cas, en s'inspirant de la forme déjà présente dans `assets/data/`.
+
 ### 1.1 Cas particulier : le pipeline du Code civil
 
 Le Code civil (1956, 769 pages dans le PDF source) ne suit PAS le pipeline ci-dessus : `tools/corpus_parser`
