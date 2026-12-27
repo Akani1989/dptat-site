@@ -25,12 +25,25 @@
     white-space:nowrap;
   }
   .cite:hover{ color:var(--color-accent); border-color:var(--color-accent); }
+  .tpl-wrap{ position:relative; }
+  .tpl-toolbar{
+    display:flex; justify-content:flex-end; margin-bottom:6px;
+  }
+  .btn-copy{
+    font-size:12.5px; padding:6px 14px; border-radius:8px;
+    border:1px solid var(--color-border-strong); background:#fff; color:var(--color-ink);
+    cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn-copy:hover{ background:var(--color-bg-soft); }
+  .btn-copy.is-copied{ border-color:#1a8f4c; color:#1a8f4c; }
   .tpl{
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size:13px; line-height:1.9; white-space:pre-wrap;
-    background:#fdfcf9; border:1px dashed var(--color-border-strong); border-radius:10px; padding:18px;
+    font-size:13.5px; line-height:1.9; white-space:pre-wrap;
+    background:#ffffff; color:#111214; border:1.5px solid var(--color-border-strong); border-radius:10px;
+    padding:20px 22px; box-shadow:var(--shadow-sm);
   }
-  .tpl .fill{ background:#fff2d9; border-radius:3px; padding:0 3px; }
+  .tpl .fill{ background:#fff2d9; color:#111214; border-radius:3px; padding:0 3px; font-weight:600; }
+  @media print { .tpl-toolbar{ display:none !important; } }
   .checklist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
   .checklist li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; }
   .checklist li::before{ content:"☐"; font-size:16px; color:var(--color-accent); flex-shrink:0; margin-top:-1px; }
@@ -124,7 +137,11 @@
         gère les formulaires) : tapez directement dedans, puis imprimez ou envoyez-le tel quel. Sinon,
         complétez les champs surlignés ci-dessous, imprimez, signez en deux exemplaires.
       </p>
-      <div class="tpl">CONTRAT DE BAIL À USAGE D'HABITATION
+      <div class="tpl-wrap">
+      <div class="tpl-toolbar no-print">
+        <button type="button" class="btn-copy" data-copy-target="tpl-contrat" onclick="copyTemplate('tpl-contrat', this)">📋 Copier le texte</button>
+      </div>
+      <div class="tpl" id="tpl-contrat">CONTRAT DE BAIL À USAGE D'HABITATION
 
 Entre les soussignés :
 Le bailleur : <span class="fill">[nom, prénom(s), adresse]</span>
@@ -180,6 +197,7 @@ Fait à <span class="fill">[ville]</span>, le <span class="fill">[date]</span>, 
 Le bailleur                                    Le locataire
 (signature précédée de « Lu et approuvé »)     (signature précédée de « Lu et approuvé »)
 </div>
+      </div>
     </div>
   </section>
 
@@ -208,7 +226,11 @@ Le bailleur                                    Le locataire
       </div>
 
       <h3 style="font-size:15px; margin:12px 0 0;">Modèle A — Congé donné par le locataire</h3>
-      <div class="tpl"><span class="fill">[Nom, prénom du locataire]</span>
+      <div class="tpl-wrap">
+      <div class="tpl-toolbar no-print">
+        <button type="button" class="btn-copy" onclick="copyTemplate('tpl-conge-locataire', this)">📋 Copier le texte</button>
+      </div>
+      <div class="tpl" id="tpl-conge-locataire"><span class="fill">[Nom, prénom du locataire]</span>
 <span class="fill">[Adresse du logement loué]</span>
 
 À <span class="fill">[ville]</span>, le <span class="fill">[date]</span>
@@ -235,9 +257,14 @@ restitution du dépôt de garantie versé à mon entrée dans les lieux, selon l
 Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
 
 <span class="fill">[Signature]</span></div>
+      </div>
 
       <h3 style="font-size:15px; margin:18px 0 0;">Modèle B — Congé donné par le bailleur</h3>
-      <div class="tpl"><span class="fill">[Nom, prénom du bailleur]</span>
+      <div class="tpl-wrap">
+      <div class="tpl-toolbar no-print">
+        <button type="button" class="btn-copy" onclick="copyTemplate('tpl-conge-bailleur', this)">📋 Copier le texte</button>
+      </div>
+      <div class="tpl" id="tpl-conge-bailleur"><span class="fill">[Nom, prénom du bailleur]</span>
 <span class="fill">[Adresse]</span>
 
 À <span class="fill">[ville]</span>, le <span class="fill">[date]</span>
@@ -265,6 +292,7 @@ faite le cas échéant des dégradations constatées, conformément aux articles
 Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
 
 <span class="fill">[Signature]</span></div>
+      </div>
     </div>
   </section>
 
@@ -280,5 +308,42 @@ Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées
 <div id="site-footer"></div>
 
 <script src="/dptat-site/assets/js/app.js" defer></script>
+<script>
+  /**
+   * Bouton "Copier" des modèles (contrat, lettres de résiliation).
+   * Copie le texte EXACT affiché (y compris les champs [à remplir]) — ne
+   * génère ni ne reformule rien, c'est un simple accès au presse-papiers.
+   */
+  function copyTemplate(id, btnEl) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.innerText;
+    var done = function () {
+      var original = btnEl.textContent;
+      btnEl.textContent = '✓ Copié';
+      btnEl.classList.add('is-copied');
+      setTimeout(function () {
+        btnEl.textContent = original;
+        btnEl.classList.remove('is-copied');
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+</script>
 </body>
 </html>

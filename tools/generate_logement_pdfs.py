@@ -22,6 +22,7 @@ from __future__ import annotations
 import os
 import textwrap
 
+from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
@@ -31,16 +32,26 @@ OUT_DIR = os.path.join(
 )
 
 PAGE_W, PAGE_H = A4
-MARGIN = 50
-FIELD_H = 16
+MARGIN = 54
+FIELD_H = 17
 LABEL_SIZE = 8.5
 BODY_SIZE = 9.5
 LINE_GAP = 13.5
 
+# Couleur d'accent du site (assets/css/tokens.css --color-accent), réutilisée
+# ici pour que le PDF ait le même habillage visuel que le site plutôt qu'un
+# formulaire générique noir et blanc.
+ACCENT = colors.HexColor("#1b5fa8")
+INK = colors.HexColor("#15171a")
+INK_SOFT = colors.HexColor("#5a5d63")
+FIELD_BORDER = colors.HexColor("#aab0bb")
+FIELD_FILL = colors.HexColor("#fbfbfa")
+RULE_SOFT = colors.HexColor("#d8d5cf")
+
 FOOTER_NOTE = (
-    "Modele fourni par Droit Pour Tous Au Togo (akani1989.github.io/dptat-site) -- "
-    "pas un conseil juridique personnalise. Clauses fondees sur les articles reels "
-    "du Code civil togolais, cites ci-dessus. En cas de litige, consultez un avocat "
+    "Modèle fourni par Droit Pour Tous Au Togo (akani1989.github.io/dptat-site) — "
+    "pas un conseil juridique personnalisé. Clauses fondées sur les articles réels "
+    "du Code civil togolais, cités ci-dessus. En cas de litige, consultez un avocat "
     "(annuaire sur le site)."
 )
 
@@ -51,43 +62,91 @@ class DocBuilder:
 
     def __init__(self, path: str, title: str):
         self.path = path
+        self.title = title
         self.c = canvas.Canvas(path, pagesize=A4)
         self.c.setTitle(title)
         self.c.setAuthor("Droit Pour Tous Au Togo")
         self.form = self.c.acroForm
         self.y = PAGE_H - MARGIN
         self._field_seq = 0
+        self._page_num = 1
         self._draw_title(title)
 
     # -- primitives -----------------------------------------------------
 
     def _new_page_if_needed(self, needed: float):
-        if self.y - needed < MARGIN + 30:
+        if self.y - needed < MARGIN + 34:
             self._draw_footer()
             self.c.showPage()
+            self._page_num += 1
             self.y = PAGE_H - MARGIN
+            self._draw_running_header()
 
-    def _draw_footer(self):
-        self.c.setFont("Helvetica-Oblique", 6.5)
-        wrapped = textwrap.wrap(FOOTER_NOTE, width=130)
-        y = MARGIN - 14
-        for line in wrapped:
-            self.c.drawString(MARGIN, y, line)
-            y -= 8
-
-    def _draw_title(self, title: str):
-        self.c.setFont("Helvetica-Bold", 14)
-        self.c.drawString(MARGIN, self.y, title)
-        self.y -= 22
-        self.c.setLineWidth(0.7)
+    def _draw_running_header(self):
+        """Petit bandeau discret en haut des pages 2+, pour qu'une page détachée
+        du reste du document reste identifiable (titre + indicateur de page)."""
+        if self._page_num == 1:
+            return
+        self.c.setFillColor(INK_SOFT)
+        self.c.setFont("Helvetica", 7.5)
+        self.c.drawString(MARGIN, self.y, self.title)
+        self.c.drawRightString(PAGE_W - MARGIN, self.y, f"Page {self._page_num}")
+        self.c.setFillColor(colors.black)
+        self.y -= 10
+        self.c.setStrokeColor(RULE_SOFT)
+        self.c.setLineWidth(0.5)
         self.c.line(MARGIN, self.y, PAGE_W - MARGIN, self.y)
         self.y -= 16
 
+    def _draw_footer(self):
+        self.c.setStrokeColor(RULE_SOFT)
+        self.c.setLineWidth(0.5)
+        footer_top = MARGIN - 10
+        self.c.line(MARGIN, footer_top, PAGE_W - MARGIN, footer_top)
+        self.c.setFillColor(INK_SOFT)
+        self.c.setFont("Helvetica-Oblique", 6.5)
+        wrapped = textwrap.wrap(FOOTER_NOTE, width=130)
+        y = footer_top - 11
+        for line in wrapped:
+            self.c.drawString(MARGIN, y, line)
+            y -= 8
+        self.c.setFillColor(colors.black)
+
+    def _draw_title(self, title: str):
+        self.c.setFillColor(INK)
+        self.c.setFont("Helvetica-Bold", 16)
+        self.c.drawString(MARGIN, self.y, title)
+        self.y -= 10
+        self.c.setFont("Helvetica", 8.5)
+        self.c.setFillColor(INK_SOFT)
+        self.c.drawString(MARGIN, self.y, "Droit Pour Tous Au Togo — modèle fondé sur le Code civil togolais")
+        self.c.setFillColor(colors.black)
+        self.y -= 12
+        self.c.setStrokeColor(ACCENT)
+        self.c.setLineWidth(2)
+        self.c.line(MARGIN, self.y, PAGE_W - MARGIN, self.y)
+        self.y -= 22
+
     def section(self, label: str):
-        self._new_page_if_needed(24)
-        self.c.setFont("Helvetica-Bold", 11)
-        self.c.drawString(MARGIN, self.y, label)
-        self.y -= 16
+        # On réserve la place du titre ET d'au moins une ligne de contenu qui
+        # suit presque toujours un titre de section, pour ne jamais laisser un
+        # titre orphelin tout seul en bas de page.
+        self._new_page_if_needed(28 + LINE_GAP + 6)
+        self.y -= 4
+        # Petit repère carré couleur accent devant le titre de section, pour
+        # une hiérarchie visuelle plus nette qu'un simple gras (cohérent avec
+        # les puces carrées utilisées ailleurs sur le site).
+        self.c.setFillColor(ACCENT)
+        self.c.rect(MARGIN, self.y + 1.5, 5, 5, stroke=0, fill=1)
+        self.c.setFillColor(INK)
+        self.c.setFont("Helvetica-Bold", 11.5)
+        self.c.drawString(MARGIN + 10, self.y, label)
+        self.c.setFillColor(colors.black)
+        self.y -= 8
+        self.c.setStrokeColor(RULE_SOFT)
+        self.c.setLineWidth(0.5)
+        self.c.line(MARGIN, self.y, PAGE_W - MARGIN, self.y)
+        self.y -= 12
 
     def paragraph(self, text: str, size: float = BODY_SIZE, width_chars: int = 108, gap_after: float = 6):
         self.c.setFont("Helvetica", size)
@@ -97,15 +156,27 @@ class DocBuilder:
             self.y -= LINE_GAP
         self.y -= gap_after
 
+    def _field_kwargs(self):
+        """Apparence commune à tous les champs : cadre fin gris sur fond quasi
+        blanc, plutôt que le bleu pâle par défaut de reportlab (trop proche
+        d'un état "sélectionné" et peu professionnel à l'impression)."""
+        return dict(
+            fillColor=FIELD_FILL,
+            borderColor=FIELD_BORDER,
+            textColor=INK,
+            borderWidth=0.75,
+            borderStyle="solid",
+        )
+
     def field_row(self, label: str, field_width: float | None = None, value: str = "", multiline: bool = False, height: float = FIELD_H):
         """Une étiquette, puis un champ de texte réel juste en dessous (rempli
         directement dans un lecteur PDF compatible formulaires)."""
         self._new_page_if_needed(height + LABEL_SIZE + 10)
         self.c.setFont("Helvetica", LABEL_SIZE)
-        self.c.setFillGray(0.35)
+        self.c.setFillColor(INK_SOFT)
         self.c.drawString(MARGIN, self.y, label)
-        self.c.setFillGray(0)
-        self.y -= LABEL_SIZE + 3
+        self.c.setFillColor(colors.black)
+        self.y -= LABEL_SIZE + 4
         w = field_width or (PAGE_W - 2 * MARGIN)
         self._field_seq += 1
         self.form.textfield(
@@ -113,25 +184,24 @@ class DocBuilder:
             tooltip=label,
             x=MARGIN, y=self.y - height + (3 if not multiline else 0),
             width=w, height=height,
-            borderStyle="underlined",
-            borderWidth=1,
             forceBorder=True,
-            fontSize=10,
+            fontSize=9.5,
             value=value,
             fieldFlags="multiline" if multiline else "doNotScroll",
+            **self._field_kwargs(),
         )
-        self.y -= height + 8
+        self.y -= height + 10
 
     def field_pair(self, label_a: str, label_b: str):
         """Deux champs côte à côte (ex: ville / date)."""
         self._new_page_if_needed(FIELD_H + LABEL_SIZE + 10)
         half = (PAGE_W - 2 * MARGIN - 20) / 2
         self.c.setFont("Helvetica", LABEL_SIZE)
-        self.c.setFillGray(0.35)
+        self.c.setFillColor(INK_SOFT)
         self.c.drawString(MARGIN, self.y, label_a)
         self.c.drawString(MARGIN + half + 20, self.y, label_b)
-        self.c.setFillGray(0)
-        self.y -= LABEL_SIZE + 3
+        self.c.setFillColor(colors.black)
+        self.y -= LABEL_SIZE + 4
         for i, label in enumerate((label_a, label_b)):
             self._field_seq += 1
             self.form.textfield(
@@ -139,45 +209,82 @@ class DocBuilder:
                 tooltip=label,
                 x=MARGIN + i * (half + 20), y=self.y - FIELD_H + 3,
                 width=half, height=FIELD_H,
-                borderStyle="underlined", borderWidth=1, forceBorder=True,
-                fontSize=10, fieldFlags="doNotScroll",
+                forceBorder=True,
+                fontSize=9.5, fieldFlags="doNotScroll",
+                **self._field_kwargs(),
             )
-        self.y -= FIELD_H + 8
+        self.y -= FIELD_H + 10
 
     def checkbox_row(self, question: str, options: list[str]):
+        """Affiche la question puis chaque option avec sa case à cocher. Les
+        options courtes (ex: "Oui" / "Non") tiennent sur une seule ligne ;
+        les options longues sont empilées une par ligne pour ne jamais
+        déborder dans la marge droite (vérifié par calcul de largeur, pas
+        deviné)."""
         self._new_page_if_needed(20)
         self.c.setFont("Helvetica", BODY_SIZE)
+        self.c.setFillColor(INK)
         self.c.drawString(MARGIN, self.y, question)
-        x = MARGIN + self.c.stringWidth(question + "  ", "Helvetica", BODY_SIZE)
-        for opt in options:
-            self._field_seq += 1
-            self.form.checkbox(
-                name=f"case_{self._field_seq}", tooltip=opt,
-                x=x, y=self.y - 2, size=10,
-                checked=False, buttonStyle="check",
-                borderStyle="solid", borderWidth=1,
-            )
-            x += 14
-            self.c.drawString(x, self.y, opt)
-            x += self.c.stringWidth(opt + "    ", "Helvetica", BODY_SIZE)
-        self.y -= LINE_GAP + 6
+        self.c.setFillColor(colors.black)
+
+        available = PAGE_W - 2 * MARGIN
+        start_x = MARGIN + self.c.stringWidth(question + "  ", "Helvetica", BODY_SIZE)
+        total_width = sum(self.c.stringWidth(o + "    ", "Helvetica", BODY_SIZE) + 15 for o in options)
+        fits_inline = (start_x - MARGIN) + total_width <= available
+
+        if fits_inline:
+            x = start_x
+            for opt in options:
+                self._field_seq += 1
+                self.form.checkbox(
+                    name=f"case_{self._field_seq}", tooltip=opt,
+                    x=x, y=self.y - 2, size=10,
+                    checked=False, buttonStyle="check",
+                    borderStyle="solid", borderWidth=0.75,
+                    fillColor=FIELD_FILL, borderColor=FIELD_BORDER, textColor=INK,
+                )
+                x += 15
+                self.c.drawString(x, self.y, opt)
+                x += self.c.stringWidth(opt + "    ", "Helvetica", BODY_SIZE)
+            self.y -= LINE_GAP + 8
+        else:
+            self.y -= LINE_GAP
+            for opt in options:
+                self._new_page_if_needed(LINE_GAP + 4)
+                self._field_seq += 1
+                self.form.checkbox(
+                    name=f"case_{self._field_seq}", tooltip=opt,
+                    x=MARGIN, y=self.y - 2, size=10,
+                    checked=False, buttonStyle="check",
+                    borderStyle="solid", borderWidth=0.75,
+                    fillColor=FIELD_FILL, borderColor=FIELD_BORDER, textColor=INK,
+                )
+                self.c.drawString(MARGIN + 15, self.y, opt)
+                self.y -= LINE_GAP
+            self.y -= 4
 
     def spacer(self, h: float = 8):
         self.y -= h
 
     def signature_blocks(self, left: str, right: str):
-        self._new_page_if_needed(60)
-        self.c.setFont("Helvetica", BODY_SIZE)
-        self.c.drawString(MARGIN, self.y, left)
-        self.c.drawString(PAGE_W / 2 + 10, self.y, right)
-        self.y -= 14
-        self.c.setFont("Helvetica-Oblique", 7.5)
-        note = "(signature precedee de la mention manuscrite \"Lu et approuve\")"
-        self.c.drawString(MARGIN, self.y, note)
-        self.c.drawString(PAGE_W / 2 + 10, self.y, note)
-        self.y -= 40
-        self.c.line(MARGIN, self.y, MARGIN + 180, self.y)
-        self.c.line(PAGE_W / 2 + 10, self.y, PAGE_W / 2 + 10 + 180, self.y)
+        self._new_page_if_needed(70)
+        col_w = (PAGE_W - 2 * MARGIN - 24) / 2
+        box_top = self.y
+        box_h = 62
+        for i, label in enumerate((left, right)):
+            bx = MARGIN + i * (col_w + 24)
+            self.c.setStrokeColor(RULE_SOFT)
+            self.c.setLineWidth(0.75)
+            self.c.rect(bx, box_top - box_h, col_w, box_h, stroke=1, fill=0)
+            self.c.setFillColor(INK)
+            self.c.setFont("Helvetica-Bold", BODY_SIZE)
+            self.c.drawString(bx + 10, box_top - 16, label)
+            self.c.setFillColor(INK_SOFT)
+            self.c.setFont("Helvetica-Oblique", 7.5)
+            self.c.drawString(bx + 10, box_top - 29, "(signature précédée de la mention")
+            self.c.drawString(bx + 10, box_top - 38, "manuscrite « Lu et approuvé »)")
+            self.c.setFillColor(colors.black)
+        self.y = box_top - box_h - 10
 
     def save(self):
         self._draw_footer()
@@ -333,11 +440,18 @@ def build_resiliation(expediteur: str, destinataire: str, filename: str, is_bail
         )
 
     d.spacer(10)
-    d.c.setFont("Helvetica", BODY_SIZE)
-    d._new_page_if_needed(60)
-    d.c.drawString(MARGIN, d.y, "Signature :")
-    d.y -= 40
-    d.c.line(MARGIN, d.y, MARGIN + 200, d.y)
+    d._new_page_if_needed(70)
+    box_w = 220
+    box_h = 50
+    box_top = d.y
+    d.c.setStrokeColor(RULE_SOFT)
+    d.c.setLineWidth(0.75)
+    d.c.rect(MARGIN, box_top - box_h, box_w, box_h, stroke=1, fill=0)
+    d.c.setFillColor(INK)
+    d.c.setFont("Helvetica-Bold", BODY_SIZE)
+    d.c.drawString(MARGIN + 10, box_top - 16, "Signature")
+    d.c.setFillColor(colors.black)
+    d.y = box_top - box_h - 10
 
     d.save()
     print("écrit :", path)
