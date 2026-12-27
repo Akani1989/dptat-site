@@ -404,13 +404,20 @@ Cloudflare Pages, ou même un simple serveur Apache/Nginx. Il suffit de copier l
    existe réellement) — à écrire au cas par cas en s'inspirant de la forme des fichiers déjà présents dans
    `assets/data/` plutôt qu'en s'attendant à trouver un script existant à copier.
 4. Ajouter l'entrée du nouveau texte dans `assets/js/sources-data.js` (liste canonique partagée par la
-   visionneuse, l'atelier et le générateur de fiches) et dans `assets/js/search.js` (pour la recherche).
+   visionneuse, l'atelier et le générateur de fiches) **et** dans `assets/js/legal-search-core.js` (tableau
+   `SOURCES`, partagé par la recherche plein texte et l'assistant conversationnel).
 5. Mettre à jour le panneau "Corpus juridique" dans `assets/partials/header.html` pour sortir le texte de l'état
    "verrouillé" (`is-locked`).
 
 C'est le seul endroit un peu fastidieux du projet (plusieurs fichiers à toucher) — une piste d'amélioration
 documentée dans `docs/ARCHITECTURE.md` est de centraliser cette liste de sources dans un unique fichier
 `assets/data/index.json`.
+
+**Pour les mainteneurs utilisant Claude Code :** un skill local, `.claude/skills/corpus-contributor/`,
+opérationnalise pas à pas ce processus (choix du texte depuis `references/inventaire.md`, vérification de la
+source, extraction, garde-fous anti-invention, mise à jour de toute la documentation liée) — chargé
+automatiquement dans ce dépôt, invisible pour les visiteurs du site. Inspiré de la structure du plugin
+`legal-clinic` de `anthropics/claude-for-legal`, adapté à un projet citoyen sans cabinet ni facturation.
 
 ## 6. Export EPUB (lecture hors-ligne sur liseuse)
 
