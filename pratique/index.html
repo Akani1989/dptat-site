@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratique — modèles et documents — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  .theme-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin:0;}
+  @media (max-width: 820px){ .theme-grid{grid-template-columns:1fr;} }
+  .theme-card{
+    text-decoration:none; color:#1a1a1a; border-radius:16px; padding:22px;
+    display:flex; flex-direction:column; gap:8px;
+    background:var(--glass-bg); border:1px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    transition:background var(--duration-base) var(--ease-liquid), transform var(--duration-fast) var(--ease-liquid);
+  }
+  .theme-card:hover{background:var(--glass-bg-strong);}
+  .theme-card:active{transform:scale(.98);}
+  .theme-card.disabled{opacity:.55; cursor:default; pointer-events:none;}
+  .theme-card .eyebrow{margin-bottom:2px;}
+  @supports not (backdrop-filter: blur(1px)) {
+    .theme-card{ background: rgba(255,255,255,.95); }
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-4);">
+    <span class="eyebrow">Pratique</span>
+    <h1 style="font-size:var(--text-2xl); max-width:680px;">Des modèles et des checklists, construits sur le vrai texte de loi.</h1>
+    <p class="text-muted" style="margin:0; max-width:640px; line-height:1.6;">
+      Chaque document ci-dessous s'appuie sur des articles réels du corpus (cités et liés) plutôt que sur une
+      règle générique recopiée d'un autre pays. Là où la loi togolaise ne fixe pas de règle précise, c'est dit
+      explicitement — mieux vaut le savoir que de croire à un chiffre inventé.
+    </p>
+  </section>
+
+  <section class="section stack gap-4" style="padding-top:0;">
+    <div class="theme-grid">
+      <a href="/dptat-site/pratique/logement.html" class="theme-card">
+        <span class="eyebrow">Disponible</span>
+        <strong style="font-size:17px;">🏠 Logement</strong>
+        <span class="text-muted" style="font-size:13.5px; line-height:1.5;">
+          Modèle de contrat de bail, lettres de résiliation (congé), checklist des documents à apporter au
+          bailleur et point sur le dépôt de garantie.
+        </span>
+      </a>
+      <span class="theme-card disabled">
+        <span class="eyebrow">Bientôt</span>
+        <strong style="font-size:17px;">💼 Travail</strong>
+        <span class="text-muted" style="font-size:13.5px; line-height:1.5;">
+          Modèle de contrat de travail, lettre de démission, calcul du préavis — à venir, construit sur le
+          Code du travail (378 articles déjà dans le corpus).
+        </span>
+      </span>
+      <span class="theme-card disabled">
+        <span class="eyebrow">Bientôt</span>
+        <strong style="font-size:17px;">👪 Famille</strong>
+        <span class="text-muted" style="font-size:13.5px; line-height:1.5;">
+          Documents pour un mariage, une reconnaissance d'enfant, une succession — à venir, construit sur le
+          Code des personnes et de la famille.
+        </span>
+      </span>
+    </div>
+    <p class="text-muted" style="margin:0; font-size:13px;">
+      Une idée de thème prioritaire ? <a href="/dptat-site/contribuer.html">Dites-le nous</a>.
+    </p>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+</body>
+</html>

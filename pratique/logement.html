@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logement : bail, résiliation, checklist — Droit Pour Tous Au Togo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  .doc-card{
+    border-radius:16px; padding:24px; background:var(--glass-bg); border:1px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+  @supports not (backdrop-filter: blur(1px)) { .doc-card{ background: rgba(255,255,255,.95); } }
+  .warn-box{
+    border-radius:12px; padding:16px 18px; background:#fff7e6; border:1px solid #e8c468;
+    font-size:13.5px; line-height:1.6;
+  }
+  .cite{
+    font-size:12px; color:var(--color-faint); text-decoration:none; border-bottom:1px dotted var(--color-faint);
+    white-space:nowrap;
+  }
+  .cite:hover{ color:var(--color-accent); border-color:var(--color-accent); }
+  .tpl{
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size:13px; line-height:1.9; white-space:pre-wrap;
+    background:#fdfcf9; border:1px dashed var(--color-border-strong); border-radius:10px; padding:18px;
+  }
+  .tpl .fill{ background:#fff2d9; border-radius:3px; padding:0 3px; }
+  .checklist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .checklist li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; }
+  .checklist li::before{ content:"☐"; font-size:16px; color:var(--color-accent); flex-shrink:0; margin-top:-1px; }
+  h2.doc-title{ font-size:18px; margin:0 0 4px; }
+  @media print {
+    #site-header, .banner, #site-footer, .no-print { display:none !important; }
+    body { background:#fff; }
+    .doc-card { border:none; background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-3);">
+    <span class="eyebrow">Pratique → Logement</span>
+    <h1 style="font-size:var(--text-2xl); max-width:680px;">Louer un logement au Togo : contrat, résiliation, documents.</h1>
+    <p class="text-muted" style="margin:0; max-width:640px; line-height:1.6;">
+      Ce que la loi togolaise impose vraiment est plus court qu'on ne le croit souvent : le bail d'habitation
+      est régi par le <strong>Code civil togolais</strong> (le contrat de louage, articles 1708 à 1778, hérité du
+      Code civil de 1804 et toujours en vigueur), pas par une loi spécifique au logement comme en France.
+      Chaque citation ci-dessous renvoie vers une vraie recherche dans le corpus — vous pouvez vérifier chaque
+      article vous-même.
+    </p>
+  </section>
+
+  <section class="section stack gap-2 no-print" style="padding-top:0; padding-bottom:0;">
+    <div class="warn-box">
+      <strong>Ceci n'est pas un conseil juridique personnalisé.</strong> Ces modèles reprennent les règles
+      générales du Code civil togolais tel que numérisé sur ce site. En cas de désaccord ou de situation
+      complexe (impayés, expulsion, logement insalubre…), <a href="/dptat-site/annuaire.html">consultez un avocat</a>.
+      Aucun article cité ici n'est reformulé : cliquez sur une référence pour lire le texte exact.
+    </div>
+  </section>
+
+  <!-- ================= 1. CHECKLIST DOCUMENTS + DÉPÔT DE GARANTIE ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <h2 class="doc-title">1. Documents à apporter au bailleur</h2>
+      <p class="text-muted" style="margin:0; font-size:13.5px;">
+        Ceci est un <strong>usage courant au Togo</strong>, pas une liste fixée par la loi — chaque bailleur peut
+        demander moins, ou davantage.
+      </p>
+      <ul class="checklist">
+        <li>Pièce d'identité en cours de validité (CNI, passeport ou carte consulaire).</li>
+        <li>Justificatif de revenus ou d'activité : bulletin de salaire, attestation d'emploi de l'employeur, ou
+          registre de commerce / attestation d'activité si vous êtes indépendant ou commerçant.</li>
+        <li>Une ou deux photos d'identité (parfois demandées pour le dossier du bailleur).</li>
+        <li>Les coordonnées d'un garant, si le bailleur en exige un (voir « La caution », ci-dessous).</li>
+        <li>De quoi régler le dépôt de garantie et/ou l'avance de loyers convenue (voir ci-dessous) — en liquide
+          ou par virement selon ce que demande le bailleur ; demandez toujours un <strong>reçu signé</strong>.</li>
+      </ul>
+
+      <h3 style="font-size:15px; margin:18px 0 0;">Le dépôt de garantie (« avance »)</h3>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Le Code civil togolais, tel que numérisé sur ce site, <strong>ne fixe aucun plafond ni aucune durée</strong>
+        pour un dépôt de garantie en espèces versé à l'entrée dans les lieux — contrairement à certains pays
+        voisins. En pratique à Lomé, il est courant de voir demander l'équivalent de <strong>1 à 3 mois de
+        loyer</strong>, mais c'est un usage, pas une obligation légale : tout se négocie, et ce qui compte, c'est
+        ce qui est écrit noir sur blanc dans votre contrat (voir le modèle plus bas) et le reçu que vous devez
+        exiger. Gardez ce reçu précieusement : c'est votre seule preuve en cas de litige au départ.
+      </p>
+
+      <h3 style="font-size:15px; margin:18px 0 0;">« La caution » : attention à la confusion</h3>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Au sens exact du Code civil togolais, <strong>la caution est une personne</strong>, pas une somme
+        d'argent : c'est quelqu'un qui s'engage à payer à votre place si vous ne payez pas
+        (<a class="cite" href="/dptat-site/sources.html#code_civil" target="_blank" rel="noopener">art. 2011, Code civil ↗</a>).
+        Cet engagement doit être exprès et ne se présume pas
+        (<a class="cite" href="/dptat-site/sources.html#code_civil" target="_blank" rel="noopener">art. 2015 ↗</a>).
+        Dans le langage courant, « la caution » désigne souvent à tort le dépôt de garantie en espèces décrit
+        ci-dessus — les deux choses sont différentes et un bailleur peut tout à fait demander les deux
+        (un garant <em>et</em> un dépôt).
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 2. MODÈLE DE CONTRAT DE BAIL ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <div class="row gap-3 no-print" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
+        <h2 class="doc-title" style="margin:0;">2. Modèle de contrat de bail à usage d'habitation</h2>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer ce modèle</button>
+      </div>
+      <p class="text-muted" style="margin:0; font-size:13px;">
+        Complétez les champs surlignés, imprimez, signez en deux exemplaires (un pour chaque partie).
+      </p>
+      <div class="tpl">CONTRAT DE BAIL À USAGE D'HABITATION
+
+Entre les soussignés :
+Le bailleur : <span class="fill">[nom, prénom(s), adresse]</span>
+Et
+Le locataire : <span class="fill">[nom, prénom(s), adresse]</span>
+
+Il a été convenu ce qui suit :
+
+ARTICLE 1 — OBJET
+Le bailleur donne en location au locataire, qui accepte, le logement situé à :
+<span class="fill">[adresse complète du logement, description sommaire : nombre de pièces, dépendances]</span>
+
+ARTICLE 2 — DURÉE
+Le présent bail est conclu pour une durée de <span class="fill">[durée]</span>, à compter du
+<span class="fill">[date]</span>.
+Un bail écrit à durée fixe cesse de plein droit à l'expiration du terme, sans qu'un congé soit nécessaire
+(art. 1737, Code civil) — sauf si les parties conviennent ici d'un renouvellement tacite : <span class="fill">[oui / non — à préciser]</span>.
+
+ARTICLE 3 — LOYER
+Le loyer mensuel est fixé à <span class="fill">[montant]</span> francs CFA, payable
+<span class="fill">[d'avance / à terme échu, le ... de chaque mois]</span>.
+
+ARTICLE 4 — DÉPÔT DE GARANTIE
+Le locataire verse à la signature un dépôt de garantie de <span class="fill">[montant / nombre de mois de loyer]</span>,
+dont le bailleur délivre reçu. Ce dépôt n'est pas fixé par la loi (voir la section « Documents » ci-dessus) :
+son montant et ses conditions de restitution sont donc fixés par le présent contrat, d'un commun accord.
+Restitution prévue : <span class="fill">[délai après la sortie des lieux, déduction faite des dégradations constatées]</span>.
+
+ARTICLE 5 — ÉTAT DES LIEUX
+Un état des lieux contradictoire est établi à l'entrée et à la sortie. À défaut d'état des lieux, le locataire
+est présumé avoir reçu le logement en bon état de réparations locatives (art. 1731, Code civil).
+
+ARTICLE 6 — OBLIGATIONS DU BAILLEUR
+Le bailleur est tenu de délivrer le logement en bon état, d'y faire les réparations nécessaires autres que
+locatives, et d'en assurer la jouissance paisible pendant toute la durée du bail (art. 1719 et 1720, Code civil).
+
+ARTICLE 7 — OBLIGATIONS DU LOCATAIRE
+Le locataire doit user du logement « en bon père de famille » et payer le loyer aux termes convenus
+(art. 1728, Code civil). Il répond des dégradations survenues pendant qu'il occupe les lieux, sauf à prouver
+qu'elles ne lui sont pas imputables (art. 1732, Code civil), et répond de l'incendie sauf cas fortuit, force
+majeure ou vice de construction (art. 1733, Code civil).
+
+ARTICLE 8 — RÉSILIATION / CONGÉ
+Voir le modèle de lettre de résiliation ci-dessous. Préavis convenu entre les parties :
+<span class="fill">[durée de préavis — la loi n'en impose pas pour un bail écrit à durée fixe, art. 1736 et 1759, Code civil]</span>.
+
+ARTICLE 9 — GARANT (le cas échéant)
+<span class="fill">[nom, prénom, adresse du garant]</span> se porte caution solidaire du paiement du loyer et
+des charges, dans les conditions des articles 2011 et suivants du Code civil.
+
+Fait à <span class="fill">[ville]</span>, le <span class="fill">[date]</span>, en deux exemplaires originaux.
+
+Le bailleur                                    Le locataire
+(signature précédée de « Lu et approuvé »)     (signature précédée de « Lu et approuvé »)
+</div>
+    </div>
+  </section>
+
+  <!-- ================= 3. LETTRES DE RÉSILIATION ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <div class="row gap-3 no-print" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
+        <h2 class="doc-title" style="margin:0;">3. Lettre de résiliation de bail (congé)</h2>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer ces modèles</button>
+      </div>
+      <div class="warn-box" style="background:#eef5ff; border-color:#9fc3eb;">
+        Le Code civil togolais ne fixe pas de délai de préavis chiffré pour un bail écrit à durée fixe : un tel
+        bail <strong>cesse de plein droit</strong> à son terme, sans congé nécessaire
+        (<a class="cite" href="/dptat-site/sources.html#code_civil" target="_blank" rel="noopener">art. 1737 ↗</a>).
+        Un congé n'est exigé que pour un bail sans écrit, ou pour mettre fin à l'occupation qui se poursuit après
+        le terme écrit — et dans ce cas, le délai à respecter est celui de
+        <strong>« l'usage des lieux »</strong>, pas un chiffre fixé par la loi
+        (<a class="cite" href="/dptat-site/sources.html#code_civil" target="_blank" rel="noopener">art. 1736 ↗</a>,
+        <a class="cite" href="/dptat-site/sources.html#code_civil" target="_blank" rel="noopener">art. 1759 ↗</a>).
+        En clair : si votre contrat écrit précise un préavis (ce que recommande le modèle ci-dessus), c'est lui
+        qui s'applique. Sinon, renseignez-vous sur l'usage local ou demandez l'avis d'un avocat avant d'agir.
+      </div>
+
+      <h3 style="font-size:15px; margin:12px 0 0;">Modèle A — Congé donné par le locataire</h3>
+      <div class="tpl"><span class="fill">[Nom, prénom du locataire]</span>
+<span class="fill">[Adresse du logement loué]</span>
+
+À <span class="fill">[ville]</span>, le <span class="fill">[date]</span>
+
+Lettre recommandée avec accusé de réception
+(ou remise en main propre contre décharge datée et signée)
+
+À l'attention de <span class="fill">[nom du bailleur]</span>
+<span class="fill">[adresse du bailleur]</span>
+
+Objet : Notification de congé — fin de bail
+
+Madame, Monsieur,
+
+Par la présente, je vous notifie mon congé concernant le logement que je loue auprès de vous, situé
+<span class="fill">[adresse]</span>, en vertu du contrat de bail signé le <span class="fill">[date du bail]</span>.
+
+Je quitterai les lieux le <span class="fill">[date de départ prévue]</span>, soit un préavis de
+<span class="fill">[durée convenue dans le contrat, ou usage local]</span>.
+
+Je vous prie de bien vouloir organiser avec moi un état des lieux de sortie à cette date, ainsi que la
+restitution du dépôt de garantie versé à mon entrée dans les lieux, selon les conditions prévues au contrat.
+
+Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+<span class="fill">[Signature]</span></div>
+
+      <h3 style="font-size:15px; margin:18px 0 0;">Modèle B — Congé donné par le bailleur</h3>
+      <div class="tpl"><span class="fill">[Nom, prénom du bailleur]</span>
+<span class="fill">[Adresse]</span>
+
+À <span class="fill">[ville]</span>, le <span class="fill">[date]</span>
+
+Lettre recommandée avec accusé de réception
+(ou remise en main propre contre décharge datée et signée)
+
+À l'attention de <span class="fill">[nom du locataire]</span>
+<span class="fill">[adresse du logement loué]</span>
+
+Objet : Notification de congé — fin de bail
+
+Madame, Monsieur,
+
+Par la présente, je vous notifie mon congé concernant le logement situé <span class="fill">[adresse]</span>,
+loué en vertu du contrat de bail signé le <span class="fill">[date du bail]</span>.
+
+Je vous demande de libérer les lieux au plus tard le <span class="fill">[date]</span>, soit un préavis de
+<span class="fill">[durée convenue dans le contrat, ou usage local]</span>.
+Motif du congé (facultatif, à préciser si utile) : <span class="fill">[reprise du logement / vente / autre]</span>.
+
+Un état des lieux de sortie sera organisé à cette date, suivi de la restitution du dépôt de garantie, déduction
+faite le cas échéant des dégradations constatées, conformément aux articles 1730 et 1731 du Code civil.
+
+Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+<span class="fill">[Signature]</span></div>
+    </div>
+  </section>
+
+  <section class="section stack gap-2 no-print" style="padding-top:0;">
+    <p class="text-muted" style="margin:0; font-size:13px;">
+      Pour lire l'intégralité du contrat de louage (articles 1708 à 1778) ou du cautionnement (articles 2011 et
+      suivants) : <a href="/dptat-site/sources.html#code_civil">Code civil sur ce site ↗</a>. Pour une situation litigieuse :
+      <a href="/dptat-site/annuaire.html">annuaire des avocats ↗</a>.
+    </p>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+</body>
+</html>
