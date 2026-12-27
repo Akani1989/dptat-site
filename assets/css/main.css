@@ -486,9 +486,39 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 
 /* ---------- 7. Footer ----------------------------------------------------- */
 
+/* Photo de fond (fournie par l'utilisateur, lagune de Togoville/Aného avec
+   pirogues) + dégradé sombre superposé en un seul background-image à deux
+   couches : plus simple et plus sûr qu'un ::before séparé (pas de souci de
+   z-index/empilement). Le dégradé va du bleu-nuit (cohérent avec le bleu
+   institutionnel du site, --color-accent) au quasi-noir en bas, pour que le
+   texte blanc et la barre de copyright restent lisibles sur toute la photo.
+   On redéfinit ensuite les jetons de couleur neutres (--color-faint,
+   --color-ink-soft, --color-border...) en versions claires : TOUT le
+   contenu existant du footer (y compris les styles inline de footer.html,
+   qui lisent ces mêmes variables) bascule donc en clair sans qu'on ait à
+   toucher chaque règle une par une. */
+.site-footer-photo {
+  /* Chemin RELATIF (../img/...), pas absolu : le pipeline de déploiement ne
+     réécrit les chemins commençant par "/" que dans les .html et .js, jamais
+     dans les .css (déjà rencontré avec fonts.css plus tôt) — un chemin
+     absolu ici casserait l'image une fois servi sous /dptat-site/. */
+  background-image:
+    linear-gradient(180deg, rgba(10, 22, 40, 0.58) 0%, rgba(7, 14, 28, 0.82) 55%, rgba(5, 9, 18, 0.93) 100%),
+    url('../img/footer-lagune-togo.jpg');
+  background-size: cover;
+  background-position: center 68%;
+  background-repeat: no-repeat;
+  --color-ink: #ffffff;
+  --color-ink-soft: rgba(255, 255, 255, 0.85);
+  --color-faint: rgba(255, 255, 255, 0.6);
+  --color-border: rgba(255, 255, 255, 0.2);
+  --color-border-strong: rgba(255, 255, 255, 0.38);
+  --color-bg-soft: rgba(255, 255, 255, 0.12);
+}
+
 .site-footer {
   padding: var(--space-10) var(--space-12);
-  border-top: 1px solid var(--color-border);
+  border-top: none;
   display: flex;
   justify-content: space-between;
   gap: var(--space-8);
@@ -552,7 +582,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
    DEUX lignes sur mobile (logo+bouton, puis Se connecter/Code source
    dessous), donc une valeur fixe type --header-height ne convient pas ici —
    elle était d'ailleurs calée pour le header DESKTOP à une seule ligne. */
-.mobile-nav {
+/* :not([hidden]) est essentiel ici : un simple ".mobile-nav { display:flex }"
+   l'emporterait TOUJOURS sur la règle UA par défaut "[hidden]{display:none}"
+   (les styles auteur priment sur les styles navigateur par défaut, quelle
+   que soit la spécificité), affichant le panneau en permanence et recouvrant
+   toute la page — bug trouvé en vérifiant ce changement avant de le livrer. */
+.mobile-nav:not([hidden]) {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
