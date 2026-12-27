@@ -348,13 +348,40 @@
   function initMobileNav() {
     const toggle = document.getElementById('mobile-nav-toggle');
     const nav = document.getElementById('mobile-nav');
+    const headerEl = document.getElementById('site-header-el');
     if (!toggle || !nav) return;
+    // Le header s'étale sur UNE ou DEUX lignes selon la largeur (logo+bouton,
+    // puis éventuellement "Se connecter"/"Code source" qui passe à la ligne
+    // suivante sur mobile) — une hauteur fixe en CSS (--header-height) ne
+    // convient pas ici, elle avait d'ailleurs été calée pour le header à une
+    // seule ligne et faisait recouvrir la 2e ligne par ce panneau (bug
+    // remonté par un utilisateur : les boutons "Se connecter"/"Code source"
+    // disparaissaient derrière le panneau plein écran). On mesure donc la
+    // vraie hauteur du header à l'ouverture.
+    function positionPanel() {
+      if (!headerEl) return;
+      const bottom = headerEl.getBoundingClientRect().bottom;
+      nav.style.top = Math.max(0, Math.round(bottom)) + 'px';
+    }
     toggle.addEventListener('click', () => {
       const isHidden = nav.hasAttribute('hidden');
       if (isHidden) {
+        positionPanel();
         nav.removeAttribute('hidden');
         toggle.setAttribute('aria-expanded', 'true');
       } else {
+        nav.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    // Rotation d'écran pendant que le panneau est ouvert : la hauteur du
+    // header peut changer (passage 1 ligne <-> 2 lignes), on recale.
+    window.addEventListener('resize', () => {
+      if (!nav.hasAttribute('hidden')) positionPanel();
+    });
+    // Échap referme, comme le mega menu desktop (cohérence clavier).
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !nav.hasAttribute('hidden')) {
         nav.setAttribute('hidden', '');
         toggle.setAttribute('aria-expanded', 'false');
       }

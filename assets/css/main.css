@@ -536,3 +536,38 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 }
 
 .mobile-nav-toggle { display: none; }
+
+/* Icône du bouton hamburger : bascule ☰ / ✕ selon aria-expanded, posée par
+   app.js (initMobileNav). Les deux SVG sont toujours dans le DOM, on joue
+   seulement sur leur visibilité — plus simple et plus fiable qu'un échange
+   de innerHTML. */
+.mobile-nav-toggle .icon-close { display: none; }
+.mobile-nav-toggle[aria-expanded="true"] .icon-burger { display: none; }
+.mobile-nav-toggle[aria-expanded="true"] .icon-close { display: inline-flex; }
+
+/* ---------- Menu mobile (panneau plein écran, voir #mobile-nav) ----------
+   Jusqu'ici une simple liste de liens bleus par défaut, jamais stylée —
+   signalé comme "bancal" par un utilisateur sur mobile. Son décalage vertical
+   (top) est posé en JS (initMobileNav, voir app.js) : le header s'étale sur
+   DEUX lignes sur mobile (logo+bouton, puis Se connecter/Code source
+   dessous), donc une valeur fixe type --header-height ne convient pas ici —
+   elle était d'ailleurs calée pour le header DESKTOP à une seule ligne. */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.mobile-nav .stack { gap: 2px !important; }
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  padding: 15px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border);
+  min-height: 44px;
+}
+.mobile-nav a:active { background: var(--color-bg-soft); }
+.mobile-nav a:last-child { border-bottom: none; }
