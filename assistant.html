@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant de recherche — Droit Pour Tous Au Togo</title>
+<meta name="description" content="Posez une question en langage courant : l'assistant cherche dans le vrai corpus de lois togolaises et répond en citant les articles exacts — jamais de texte inventé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  /* ---- Page assistant : mise en page style "chat", réutilise les tokens verre du site ---- */
+  .assistant-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .assistant-disclaimer {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 240px;
+    padding: 4px 2px 8px;
+  }
+  .chat-msg { display: flex; gap: 10px; align-items: flex-start; }
+  .chat-msg.user { justify-content: flex-end; }
+  .chat-bubble {
+    max-width: 86%;
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .chat-msg.user .chat-bubble {
+    background: var(--glass-dark-bg);
+    color: #fff;
+    border: 1px solid var(--glass-dark-border);
+    border-bottom-right-radius: 4px;
+  }
+  .chat-msg.bot .chat-bubble {
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-shadow);
+    border-bottom-left-radius: 4px;
+    width: 100%;
+  }
+  .chat-bubble p { margin: 0 0 8px; }
+  .chat-bubble p:last-child { margin-bottom: 0; }
+  .result-card {
+    display: block;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-top: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .result-card:hover { border-color: var(--color-border-strong); background: var(--color-bg-soft); }
+  .result-card .result-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  }
+  .result-card .result-num { font-weight: 700; font-size: 13.5px; }
+  .result-card .result-section { color: var(--color-ink-soft); font-weight: 500; font-size: 12.5px; }
+  .result-card .result-source { font-size: 11.5px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-bg-soft); border: 1px solid var(--color-border); white-space: nowrap; }
+  .result-card .result-excerpt { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--color-ink); }
+  .starter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .starter-chip {
+    font-size: 13px; padding: 8px 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong); background: var(--color-bg);
+    cursor: pointer; font-family: inherit;
+  }
+  .starter-chip:hover { background: var(--color-bg-soft); }
+  .chat-input-row {
+    position: sticky; bottom: 12px;
+    display: flex; gap: 8px; align-items: stretch;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 8px;
+  }
+  #chat-input {
+    flex: 1; border: none; background: transparent; font-family: inherit; font-size: 14.5px;
+    padding: 10px 12px; resize: none; min-height: 24px; max-height: 120px; color: var(--color-ink);
+  }
+  #chat-input:focus { outline: none; }
+  #chat-send {
+    border-radius: var(--radius-sm); padding: 0 20px; align-self: center;
+  }
+  #chat-send:disabled { opacity: .5; cursor: not-allowed; }
+  .chat-status { font-size: 12.5px; color: var(--color-ink-soft); text-align: center; }
+  mark { background: #fde68a; padding: 0 2px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="section stack gap-6">
+  <div class="assistant-wrap">
+    <div class="stack gap-2">
+      <h1 style="font-size:var(--text-2xl); margin:0;">Assistant de recherche</h1>
+      <p class="text-muted" style="margin:0;">
+        Posez votre question avec vos propres mots. L'assistant cherche dans le vrai corpus et répond en citant les articles exacts.
+      </p>
+    </div>
+
+    <div class="assistant-disclaimer">
+      <strong>Comment ça marche :</strong> cet assistant ne génère et ne reformule jamais de texte de loi. Il cherche vos mots-clés dans les textes officiels déjà présents sur ce site, et vous montre les articles correspondants, tels quels, avec leur source. Si rien de pertinent n'est trouvé, il vous le dit — il n'invente jamais une réponse. Pour un avis sur votre situation précise, consultez un professionnel (<a href="/dptat-site/annuaire.html">annuaire des avocats</a>).
+    </div>
+
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+    <div id="starter-chips" class="starter-chips"></div>
+
+    <p id="chat-status" class="chat-status">Chargement du corpus…</p>
+
+    <form id="chat-form" class="chat-input-row">
+      <textarea id="chat-input" rows="1" placeholder="Ex : puis-je résilier mon bail sans préavis ?" disabled aria-label="Votre question"></textarea>
+      <button id="chat-send" type="submit" class="btn btn-accent" disabled>Envoyer</button>
+    </form>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+<script src="/dptat-site/assets/js/legal-search-core.js" defer></script>
+<script src="/dptat-site/assets/js/assistant.js" defer></script>
+</body>
+</html>
