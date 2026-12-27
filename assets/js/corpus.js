@@ -206,12 +206,18 @@
 
     const list = el('div', { style: 'display:flex; flex-direction:column; gap:22px;' });
     matches.forEach(({ section, art }) => {
-      const row = el('div', { style: 'display:flex; gap:16px; align-items:flex-start;' });
-      const labelCol = el('span', { style: 'min-width:92px; flex-shrink:0; display:flex; flex-direction:column; gap:3px;' });
+      const row = el('div', { style: 'display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;' });
+      // Largeur FIXE (min ET max) : sans max-width, le libellé de section
+      // (potentiellement long, ex. "LIVRE PREMIER : DES PERSONNES — TITRE
+      // II : DES ACTES DE L'ETAT CIVIL") forçait cette colonne à s'élargir
+      // bien au-delà de 92px — malgré le white-space:normal sur la pilule —
+      // et écrasait l'extrait de texte dans une colonne minuscule sur
+      // mobile (bug trouvé via une capture d'écran de l'utilisateur).
+      const labelCol = el('span', { style: 'width:110px; min-width:110px; max-width:110px; flex-shrink:0; display:flex; flex-direction:column; gap:3px;' });
       labelCol.appendChild(el('span', { style: 'font-size:13px; font-weight:700; color:var(--color-accent); font-style:italic;', text: art.num }));
       labelCol.appendChild(el('span', { class: 'pill pill-muted', style: 'font-size:10px; white-space:normal; line-height:1.3;', text: section.label }));
       row.appendChild(labelCol);
-      const p = el('p', { style: 'margin:0; font-size:14.5px; line-height:1.65; flex:1;', html: highlightWords(art.content, rawWords) });
+      const p = el('p', { style: 'margin:0; font-size:14.5px; line-height:1.65; flex:1; min-width:200px;', html: highlightWords(art.content, rawWords) });
       row.appendChild(p);
       if (art.needsReview) {
         row.appendChild(el('span', { class: 'pill pill-muted', text: 'à vérifier' }));
