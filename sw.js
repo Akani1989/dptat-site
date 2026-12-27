@@ -23,7 +23,6 @@ const CACHE_VERSION = 'dptat-v1';
 const APP_SHELL = [
   '/dptat-site/',
   '/dptat-site/index.html',
-  '/dptat-site/index-minimaliste.html',
   '/dptat-site/annuaire.html',
   '/dptat-site/atelier.html',
   '/dptat-site/contribuer.html',

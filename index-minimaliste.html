@@ -2,128 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Droit Pour Tous Au Togo — Accueil (minimaliste)</title>
-<meta name="description" content="Le droit togolais, en accès libre et vérifiable : Constitution, codes et décrets, chacun relié à son document officiel d'origine.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
-<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
-<style>
-  body{font-family:'Inter',system-ui,sans-serif;}
-  .min-hero{
-    min-height:640px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center;
-    position:relative; overflow:hidden;
-    background:
-      radial-gradient(45% 55% at 20% 20%, rgba(99,179,237,0.3), transparent 60%),
-      radial-gradient(45% 55% at 85% 15%, rgba(216,112,214,0.25), transparent 60%),
-      radial-gradient(55% 60% at 50% 100%, rgba(255,206,0,0.18), transparent 60%),
-      linear-gradient(180deg,#f7f8fa 0%, #eef0f4 100%);
-  }
-  .min-glass{background:rgba(255,255,255,0.55); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); border:1px solid rgba(255,255,255,0.75); box-shadow:0 10px 36px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);}
-  .min-nav a{color:#5b6472; text-decoration:none; font-size:13.5px;}
-  .min-nav a:hover{color:#1a1a1a;}
-  .min-pill-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
-  .min-pill{text-decoration:none; color:#3a3f47; font-size:13px; font-weight:500; border-radius:999px; padding:8px 16px; background:rgba(255,255,255,0.6);}
-  .min-pill:hover{background:rgba(255,255,255,0.9); color:#1a1a1a;}
-  .min-cats{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; max-width:1040px; margin:0 auto;}
-  @media (max-width: 900px){ .min-cats{grid-template-columns:repeat(3, minmax(0,1fr));} }
-  @media (max-width: 560px){ .min-cats{grid-template-columns:repeat(2, minmax(0,1fr));} }
-  .min-cat{text-decoration:none; color:#1a1a1a; background:#fff; border:1px solid var(--color-border); border-radius:12px; padding:16px 10px; text-align:center; font-size:12px; font-weight:600;}
-  .min-cat:hover{border-color:var(--color-border-strong);}
-</style>
+<meta http-equiv="refresh" content="0; url=/dptat-site/index.html">
+<link rel="canonical" href="/dptat-site/index.html">
+<title>Droit Pour Tous Au Togo — Accueil</title>
 </head>
 <body>
-
-<div id="site-header"></div>
-
-<div class="banner">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b6f76" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-  <span>Projet citoyen indépendant — non affilié à l'État togolais. Sources officielles citées pour chaque texte.</span>
-</div>
-
-<main id="top">
-
-  <section class="min-hero">
-
-    <!-- Sélecteur de version de la page d'accueil (deux variantes en test) -->
-    <div class="min-glass" style="position:absolute; top:18px; left:18px; z-index:5; display:flex; align-items:center; gap:8px; border-radius:999px; padding:7px 8px 7px 14px;">
-      <label for="style-switcher" style="font-size:11px; color:#5b6472; text-transform:uppercase; letter-spacing:0.04em;">Version</label>
-      <select id="style-switcher" onchange="location.href=this.value" style="background:#1a1a1a; color:#fff; border:none; border-radius:999px; padding:5px 10px; font-size:12.5px; font-weight:600; font-family:inherit; cursor:pointer;">
-        <option value="/dptat-site/index.html">Vitrine</option>
-        <option value="/dptat-site/index-minimaliste.html" selected>Minimaliste</option>
-      </select>
-    </div>
-
-    <div style="position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:56px 24px; text-align:center; width:100%; box-sizing:border-box;">
-      <h1 style="margin:0; font-size:clamp(26px,4vw,36px); font-weight:800; letter-spacing:-0.01em; color:#1a1a1a;">Droit Pour Tous Au Togo</h1>
-      <p style="margin:-10px 0 0; font-size:14.5px; color:#5b6472; max-width:420px;">Le droit togolais, en accès libre et vérifiable.</p>
-
-      <form action="/dptat-site/recherche.html" method="get" class="min-glass" style="display:flex; width:560px; max-width:100%; border-radius:999px; padding:6px 6px 6px 22px;">
-        <label for="q-min" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Rechercher dans le corpus</label>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a93a1" stroke-width="2" style="align-self:center; margin-right:10px; flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="q-min" name="q" type="text" placeholder="Rechercher un mot, un article, un code…" style="flex:1; border:none; outline:none; background:transparent; font-size:15px; font-family:inherit; padding:12px 0; min-width:0;">
-        <button type="submit" style="background:rgba(26,26,26,0.92); color:#fff; border:none; border-radius:999px; padding:0 22px; font-weight:600; font-size:13.5px; cursor:pointer; flex-shrink:0;">Chercher</button>
-      </form>
-
-      <div class="min-pill-row">
-        <a href="/dptat-site/sources.html#constitution" class="min-pill">Constitution</a>
-        <a href="/dptat-site/sources.html#code_civil" class="min-pill">Code civil</a>
-        <a href="/dptat-site/sources.html#travail" class="min-pill">Code du travail</a>
-        <a href="/dptat-site/sources.html#audcg" class="min-pill">OHADA</a>
-        <a href="/dptat-site/sources.html" class="min-pill">Tous les textes (31)</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section stack gap-4">
-    <h2 style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--color-faint); text-align:center;">Parcourir par matière</h2>
-    <div class="min-cats">
-      <a href="/dptat-site/sources.html#constitution" class="min-cat">Constitution</a>
-      <a href="/dptat-site/sources.html#code_civil" class="min-cat">Code civil</a>
-      <a href="/dptat-site/sources.html#code_penal" class="min-cat">Code pénal</a>
-      <a href="/dptat-site/sources.html#travail" class="min-cat">Code du travail</a>
-      <a href="/dptat-site/sources.html#audcg" class="min-cat">Droit commercial (OHADA)</a>
-      <a href="/dptat-site/sources.html#foncier" class="min-cat">Code foncier</a>
-      <a href="/dptat-site/sources.html#cgi" class="min-cat">Impôts</a>
-      <a href="/dptat-site/sources.html#cpf" class="min-cat">Famille</a>
-      <a href="/dptat-site/sources.html#cpp" class="min-cat">Procédure pénale</a>
-      <a href="/dptat-site/sources.html#enfant" class="min-cat">Code de l'enfant</a>
-      <a href="/dptat-site/sources.html#auscgie" class="min-cat">Sociétés (OHADA)</a>
-      <a href="/dptat-site/sources.html" class="min-cat" style="background:var(--color-ink); color:#fff; border-color:var(--color-ink);">Tout voir →</a>
-    </div>
-  </section>
-
-  <section class="section" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:var(--space-8); border:1px solid var(--color-border); border-radius:16px;">
-    <div class="stack gap-1">
-      <span class="eyebrow">Avocats &amp; huissiers de justice</span>
-      <h3 style="margin:0; font-size:17px;">L'atelier professionnel</h3>
-      <p class="text-muted" style="margin:0; font-size:13.5px;">Onglets multi-documents, calcul de délais, export PDF.</p>
-    </div>
-    <a href="/dptat-site/atelier.html" class="btn btn-accent">Ouvrir l'atelier</a>
-  </section>
-
-  <section class="section stack gap-4">
-    <h2 style="font-size:var(--text-xl); text-align:center;">Un espace pour chaque profil</h2>
-    <div class="row gap-3" style="flex-wrap:wrap; justify-content:center;">
-      <a href="/dptat-site/annuaire.html" class="min-pill" style="background:#fff; border:1px solid var(--color-border);">Avocats</a>
-      <a href="/dptat-site/espaces/etudiants.html" class="min-pill" style="background:#fff; border:1px solid var(--color-border);">Étudiants</a>
-      <a href="/dptat-site/espaces/citoyens.html" class="min-pill" style="background:#fff; border:1px solid var(--color-border);">Citoyens</a>
-      <a href="/dptat-site/espaces/cabinets.html" class="min-pill" style="background:#fff; border:1px solid var(--color-border);">Cabinets</a>
-      <a href="/dptat-site/espaces/contributeurs.html" class="min-pill" style="background:#fff; border:1px solid var(--color-border);">Contributeurs</a>
-    </div>
-  </section>
-
-  <section class="section" style="text-align:center; padding:var(--space-10) var(--space-8);">
-    <p style="margin:0 0 12px; font-size:13.5px; color:var(--color-muted);">Jamais de texte inventé — chaque article renvoie à sa source officielle et à une empreinte SHA-256.</p>
-    <a href="/dptat-site/contribuer.html" class="btn btn-outline">Comment contribuer — comme un café ☕</a>
-  </section>
-
-</main>
-
-<div id="site-footer"></div>
-
-<script src="/dptat-site/assets/js/app.js" defer></script>
+<!-- 27/12/2026 : cette variante "minimaliste" est devenue l'accueil par défaut (/index.html).
+     Cette page ne sert plus qu'à ne pas casser un lien déjà partagé vers cette URL. -->
+<p>Cette page a déménagé : <a href="/dptat-site/index.html">accéder à l'accueil</a>.</p>
 </body>
 </html>
