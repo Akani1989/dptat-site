@@ -20,11 +20,34 @@
   .lawyer-carousel { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
   .lawyer-carousel-track { display: flex; gap: 12px; width: max-content; animation: lawyer-scroll 34s linear infinite; }
   .lawyer-carousel:hover .lawyer-carousel-track, .lawyer-carousel-track:focus-within { animation-play-state: paused; }
-  .lawyer-carousel-card { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; cursor: pointer; font-size: 13px; white-space: nowrap; }
-  .lawyer-carousel-card:hover, .lawyer-carousel-card:focus-visible { border-color: var(--color-accent); }
+  .lawyer-carousel-card {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; white-space: nowrap;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    transition: background var(--duration-base) var(--ease-liquid), border-color var(--duration-base) ease, transform var(--duration-fast) var(--ease-liquid);
+  }
+  .lawyer-carousel-card:hover, .lawyer-carousel-card:focus-visible { background: var(--glass-bg-strong); border-color: var(--color-border-strong); }
+  .lawyer-carousel-card:active { transform: scale(.93); }
   @keyframes lawyer-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .lawyer-carousel-track { animation: none; overflow-x: auto; }
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .lawyer-carousel-card { background: #fff; border: 1px solid var(--color-border); }
+  }
+
+  /* Recherche + filtres : même verre que les boutons du header. */
+  #filter-search, #filter-city, #filter-specialty {
+    background: var(--glass-bg) !important; border: 1px solid var(--glass-border) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    transition: background var(--duration-base) var(--ease-liquid);
+  }
+  #filter-search:focus, #filter-city:focus, #filter-specialty:focus { background: var(--glass-bg-strong) !important; outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  @supports not (backdrop-filter: blur(1px)) {
+    #filter-search, #filter-city, #filter-specialty { background: #fff !important; }
   }
 </style>
 </head>

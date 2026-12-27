@@ -94,18 +94,30 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   border: 1px solid transparent;
   cursor: pointer;
   text-decoration: none !important;
-  transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  transition: background var(--duration-base) var(--ease-liquid), border-color var(--duration-fast) ease,
+              transform var(--duration-fast) var(--ease-liquid), box-shadow var(--duration-base) ease;
 }
-.btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(0.93) translateY(1px); }
 
-.btn-primary { background: var(--color-ink); color: #fff; }
+/* Pleins (primary/accent) : verre sombre assez opaque pour garder le texte
+   blanc lisible (voir --glass-dark-bg dans tokens.css). */
+.btn-primary { background: var(--glass-dark-bg); color: #fff; border-color: var(--glass-dark-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(21,23,26,.22); }
 .btn-primary:hover { background: #000; }
 
 .btn-accent { background: var(--color-accent); color: #fff; }
 .btn-accent:hover { background: var(--color-accent-dark); }
 
-.btn-outline { background: transparent; border-color: var(--color-border-strong); color: var(--color-ink); }
-.btn-outline:hover { background: var(--color-bg-soft); }
+/* Outline/translucide : le verre clair, au-dessus du fond de page. */
+.btn-outline {
+  background: var(--glass-bg); color: var(--color-ink); border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+.btn-outline:hover { background: var(--glass-bg-strong); }
 
 .card {
   border: 1px solid var(--color-border);
@@ -137,7 +149,39 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   font-weight: 600;
 }
 .pill-accent { background: var(--color-accent); color: #fff; }
-.pill-muted { background: var(--color-bg-soft); color: var(--color-muted); }
+.pill-muted {
+  background: var(--glass-bg); color: var(--color-ink-soft); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+/* ---------- 4bis. "Liquid glass" — utilitaire réutilisable ---------------
+   Appliqué au header, au mega menu, aux pilules et cartes de l'annuaire.
+   Le flou/saturation donne l'effet verre ; le ::before ajoute un reflet
+   discret en haut de la surface (comme la tranche d'une vitre). Le fond
+   reste volontairement assez opaque (--glass-bg = 0.62) pour que le texte
+   posé dessus garde un contraste correct même sur un arrière-plan chargé —
+   voir le commentaire dans tokens.css. */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+}
+.glass::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 45%);
+  opacity: .55;
+}
+/* Si le navigateur ne supporte pas backdrop-filter : fond quasi-opaque pour
+   rester lisible (dégradation propre, pas de flou mais pas de bug visuel). */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass, .btn-outline, .btn-primary, .pill-muted { background: rgba(255,255,255,.94); }
+  .btn-primary { background: var(--color-ink); }
+}
 
 /* ---------- 5. Navigation + mega menu "morphing" -------------------------- */
 /*
@@ -159,7 +203,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 #mega-nav-root { position: relative; }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 50;
   display: flex;
   align-items: center;
@@ -168,11 +213,20 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   flex-wrap: wrap;
   padding: var(--space-4) var(--space-12);
   border-bottom: 1px solid var(--color-border);
-  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+  /* Verre : la barre flotte au scroll et laisse deviner le contenu derrière
+     elle, flouté — voir --glass-* dans tokens.css. */
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) var(--ease-liquid), background var(--duration-base) ease;
 }
 .site-header.has-open-menu {
   border-bottom-color: transparent;
+  background: var(--glass-bg-strong);
   box-shadow: 0 1px 0 var(--color-border), 0 18px 30px -24px rgba(21, 23, 26, 0.18);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header { background: var(--color-bg); }
 }
 
 .brand { display: flex; align-items: center; gap: var(--space-3); color: var(--color-ink); }
@@ -190,7 +244,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.28);
   flex-wrap: wrap;
 }
 
@@ -208,13 +263,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   color: var(--color-ink-soft);
   font-family: inherit;
   cursor: pointer;
-  transition: background var(--duration-base) ease, color var(--duration-base) ease;
+  transition: background var(--duration-base) var(--ease-liquid), color var(--duration-base) ease, box-shadow var(--duration-base) ease;
 }
-.mega-nav a:hover, .mega-nav button:hover { background: var(--color-bg-soft); text-decoration: none; }
-.mega-nav button[aria-expanded="true"] { background: var(--color-bg-soft); color: var(--color-accent); }
+.mega-nav a:hover, .mega-nav button:hover { background: var(--glass-bg-strong); text-decoration: none; }
+.mega-nav button[aria-expanded="true"] {
+  background: var(--glass-bg-strong); color: var(--color-accent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 4px 14px rgba(21,23,26,.1);
+}
 
 .mega-nav .chevron {
-  transition: transform var(--duration-slow) var(--ease-pop);
+  transition: transform var(--duration-slow) var(--ease-liquid);
 }
 .mega-nav button[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 
@@ -222,7 +280,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   position: fixed;
   inset: 0;
   top: var(--header-height);
-  background: rgba(21, 23, 26, 0.3);
+  background: rgba(21, 23, 26, 0.22);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   z-index: 45;
   opacity: 0;
   pointer-events: none;
@@ -235,11 +295,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   top: 100%;
   left: var(--space-12);
   right: var(--space-12);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  /* Verre un peu plus opaque que --glass-bg : ce panneau porte beaucoup de
+     texte (mega-row-title/desc) sur un fond qui peut être très chargé
+     (le mega-overlay flouté derrière) — priorité à la lisibilité. */
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
   border-top: none;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(255,255,255,.7);
   padding: var(--space-6) var(--space-8) var(--space-8);
   z-index: 60;
   display: flex;
@@ -247,18 +312,25 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   flex-wrap: wrap;
   transform-origin: top center;
   opacity: 0;
-  transform: scaleY(0.85) translateY(-14px);
+  transform: scaleY(0.9) translateY(-14px);
+  filter: blur(10px);
   max-height: 0;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity var(--duration-slow) var(--ease-standard),
-              transform 380ms var(--ease-standard);
+  transition: opacity var(--duration-slow) var(--ease-liquid),
+              transform var(--duration-liquid) var(--ease-liquid),
+              filter var(--duration-liquid) var(--ease-liquid);
 }
 .mega-panel.is-open {
   opacity: 1;
   transform: scaleY(1) translateY(0);
+  filter: blur(0);
   max-height: 600px;
   pointer-events: auto;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .mega-panel, .mega-overlay { background: rgba(255,255,255,.97); }
+  .mega-overlay { background: rgba(21,23,26,.3); }
 }
 
 .mega-panel-list { flex: 1 1 300px; min-width: 260px; display: flex; flex-direction: column; gap: 2px; }
@@ -273,12 +345,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   color: inherit;
   opacity: 0;
   transform: translateX(-8px);
-  transition: background var(--duration-fast) ease, opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-standard);
+  transition: background var(--duration-fast) ease, opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-liquid);
 }
 .mega-panel.is-open .mega-row { opacity: 1; transform: translateX(0); }
 /* Cascade : chaque ligne apparaît un peu après la précédente (voir app.js, qui pose --row-index) */
 .mega-row { transition-delay: calc(var(--row-index, 0) * 45ms); }
-.mega-row:hover { background: var(--color-bg-soft); }
+.mega-row:hover { background: rgba(255, 255, 255, 0.7); }
 .mega-row.is-locked { opacity: 0.4 !important; pointer-events: none; cursor: not-allowed; }
 
 .mega-row-title { font-size: 13.5px; font-weight: 600; color: var(--color-ink); }

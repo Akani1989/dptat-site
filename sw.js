@@ -18,7 +18,7 @@
  * CORPUS_DATA ci-dessous (liste régénérée à la main pour l'instant).
  */
 
-const CACHE_VERSION = 'dptat-v1';
+const CACHE_VERSION = 'dptat-v2';
 
 const APP_SHELL = [
   '/dptat-site/',
