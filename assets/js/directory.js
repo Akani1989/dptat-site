@@ -18,6 +18,8 @@
   let provenance = null;
   let selectedId = null;
   let filters = { city: '', specialty: '' };
+  let map = null;
+  let markers = {};
 
   function telHref(phone) { return 'tel:' + phone.replace(/\s+/g, ''); }
   function mapHref(address) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address + ', Togo'); }
@@ -68,10 +70,80 @@
     `).join('');
 
     container.querySelectorAll('button[data-id]').forEach((btn) => {
-      btn.addEventListener('click', () => { selectedId = btn.dataset.id; renderList(); renderDetail(); });
+      btn.addEventListener('click', () => { selectedId = btn.dataset.id; renderList(); renderDetail(); focusMarker(selectedId); });
     });
 
     renderDetail();
+    updateMarkerStyles();
+  }
+
+  /**
+   * Carte MapLibre GL — un marqueur par avocat ayant des coordonnées réelles
+   * (voir lawyers.json champ "geo", jamais inventées : géocodées via
+   * OpenStreetMap Nominatim, avec la précision honnêtement indiquée —
+   * rue / quartier / ville — quand l'adresse exacte n'a pas pu être
+   * localisée).
+   */
+  function initMap() {
+    if (typeof maplibregl === 'undefined' || !document.getElementById('map')) return;
+
+    map = new maplibregl.Map({
+      container: 'map',
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© contributeurs OpenStreetMap',
+          },
+        },
+        layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
+      },
+      center: [1.2159, 6.1304],
+      zoom: 12.5,
+    });
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+    map.on('load', () => {
+      lawyers.forEach((l) => {
+        if (!l.geo) return;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.setAttribute('aria-label', l.name);
+        el.style.cssText = 'width:26px; height:26px; border-radius:50%; border:2px solid #fff; background:var(--color-accent); box-shadow:0 1px 4px rgba(0,0,0,.35); cursor:pointer; padding:0;';
+
+        const popup = new maplibregl.Popup({ offset: 16, closeButton: false }).setHTML(
+          `<strong>${l.name}</strong>${l.city} — ${l.specialty}<br><span style="color:#7a7a7a;">${l.geo.precision_label}</span>`
+        );
+
+        const marker = new maplibregl.Marker({ element: el })
+          .setLngLat([l.geo.lon, l.geo.lat])
+          .setPopup(popup)
+          .addTo(map);
+
+        el.addEventListener('click', () => { selectedId = l.id; renderList(); });
+        markers[l.id] = marker;
+      });
+      updateMarkerStyles();
+    });
+  }
+
+  function updateMarkerStyles() {
+    Object.entries(markers).forEach(([id, marker]) => {
+      const el = marker.getElement();
+      const isVisible = filteredLawyers().some((l) => l.id === id);
+      el.style.opacity = isVisible ? '1' : '0.25';
+      el.style.outline = id === selectedId ? '3px solid #ffb703' : 'none';
+    });
+  }
+
+  function focusMarker(id) {
+    const marker = markers[id];
+    if (!marker || !map) return;
+    map.flyTo({ center: marker.getLngLat(), zoom: 14.5, duration: 600 });
+    marker.togglePopup();
   }
 
   function renderDetail() {
@@ -124,6 +196,7 @@
     populateFilterSelect('filter-specialty', 'specialty', 'Toutes les spécialités');
 
     selectedId = lawyers[0] ? lawyers[0].id : null;
+    initMap();
     renderList();
   }
 

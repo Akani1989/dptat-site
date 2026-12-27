@@ -64,13 +64,17 @@
   <!-- Bandeau provenance -->
   <div class="row gap-3" style="padding:18px 22px; border-radius:12px; background:var(--color-bg-soft); align-items:flex-start;">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-muted)" stroke-width="2" style="flex-shrink:0; margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-    <p id="source-provenance" class="text-muted" style="margin:0; font-size:12.5px; line-height:1.6;"></p>
+    <div class="stack gap-2" style="flex:1;">
+      <p id="source-provenance" class="text-muted" style="margin:0; font-size:12.5px; line-height:1.6;"></p>
+      <div id="source-original-doc"></div>
+    </div>
   </div>
 </main>
 
 <div id="site-footer"></div>
 
 <script src="/dptat-site/assets/js/app.js" defer></script>
+<script src="/dptat-site/assets/js/sources-data.js" defer></script>
 <script src="/dptat-site/assets/js/corpus.js" defer></script>
 </body>
 </html>

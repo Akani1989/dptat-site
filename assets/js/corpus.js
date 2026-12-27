@@ -23,40 +23,9 @@
 (function () {
   'use strict';
 
-  const SOURCES = [
-    { id: 'constitution', url: '/dptat-site/assets/data/constitution.json', label: 'Constitution du 6 mai 2024 (complet)' },
-    { id: 'code_civil', url: '/dptat-site/assets/data/code_civil.json', label: 'Code civil togolais (1956, intégral)' },
-    { id: 'code_penal', url: '/dptat-site/assets/data/code_penal.json', label: 'Nouveau Code pénal (2015, intégral)' },
-    { id: 'auscgie', url: '/dptat-site/assets/data/auscgie.json', label: 'AUSCGIE — OHADA, sociétés commerciales (2014, intégral)' },
-    { id: 'cpf', url: '/dptat-site/assets/data/cpf.json', label: 'Code des personnes et de la famille (2012, intégral)' },
-    { id: 'foncier', url: '/dptat-site/assets/data/foncier.json', label: 'Code foncier et domanial (2018, intégral)' },
-    { id: 'cgi', url: '/dptat-site/assets/data/cgi.json', label: 'Code général des impôts + Livre des procédures fiscales (2025, intégral)' },
-    { id: 'cpp', url: '/dptat-site/assets/data/cpp.json', label: 'Code de procédure pénale (1983, intégral)' },
-    { id: 'enfant', url: '/dptat-site/assets/data/enfant.json', label: "Code de l'enfant (2007, intégral)" },
-    { id: 'marine_marchande', url: '/dptat-site/assets/data/marine_marchande.json', label: 'Code de la marine marchande (2016, intégral)' },
-    { id: 'auscoop', url: '/dptat-site/assets/data/auscoop.json', label: 'AUSCOOP — Acte uniforme OHADA sociétés coopératives (2010, intégral)' },
-    { id: 'travail', url: '/dptat-site/assets/data/travail.json', label: 'Code du travail togolais (2021, intégral)' },
-    { id: 'cima_traite', url: '/dptat-site/assets/data/cima_traite.json', label: 'Traité CIMA (1992, intégral)' },
-    { id: 'cima_assurances', url: '/dptat-site/assets/data/cima_assurances.json', label: 'Code des assurances CIMA (2019, intégral)' },
-    { id: 'cpc', url: '/dptat-site/assets/data/cpc.json', label: 'Code de procédure civile (2021, intégral)' },
-    { id: 'aupsrve', url: '/dptat-site/assets/data/aupsrve.json', label: 'AUPSRVE — OHADA, voies d’exécution (2023, intégral)' },
-    { id: 'decentralisation', url: '/dptat-site/assets/data/decentralisation.json', label: 'Décentralisation et libertés locales (2019, intégral)' },
-    { id: 'audcg', url: '/dptat-site/assets/data/audcg.json', label: 'AUDCG — OHADA, droit commercial général (2010, intégral)' },
-    { id: 'code_electoral', url: '/dptat-site/assets/data/code_electoral.json', label: 'Code électoral (2024, intégral)' },
-    { id: 'aupcap', url: '/dptat-site/assets/data/aupcap.json', label: 'AUPCAP — OHADA, procédures collectives (2015, intégral)' },
-    { id: 'code_douanes', url: '/dptat-site/assets/data/code_douanes.json', label: 'Code des douanes du Togo (2018, intégral)' },
-    { id: 'aus', url: '/dptat-site/assets/data/aus.json', label: 'AUS — OHADA, sûretés (2010, intégral)' },
-    { id: 'code_presse', url: '/dptat-site/assets/data/code_presse.json', label: 'Code de la presse et de la communication (2020, intégral)' },
-    { id: 'code_sante_publique', url: '/dptat-site/assets/data/code_sante_publique.json', label: 'Code de la santé publique (2009, intégral)' },
-    { id: 'code_route', url: '/dptat-site/assets/data/code_route.json', label: 'Code de la route (2013, intégral)' },
-    { id: 'code_minier', url: '/dptat-site/assets/data/code_minier.json', label: 'Code minier (1996, texte de base)' },
-    { id: 'code_minier_modif_2003', url: '/dptat-site/assets/data/code_minier_modif_2003.json', label: 'Code minier — loi modificative (2003)' },
-    { id: 'auctmr', url: '/dptat-site/assets/data/auctmr.json', label: 'OHADA — Transport de marchandises par route (2003, intégral)' },
-    { id: 'aua', url: '/dptat-site/assets/data/aua.json', label: "OHADA — Droit de l'arbitrage (2017, intégral)" },
-    { id: 'mediation', url: '/dptat-site/assets/data/mediation.json', label: 'OHADA — Médiation (2017, intégral)' },
-    { id: 'audcif', url: '/dptat-site/assets/data/audcif.json', label: 'OHADA — Droit comptable et information financière (2017, intégral)' },
-    { id: 'sycebnl', url: '/dptat-site/assets/data/sycebnl.json', label: 'OHADA — Système comptable des entités à but non lucratif (2022, Acte uniforme)' },
-  ];
+  // Liste canonique partagée — voir assets/js/sources-data.js (chargé avant
+  // ce fichier dans sources.html).
+  const SOURCES = window.DPTA_SOURCES;
 
   let dataBySource = {};
   let currentSourceId = null;
@@ -224,6 +193,48 @@
     container.appendChild(list);
   }
 
+  /**
+   * Trouve une URL http(s) exploitable dans les métadonnées de provenance
+   * d'une source (meta.source_url en priorité, sinon la première URL
+   * trouvée dans un champ texte comme meta.source). Ne fabrique jamais de
+   * lien : si rien n'est trouvé, on l'affiche simplement.
+   */
+  function findSourceUrl(meta) {
+    if (!meta) return null;
+    if (meta.source_url) return meta.source_url;
+    const urlPattern = /https?:\/\/[^\s)»"']+/;
+    for (const val of Object.values(meta)) {
+      if (typeof val === 'string') {
+        const match = val.match(urlPattern);
+        if (match) return match[0].replace(/[.,;]+$/, '');
+      }
+    }
+    return null;
+  }
+
+  function renderOriginalDocLink(data) {
+    const el = document.getElementById('source-original-doc');
+    if (!el) return;
+    const meta = data.meta;
+    const url = findSourceUrl(meta);
+    const checksum = meta && meta.checksum_sha256;
+
+    if (!url && !checksum) { el.innerHTML = ''; return; }
+
+    let html = '';
+    if (url) {
+      html += `<a href="${url}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">`
+        + `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>`
+        + `Consulter le document officiel d'origine</a>`;
+    } else {
+      html += `<span style="font-size:12px; color:var(--color-faint); font-style:italic;">Aucun lien externe stable trouvé vers ce document.</span>`;
+    }
+    if (checksum) {
+      html += `<div style="font-size:11px; font-family:monospace; color:var(--color-faint); margin-top:3px; word-break:break-all;">SHA-256 : ${checksum}</div>`;
+    }
+    el.innerHTML = html;
+  }
+
   function render() {
     const data = dataBySource[currentSourceId];
     if (!data) return;
@@ -232,6 +243,7 @@
     document.getElementById('source-subtitle').textContent = data.subtitle || '';
     document.getElementById('source-breadcrumb').textContent = data.shortTitle;
     document.getElementById('source-provenance').textContent = data.provenance || '';
+    renderOriginalDocLink(data);
 
     if (!currentSectionId || !data.sections.some((s) => s.id === currentSectionId)) {
       const firstAvailable = data.sections.find((s) => s.available);

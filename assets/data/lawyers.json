@@ -5,10 +5,95 @@
     "note": "Échantillon réduit et non-exhaustif issu d'une source secondaire officielle (liste diffusée par une ambassade), en attendant un accès à la liste officielle complète du Barreau du Togo. Un titre de « Bâtonnier » présent dans la source pour Me Sédjro Koffi Dogbeavou a été volontairement omis ici après vérification : il a été remplacé en janvier 2023 par Me Folly Adama (source obsolète)."
   },
   "lawyers": [
-    { "id": "l1", "initials": "MA", "name": "Me Martial Akakpo", "title": "Avocat associé, SCP Martial Akakpo et Associés", "city": "Lomé", "specialty": "Tous domaines du droit", "email": "contact@scpmakakpo.com", "phone": "+228 22 21 57 20", "address": "27, Rue Khra, Quartier des Étoiles, Lomé" },
-    { "id": "l2", "initials": "MB", "name": "Me Michelle Beni-Locco", "title": "Avocate", "city": "Lomé", "specialty": "Tous domaines du droit", "email": "abenilocco@yahoo.fr", "phone": "+228 22 21 05 49", "address": "43, Rue des Conseillers Municipaux, Lomé" },
-    { "id": "l3", "initials": "SD", "name": "Me Sédjro Koffi Dogbeavou", "title": "Avocat, DOGBEAVOU & Associés", "city": "Lomé", "specialty": "Conseil aux entreprises", "email": "sergelaws@gmail.com", "phone": "+228 22 21 70 63", "address": "482, Rue Adabawéré, Lomé" },
-    { "id": "l4", "initials": "AH", "name": "Me Ayité Mawulolo Hillah", "title": "Avocat", "city": "Lomé", "specialty": "Droit civil & commercial général, droit immobilier", "email": "cabinetmehillah@yahoo.fr", "phone": "+228 22 22 68 72", "address": "7, Rue 7, Quartier Adobou Komé, Bè, Lomé" },
-    { "id": "l5", "initials": "LC", "name": "Legal & Language Consulting SARL", "title": "Cabinet de conseil juridique", "city": "Lomé", "specialty": "Conseil aux entreprises, tous domaines", "email": "info@llctogo.com", "phone": "+228 22 25 90 07", "address": "Lomé" }
+    {
+      "id": "l1",
+      "initials": "MA",
+      "name": "Me Martial Akakpo",
+      "title": "Avocat associé, SCP Martial Akakpo et Associés",
+      "city": "Lomé",
+      "specialty": "Tous domaines du droit",
+      "email": "contact@scpmakakpo.com",
+      "phone": "+228 22 21 57 20",
+      "address": "27, Rue Khra, Quartier des Étoiles, Lomé",
+      "geo": {
+        "lat": 6.130419,
+        "lon": 1.215829,
+        "precision": "ville",
+        "precision_label": "Lomé (position précise de la rue introuvable)",
+        "geocoder": "OpenStreetMap Nominatim"
+      }
+    },
+    {
+      "id": "l2",
+      "initials": "MB",
+      "name": "Me Michelle Beni-Locco",
+      "title": "Avocate",
+      "city": "Lomé",
+      "specialty": "Tous domaines du droit",
+      "email": "abenilocco@yahoo.fr",
+      "phone": "+228 22 21 05 49",
+      "address": "43, Rue des Conseillers Municipaux, Lomé",
+      "geo": {
+        "lat": 6.1339309,
+        "lon": 1.2169664,
+        "precision": "rue",
+        "precision_label": "rue localisée",
+        "geocoder": "OpenStreetMap Nominatim"
+      }
+    },
+    {
+      "id": "l3",
+      "initials": "SD",
+      "name": "Me Sédjro Koffi Dogbeavou",
+      "title": "Avocat, DOGBEAVOU & Associés",
+      "city": "Lomé",
+      "specialty": "Conseil aux entreprises",
+      "email": "sergelaws@gmail.com",
+      "phone": "+228 22 21 70 63",
+      "address": "482, Rue Adabawéré, Lomé",
+      "geo": {
+        "lat": 6.1344327,
+        "lon": 1.2143976,
+        "precision": "rue",
+        "precision_label": "rue localisée",
+        "geocoder": "OpenStreetMap Nominatim"
+      }
+    },
+    {
+      "id": "l4",
+      "initials": "AH",
+      "name": "Me Ayité Mawulolo Hillah",
+      "title": "Avocat",
+      "city": "Lomé",
+      "specialty": "Droit civil & commercial général, droit immobilier",
+      "email": "cabinetmehillah@yahoo.fr",
+      "phone": "+228 22 22 68 72",
+      "address": "7, Rue 7, Quartier Adobou Komé, Bè, Lomé",
+      "geo": {
+        "lat": 6.1426647,
+        "lon": 1.2485094,
+        "precision": "quartier",
+        "precision_label": "quartier Bè",
+        "geocoder": "OpenStreetMap Nominatim"
+      }
+    },
+    {
+      "id": "l5",
+      "initials": "LC",
+      "name": "Legal & Language Consulting SARL",
+      "title": "Cabinet de conseil juridique",
+      "city": "Lomé",
+      "specialty": "Conseil aux entreprises, tous domaines",
+      "email": "info@llctogo.com",
+      "phone": "+228 22 25 90 07",
+      "address": "Lomé",
+      "geo": {
+        "lat": 6.130419,
+        "lon": 1.215829,
+        "precision": "ville",
+        "precision_label": "Lomé (adresse précise non communiquée)",
+        "geocoder": "OpenStreetMap Nominatim"
+      }
+    }
   ]
 }

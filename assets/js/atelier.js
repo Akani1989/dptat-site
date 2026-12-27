@@ -22,40 +22,9 @@
 
   // Même liste que assets/js/corpus.js (gardée en double volontairement :
   // c'est une simple table de métadonnées statique, pas de logique).
-  const SOURCES = [
-    { id: 'constitution', url: '/dptat-site/assets/data/constitution.json', label: 'Constitution du 6 mai 2024' },
-    { id: 'code_civil', url: '/dptat-site/assets/data/code_civil.json', label: 'Code civil togolais (1956)' },
-    { id: 'code_penal', url: '/dptat-site/assets/data/code_penal.json', label: 'Nouveau Code pénal (2015)' },
-    { id: 'auscgie', url: '/dptat-site/assets/data/auscgie.json', label: 'AUSCGIE — OHADA, sociétés commerciales (2014)' },
-    { id: 'cpf', url: '/dptat-site/assets/data/cpf.json', label: 'Code des personnes et de la famille (2012)' },
-    { id: 'foncier', url: '/dptat-site/assets/data/foncier.json', label: 'Code foncier et domanial (2018)' },
-    { id: 'cgi', url: '/dptat-site/assets/data/cgi.json', label: 'Code général des impôts (2025)' },
-    { id: 'cpp', url: '/dptat-site/assets/data/cpp.json', label: 'Code de procédure pénale (1983)' },
-    { id: 'enfant', url: '/dptat-site/assets/data/enfant.json', label: "Code de l'enfant (2007)" },
-    { id: 'marine_marchande', url: '/dptat-site/assets/data/marine_marchande.json', label: 'Code de la marine marchande (2016)' },
-    { id: 'auscoop', url: '/dptat-site/assets/data/auscoop.json', label: 'AUSCOOP — OHADA, sociétés coopératives (2010)' },
-    { id: 'travail', url: '/dptat-site/assets/data/travail.json', label: 'Code du travail togolais (2021)' },
-    { id: 'cima_traite', url: '/dptat-site/assets/data/cima_traite.json', label: 'Traité CIMA (1992)' },
-    { id: 'cima_assurances', url: '/dptat-site/assets/data/cima_assurances.json', label: 'Code des assurances CIMA (2019)' },
-    { id: 'cpc', url: '/dptat-site/assets/data/cpc.json', label: 'Code de procédure civile (2021)' },
-    { id: 'aupsrve', url: '/dptat-site/assets/data/aupsrve.json', label: 'AUPSRVE — OHADA, voies d’exécution (2023)' },
-    { id: 'decentralisation', url: '/dptat-site/assets/data/decentralisation.json', label: 'Décentralisation et libertés locales (2019)' },
-    { id: 'audcg', url: '/dptat-site/assets/data/audcg.json', label: 'AUDCG — OHADA, droit commercial général (2010)' },
-    { id: 'code_electoral', url: '/dptat-site/assets/data/code_electoral.json', label: 'Code électoral (2024)' },
-    { id: 'aupcap', url: '/dptat-site/assets/data/aupcap.json', label: 'AUPCAP — OHADA, procédures collectives (2015)' },
-    { id: 'code_douanes', url: '/dptat-site/assets/data/code_douanes.json', label: 'Code des douanes du Togo (2018)' },
-    { id: 'aus', url: '/dptat-site/assets/data/aus.json', label: 'AUS — OHADA, sûretés (2010)' },
-    { id: 'code_presse', url: '/dptat-site/assets/data/code_presse.json', label: 'Code de la presse et de la communication (2020)' },
-    { id: 'code_sante_publique', url: '/dptat-site/assets/data/code_sante_publique.json', label: 'Code de la santé publique (2009)' },
-    { id: 'code_route', url: '/dptat-site/assets/data/code_route.json', label: 'Code de la route (2013)' },
-    { id: 'code_minier', url: '/dptat-site/assets/data/code_minier.json', label: 'Code minier (1996)' },
-    { id: 'code_minier_modif_2003', url: '/dptat-site/assets/data/code_minier_modif_2003.json', label: 'Code minier — loi modificative (2003)' },
-    { id: 'auctmr', url: '/dptat-site/assets/data/auctmr.json', label: 'OHADA — Transport de marchandises par route (2003)' },
-    { id: 'aua', url: '/dptat-site/assets/data/aua.json', label: "OHADA — Droit de l'arbitrage (2017)" },
-    { id: 'mediation', url: '/dptat-site/assets/data/mediation.json', label: 'OHADA — Médiation (2017)' },
-    { id: 'audcif', url: '/dptat-site/assets/data/audcif.json', label: 'OHADA — Droit comptable et information financière (2017)' },
-    { id: 'sycebnl', url: '/dptat-site/assets/data/sycebnl.json', label: 'OHADA — SYCEBNL, entités à but non lucratif (2022)' },
-  ];
+  // Liste canonique partagée — voir assets/js/sources-data.js (chargé avant
+  // ce fichier dans atelier.html).
+  const SOURCES = window.DPTA_SOURCES;
 
   const dataCache = {}; // sourceId -> parsed JSON (mis en cache, partagé par tous les onglets)
   let tabs = [];         // [{ tabId, sourceId, sectionId }]
@@ -284,7 +253,45 @@
     layout.appendChild(main);
 
     root.innerHTML = '';
+    root.appendChild(buildOriginalDocBanner(data));
     root.appendChild(layout);
+  }
+
+  /**
+   * Même logique que corpus.js : un lien vers le document officiel
+   * d'origine (meta.source_url, ou une URL extraite d'un champ texte de
+   * provenance) + le SHA-256, sans jamais fabriquer de lien.
+   */
+  function findSourceUrl(meta) {
+    if (!meta) return null;
+    if (meta.source_url) return meta.source_url;
+    const urlPattern = /https?:\/\/[^\s)»"']+/;
+    for (const val of Object.values(meta)) {
+      if (typeof val === 'string') {
+        const match = val.match(urlPattern);
+        if (match) return match[0].replace(/[.,;]+$/, '');
+      }
+    }
+    return null;
+  }
+
+  function buildOriginalDocBanner(data) {
+    const meta = data.meta;
+    const url = findSourceUrl(meta);
+    const checksum = meta && meta.checksum_sha256;
+    const banner = el('div', { style: 'display:flex; gap:10px; align-items:flex-start; padding:12px 16px; border-radius:10px; background:var(--color-bg-soft); margin-bottom:16px;' });
+    if (!url && !checksum) { banner.style.display = 'none'; return banner; }
+    let inner = '';
+    if (url) {
+      inner += `<a href="${url}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px; font-weight:600;">Consulter le document officiel d'origine</a>`;
+    } else {
+      inner += `<span style="font-size:12px; color:var(--color-faint); font-style:italic;">Aucun lien externe stable trouvé vers ce document.</span>`;
+    }
+    if (checksum) {
+      inner += `<div style="font-size:11px; font-family:monospace; color:var(--color-faint); margin-top:3px; word-break:break-all;">SHA-256 : ${checksum}</div>`;
+    }
+    banner.innerHTML = inner;
+    return banner;
   }
 
   // ------------------------------------------------------------------

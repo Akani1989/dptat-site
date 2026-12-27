@@ -9,6 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
 <link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  /* Zone d'impression de la fiche de révision générée (voir
+     assets/js/fiches.js → doPrint()) : masquée à l'écran, affichée seule
+     à l'impression. */
+  #print-zone { display:none; }
+  @media print {
+    body.is-printing > #site-header,
+    body.is-printing > .banner,
+    body.is-printing > main > *:not(#print-zone),
+    body.is-printing > #site-footer { display:none !important; }
+    body.is-printing #print-zone { display:block !important; }
+  }
+</style>
 </head>
 <body>
 <div id="site-header"></div>
@@ -22,6 +35,26 @@
       jamais reformulé par une IA. Pratique pour préparer un exposé, un partiel ou un oral sans craindre une
       citation inexacte.
     </p>
+  </section>
+
+  <section class="section stack gap-4" style="padding-top:0;">
+    <div class="card stack gap-3" style="max-width:640px;">
+      <div class="stack gap-1">
+        <span class="eyebrow text-accent">Générateur de fiches</span>
+        <h2 style="font-size:17px; margin:0;">Compiler une fiche de révision</h2>
+        <p class="text-muted" style="margin:0; font-size:13px; line-height:1.55;">
+          Choisissez un texte puis les titres/chapitres à réviser : la fiche compile le texte officiel exact de ces
+          articles, prête à imprimer ou exporter en PDF. Rien n'est résumé ni reformulé — c'est une sélection, pas
+          une génération de contenu.
+        </p>
+      </div>
+      <label class="stack gap-1">
+        <span class="eyebrow">Texte</span>
+        <select id="fiche-source" style="padding:9px 14px; border-radius:9px; border:1px solid var(--color-border-strong); background:#fff; font-size:13.5px;"></select>
+      </label>
+      <div id="fiche-sections"></div>
+      <button type="button" id="fiche-generate" class="btn btn-accent" style="align-self:flex-start;" disabled>Générer la fiche (PDF)</button>
+    </div>
   </section>
 
   <section class="section" style="padding-top:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;">
@@ -56,6 +89,12 @@
 </main>
 
 <div id="site-footer"></div>
+
+<!-- Zone d'impression (voir assets/js/fiches.js → doPrint()) -->
+<div id="print-zone"></div>
+
 <script src="/dptat-site/assets/js/app.js" defer></script>
+<script src="/dptat-site/assets/js/sources-data.js" defer></script>
+<script src="/dptat-site/assets/js/fiches.js" defer></script>
 </body>
 </html>

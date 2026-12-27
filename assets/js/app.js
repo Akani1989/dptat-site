@@ -373,6 +373,23 @@
     });
   }
 
+  /**
+   * Mode hors-ligne : enregistre le service worker (sw.js) qui met en
+   * cache l'app shell et le corpus JSON. Quand la connexion revient, on
+   * lui demande de resynchroniser silencieusement les données en arrière-
+   * plan (sans bloquer ni recharger la page).
+   */
+  function initOfflineMode() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/dptat-site/sw.js').catch(() => {
+      // Hors du périmètre servi (ex. prévisualisation locale sans racine) :
+      // on échoue silencieusement, le site reste utilisable en ligne.
+    });
+    window.addEventListener('online', () => {
+      navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage('resync');
+    });
+  }
+
   function init() {
     loadPartial('/dptat-site/assets/partials/header.html', 'site-header', () => {
       initMegaMenu();
@@ -381,6 +398,7 @@
       renderAccountWidget();
     });
     loadPartial('/dptat-site/assets/partials/footer.html', 'site-footer');
+    initOfflineMode();
   }
 
   if (document.readyState === 'loading') {
