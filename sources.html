@@ -8,6 +8,12 @@
 <link rel="stylesheet" href="/dptat-site/assets/css/fonts.css">
 <link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
 <link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  /* On gère nous-mêmes le bouton "effacer" (#in-doc-search-clear) pour
+     pouvoir aussi vider l'état de recherche en JS : on masque donc la petite
+     croix native de type="search" (Chrome/Safari) pour ne pas en avoir deux. */
+  #in-doc-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+</style>
 </head>
 <body>
 
@@ -46,9 +52,20 @@
     </span>
   </div>
 
+  <!-- Recherche dans le texte affiché (toutes sections confondues, pas besoin
+       de changer de section à la main pour trouver un article ou un mot). -->
+  <label class="stack gap-1" style="margin-bottom:2px;">
+    <span class="eyebrow">Rechercher dans ce texte</span>
+    <div style="position:relative;">
+      <input type="search" id="in-doc-search" placeholder="Un mot, une expression, un numéro d'article…" style="width:100%; padding:11px 40px 11px 14px; font-size:14px; border-radius:10px; border:1px solid var(--color-border-strong); background:#fff; box-sizing:border-box;">
+      <button type="button" id="in-doc-search-clear" aria-label="Effacer la recherche" hidden style="position:absolute; right:0; top:50%; transform:translateY(-50%); width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:none; background:none; color:var(--color-faint); font-size:18px; line-height:1; cursor:pointer;">✕</button>
+    </div>
+    <span id="in-doc-search-status" class="text-muted" style="font-size:12px;"></span>
+  </label>
+
   <!-- Sommaire + articles -->
   <div class="row gap-6" style="align-items:flex-start; flex-wrap:wrap;">
-    <aside style="flex:1 1 280px; min-width:240px; max-width:320px; border:1px solid var(--color-border); border-radius:14px; overflow:hidden;">
+    <aside id="source-summary-wrap" style="flex:1 1 280px; min-width:240px; max-width:320px; border:1px solid var(--color-border); border-radius:14px; overflow:hidden;">
       <div style="padding:14px 18px; background:var(--color-bg-soft); border-bottom:1px solid var(--color-border);">
         <span class="eyebrow">Sommaire</span>
       </div>

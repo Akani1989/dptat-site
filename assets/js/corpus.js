@@ -30,6 +30,13 @@
   let dataBySource = {};
   let currentSourceId = null;
   let currentSectionId = null;
+  // Texte de recherche "dans ce document" en cours (vide = navigation normale
+  // section par section). Voir searchWithinDocument() plus bas.
+  let inDocQuery = '';
+
+  function normalize(s) {
+    return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
 
   function parseHash() {
     // Format attendu : #sourceId  ou  #sourceId:sectionId
@@ -80,6 +87,15 @@
       if (section.available) {
         btn.addEventListener('click', () => {
           currentSectionId = section.id;
+          // Cliquer sur une section du sommaire reprend la navigation normale,
+          // on quitte donc le mode "recherche dans ce texte" s'il était actif.
+          if (inDocQuery) {
+            inDocQuery = '';
+            const input = document.getElementById('in-doc-search');
+            const clearBtn = document.getElementById('in-doc-search-clear');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.hidden = true;
+          }
           updateHash();
           render();
         });
@@ -130,6 +146,80 @@
     });
 
     return btn;
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  /**
+   * Entoure de <mark> chaque occurrence (insensible à la casse, mais pas aux
+   * accents — voir limitation documentée plus haut) de chacun des mots de
+   * `words` dans `text`. `text` est d'abord échappé en HTML pour éviter
+   * toute injection, donc le résultat est du HTML sûr à injecter directement.
+   */
+  function highlightWords(text, words) {
+    const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    if (!words.length) return escaped;
+    const pattern = new RegExp('(' + words.map(escapeRegExp).join('|') + ')', 'gi');
+    return escaped.replace(pattern, '<mark>$1</mark>');
+  }
+
+  /**
+   * Recherche "dans ce texte" (toutes sections confondues du document
+   * actuellement ouvert) : simple filtre AND sur les mots tapés, insensible
+   * à la casse et aux accents pour la correspondance (via normalize()).
+   * Ne fabrique ni ne reformule jamais le contenu des articles : affiche le
+   * texte réel, juste surligné et filtré.
+   */
+  function searchWithinDocument(container, data, query) {
+    const rawWords = query.trim().split(/\s+/).filter(Boolean);
+    const normWords = rawWords.map(normalize);
+
+    const matches = [];
+    data.sections.forEach((section) => {
+      if (!section.available) return;
+      section.articles.forEach((art) => {
+        const hayContent = normalize(art.content);
+        const hayNum = normalize(art.num);
+        const ok = normWords.every((w) => hayContent.includes(w) || hayNum.includes(w));
+        if (ok) matches.push({ section, art });
+      });
+    });
+
+    const status = document.getElementById('in-doc-search-status');
+    if (status) {
+      status.textContent = matches.length
+        ? `${matches.length} article${matches.length > 1 ? 's' : ''} trouvé${matches.length > 1 ? 's' : ''} dans « ${data.shortTitle || data.title} ».`
+        : `Aucun article de « ${data.shortTitle || data.title} » ne contient tous ces mots.`;
+    }
+
+    container.innerHTML = '';
+    if (!matches.length) {
+      container.innerHTML = `
+        <div style="padding:40px 28px; border:1px dashed var(--color-border-strong); border-radius:14px; text-align:center; color:var(--color-faint);">
+          Aucun résultat dans ce document pour « ${query.replace(/</g, '&lt;')} ». Essayez un autre mot, ou utilisez
+          <a href="/dptat-site/recherche.html?q=${encodeURIComponent(query)}">la recherche sur l'ensemble du corpus</a>.
+        </div>`;
+      return;
+    }
+
+    const list = el('div', { style: 'display:flex; flex-direction:column; gap:22px;' });
+    matches.forEach(({ section, art }) => {
+      const row = el('div', { style: 'display:flex; gap:16px; align-items:flex-start;' });
+      const labelCol = el('span', { style: 'min-width:92px; flex-shrink:0; display:flex; flex-direction:column; gap:3px;' });
+      labelCol.appendChild(el('span', { style: 'font-size:13px; font-weight:700; color:var(--color-accent); font-style:italic;', text: art.num }));
+      labelCol.appendChild(el('span', { class: 'pill pill-muted', style: 'font-size:10px; white-space:normal; line-height:1.3;', text: section.label }));
+      row.appendChild(labelCol);
+      const p = el('p', { style: 'margin:0; font-size:14.5px; line-height:1.65; flex:1;', html: highlightWords(art.content, rawWords) });
+      row.appendChild(p);
+      if (art.needsReview) {
+        row.appendChild(el('span', { class: 'pill pill-muted', text: 'à vérifier' }));
+      }
+      row.appendChild(buildFavoriteButton(data, section, art));
+      list.appendChild(row);
+    });
+    container.appendChild(list);
   }
 
   function renderArticles(container, data) {
@@ -251,7 +341,13 @@
     }
 
     renderSummary(document.getElementById('source-summary'), data);
-    renderArticles(document.getElementById('source-articles'), data);
+    if (inDocQuery) {
+      searchWithinDocument(document.getElementById('source-articles'), data, inDocQuery);
+    } else {
+      const status = document.getElementById('in-doc-search-status');
+      if (status) status.textContent = '';
+      renderArticles(document.getElementById('source-articles'), data);
+    }
   }
 
   async function init() {
@@ -271,9 +367,35 @@
     select.addEventListener('change', () => {
       currentSourceId = select.value;
       currentSectionId = null; // on repart sur la première section disponible de la nouvelle source
+      // On change de document : une recherche en cours portait sur l'ancien,
+      // elle n'a plus de sens ici.
+      inDocQuery = '';
+      const inDocInputOnChange = document.getElementById('in-doc-search');
+      const inDocClearOnChange = document.getElementById('in-doc-search-clear');
+      if (inDocInputOnChange) inDocInputOnChange.value = '';
+      if (inDocClearOnChange) inDocClearOnChange.hidden = true;
       updateHash();
       render();
     });
+
+    const inDocInput = document.getElementById('in-doc-search');
+    const inDocClear = document.getElementById('in-doc-search-clear');
+    if (inDocInput) {
+      inDocInput.addEventListener('input', () => {
+        inDocQuery = inDocInput.value;
+        if (inDocClear) inDocClear.hidden = !inDocQuery;
+        render();
+      });
+    }
+    if (inDocClear) {
+      inDocClear.addEventListener('click', () => {
+        inDocQuery = '';
+        if (inDocInput) inDocInput.value = '';
+        inDocClear.hidden = true;
+        render();
+        if (inDocInput) inDocInput.focus();
+      });
+    }
 
     window.addEventListener('hashchange', () => {
       const h = parseHash();
