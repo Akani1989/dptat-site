@@ -422,8 +422,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   transition: background var(--duration-fast) ease, opacity var(--duration-base) ease, transform var(--duration-base) var(--ease-liquid);
 }
 .mega-panel.is-open .mega-row { opacity: 1; transform: translateX(0); }
-/* Cascade : chaque ligne apparaît un peu après la précédente (voir app.js, qui pose --row-index) */
-.mega-row { transition-delay: calc(var(--row-index, 0) * 45ms); }
+/* Cascade : chaque ligne apparaît un peu après la précédente (voir app.js, qui pose --row-index).
+   Le panneau « corpus » dépasse maintenant 40 entrées (le corpus grandissant), donc le délai est
+   plafonné : au-delà de la 8e ligne, toutes les lignes suivantes apparaissent avec le même délai
+   maximal (160ms) plutôt qu'un délai qui grandirait indéfiniment avec le nombre de textes ajoutés
+   (il atteignait ~1,8s avant ce plafond pour la dernière ligne d'un panneau à 42 entrées). */
+.mega-row { transition-delay: calc(min(var(--row-index, 0), 8) * 20ms); }
 .mega-row:hover { background: rgba(255, 255, 255, 0.7); }
 .mega-row.is-locked { opacity: 0.4 !important; pointer-events: none; cursor: not-allowed; }
 
@@ -617,3 +621,29 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 }
 .mobile-nav a:active { background: var(--color-bg-soft); }
 .mobile-nav a:last-child { border-bottom: none; }
+
+/* ---------- prefers-reduced-motion ----------
+   Jusqu'ici aucune règle du site ne tenait compte de ce réglage, malgré des
+   transitions assez lourdes (flou progressif, mise à l'échelle, cascade
+   décalée) sur le mega menu notamment. Pour un visiteur qui a explicitement
+   demandé moins de mouvement, ces effets sont ici neutralisés : les menus,
+   panneaux et listes s'affichent/se masquent instantanément (ou avec un
+   simple fondu très bref), sans décalage de cascade, sans flou ni mise à
+   l'échelle. Le contenu et sa logique d'ouverture/fermeture restent
+   identiques — seule l'animation change. */
+@media (prefers-reduced-motion: reduce) {
+  .mega-overlay,
+  .mega-panel,
+  .mega-row,
+  .mobile-nav {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+  }
+  .mega-panel {
+    transform: none !important;
+    filter: none !important;
+  }
+  .mega-panel.is-open { transform: none !important; }
+  .mega-row { transform: none !important; }
+}
