@@ -93,10 +93,19 @@
     -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
     box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-    transition:background var(--duration-base) var(--ease-liquid), color var(--duration-base) ease, transform var(--duration-fast) var(--ease-liquid);
+    /* Micro-interaction resserrée (survol/pression) : échelle de transform
+       quasi imperceptible plutôt qu'un "squish" prononcé — un verre qui se
+       presse discrètement, pas un bouton mobile qui rebondit. */
+    transition:background var(--duration-base) var(--ease-liquid), color var(--duration-base) ease, transform 140ms ease-out;
   }
-  .min-pill:hover{background:var(--glass-bg-strong); color:#1a1a1a;}
-  .min-pill:active{transform:scale(.94);}
+  .min-pill:hover{background:var(--glass-bg-strong); color:#1a1a1a; transform:scale(1.01);}
+  .min-pill:active{transform:scale(.985); transition-duration:90ms;}
+  /* ---- CTA pleine (bouton "Chercher") : même logique d'échelle d'état
+     resserrée que .min-pill, avec un palier d'opacité au survol/pression
+     plutôt qu'un simple changement de fond. ------------------------------ */
+  .min-cta{transition:opacity 140ms ease-out, transform 140ms ease-out;}
+  .min-cta:hover{opacity:.98; transform:scale(1.01);}
+  .min-cta:active{opacity:.8; transform:scale(.985); transition-duration:90ms;}
   .min-cats{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; max-width:1040px; margin:0 auto;}
   @media (max-width: 900px){ .min-cats{grid-template-columns:repeat(3, minmax(0,1fr));} }
   @media (max-width: 560px){ .min-cats{grid-template-columns:repeat(2, minmax(0,1fr));} }
@@ -156,7 +165,7 @@
         <label for="q-min" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Rechercher dans le corpus</label>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a93a1" stroke-width="2" style="align-self:center; margin-right:10px; flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="q-min" name="q" type="text" placeholder="Rechercher un mot, un article, un code…" style="flex:1; border:none; outline:none; background:transparent; font-size:15px; font-family:inherit; padding:12px 0; min-width:0;">
-        <button type="submit" style="background:rgba(26,26,26,0.92); color:#fff; border:none; border-radius:999px; padding:0 22px; font-weight:600; font-size:13.5px; cursor:pointer; flex-shrink:0;">Chercher</button>
+        <button type="submit" class="min-cta" style="background:rgba(26,26,26,0.92); color:#fff; border:none; border-radius:999px; padding:0 22px; font-weight:600; font-size:13.5px; cursor:pointer; flex-shrink:0;">Chercher</button>
       </form>
 
       <div class="min-pill-row">

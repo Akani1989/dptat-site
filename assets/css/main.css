@@ -351,12 +351,15 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
 .mega-nav button[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 
 .mega-overlay {
+  /* Pas de backdrop-filter ici : .mega-panel (au-dessus) porte déjà tout le
+     flou "verre". Un deuxième flou empilé sur celui-ci (glass-on-glass)
+     n'ajoute rien de visible et double le coût de composition — un seul
+     calque de verre à la fois, la teinte seule suffit à assombrir la page
+     derrière le panneau. */
   position: fixed;
   inset: 0;
   top: var(--header-height);
   background: rgba(21, 23, 26, 0.22);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
   z-index: 45;
   opacity: 0;
   pointer-events: none;
@@ -371,7 +374,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; color: var(--color-ink); }
   right: calc(var(--space-12) + var(--header-float-inset));
   /* Verre un peu plus opaque que --glass-bg : ce panneau porte beaucoup de
      texte (mega-row-title/desc) sur un fond qui peut être très chargé
-     (le mega-overlay flouté derrière) — priorité à la lisibilité. */
+     (la page assombrie par .mega-overlay derrière) — priorité à la
+     lisibilité. C'est ce panneau, et lui seul, qui porte le flou "verre" :
+     .mega-overlay ne fait plus que teinter, voir son propre commentaire. */
   background: var(--glass-bg-strong);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
