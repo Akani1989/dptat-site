@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique — Droit Pour Tous Au Togo</title>
+<link rel="preload" href="/dptat-site/assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dptat-site/assets/css/fonts.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  .boutique-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+  .chip{
+    font-family:inherit; font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px;
+    border:1px solid var(--color-border-strong); background:#fff; color:var(--color-ink); cursor:pointer;
+  }
+  .chip:hover{ background:var(--color-bg-soft); }
+  .chip.is-active{ background:var(--color-accent); border-color:var(--color-accent); color:#fff; }
+  .boutique-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin:0; }
+  @media (max-width: 920px){ .boutique-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 620px){ .boutique-grid{ grid-template-columns:1fr; } }
+  .boutique-card{
+    border-radius:16px; padding:22px; display:flex; flex-direction:column; justify-content:space-between;
+    background:var(--glass-bg); border:1px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+  @supports not (backdrop-filter: blur(1px)) { .boutique-card{ background: rgba(255,255,255,.95); } }
+  .boutique-includes{ margin:6px 0 0; padding-left:18px; font-size:12.5px; color:var(--color-ink-soft); line-height:1.5; }
+  .boutique-card .btn[disabled]{ opacity:.5; cursor:default; }
+  .warn-box{
+    border-radius:12px; padding:16px 18px; background:#fff7e6; border:1px solid #e8c468;
+    font-size:13.5px; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-3);">
+    <span class="eyebrow">Boutique</span>
+    <h1 id="boutique-title" style="font-size:var(--text-2xl); max-width:680px;">Boutique</h1>
+    <p class="text-muted" id="boutique-intro-body" style="margin:0; max-width:640px; line-height:1.6;"></p>
+  </section>
+
+  <section class="section stack gap-2" style="padding-top:0; padding-bottom:0;">
+    <div class="warn-box">
+      Rien ici n'est nécessaire pour accéder au droit togolais sur ce site : le corpus, la recherche et les
+      fiches pratiques restent et resteront gratuits. Les produits physiques sont expédiés séparément, et le
+      paiement se fait sur une page sécurisée externe (Stripe) — jamais sur ce site lui-même.
+    </div>
+  </section>
+
+  <section class="section stack gap-4">
+    <div class="boutique-chips" id="boutique-chips"></div>
+    <div class="boutique-grid" id="boutique-grid"></div>
+    <p class="text-muted" style="margin:0; font-size:13px;">
+      Une idée de produit, ou une question sur une commande ? <a href="/dptat-site/contribuer.html">Contactez-nous</a>.
+    </p>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/boutique-data.js" defer></script>
+<script src="/dptat-site/assets/js/boutique.js" defer></script>
+<script src="/dptat-site/assets/js/app.js" defer></script>
+</body>
+</html>
