@@ -83,6 +83,7 @@
     { id: 'sycebnl', url: '/dptat-site/assets/data/sycebnl.json' },
     { id: 'cide', url: '/dptat-site/assets/data/cide.json' },
     { id: 'cerd', url: '/dptat-site/assets/data/cerd.json' },
+    { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json' },
   ];
 
   async function buildIndex() {

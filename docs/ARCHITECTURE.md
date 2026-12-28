@@ -1734,6 +1734,41 @@ zéro doublon, zéro anomalie de fond. Relecture manuelle de plusieurs articles 
 (premier, 2, 5, 14, 20, 25) : contenu propre, aucune fuite d'en-tête/pied de page, aucun retour à la ligne
 littéral résiduel.
 
+### §1.33 — PIDESC, Pacte international relatif aux droits économiques, sociaux et culturels (ONU, 1966) : troisième texte du lot « droits humains »
+
+**Troisième texte du lot « droits humains »**, extrait de la même compilation du HCDH que la CIDE (§1.31) et la
+CERD (§1.32), sans retéléchargement. Ratifié par le Togo en 1984.
+
+**Une subtilité propre à ce texte, documentée pour la suite** : le PIDESC et le PIDCP (prochain texte du lot)
+ont tous deux été adoptés le même jour par la même résolution de l'Assemblée générale (2200 A (XXI) du
+16 décembre 1966), donc la phrase « Adopté par l'Assemblée générale dans sa résolution 2200 A (XXI) » seule
+n'est **pas unique** dans le document — elle apparaît une fois pour chaque pacte. Le script
+(`tools/build_pidesc_json.py`) utilise donc le bloc-titre complet (titre du Pacte + phrase de résolution) comme
+ancre de début, qui lui est unique, plutôt que la phrase de résolution seule. `str.index()` aurait de toute
+façon renvoyé la bonne occurrence (la première, celle du PIDESC qui précède le PIDCP dans le document), mais
+l'ancre complète documente explicitement le piège plutôt que de s'y fier silencieusement.
+
+**En-têtes/pieds de page au format différent des deux textes précédents** — vérifié sur le PDF réel, jamais
+supposé : alors que la CIDE et la CERD coupaient leur titre courant sur deux lignes autour du numéro de page,
+celui du PIDESC tient sur une seule ligne (« Pacte international relatif aux droits économiques, sociaux et
+culturels   NN »). Expression régulière de nettoyage adaptée en conséquence.
+
+**Structure** : Préambule, puis cinq parties (contre trois pour la CIDE et la CERD) — « Première partie » :
+droit des peuples à disposer d'eux-mêmes (article premier) ; « Deuxième partie » : obligations générales des
+États (articles 2-5) ; « Troisième partie » : droits substantiels — travail, syndicats, sécurité sociale,
+famille, niveau de vie, santé, éducation, culture (articles 6-15) ; « Quatrième partie » : mécanisme de suivi
+par rapports étatiques (articles 16-25) ; « Cinquième partie » : clauses finales (articles 26-31).
+
+**Protocole facultatif de 2008 volontairement exclu du périmètre** : ce texte (mécanisme de plaintes
+individuelles, 2013 articles... en réalité une vingtaine) suit immédiatement le Pacte dans le même PDF et sert
+d'ancre de fin, mais n'est pas lui-même structuré ici — seul le Pacte (31 articles) l'est, conformément au
+périmètre du lot fixé dans `references/inventaire.md`. Documenté dans `meta.extraction_warnings` plutôt que
+silencieusement omis.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 31 articles, zéro trou,
+zéro doublon. Relecture manuelle de plusieurs articles répartis sur les cinq parties (premier, 6, 13, 31) :
+contenu propre, aucune fuite d'en-tête/pied de page.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1808,12 +1843,13 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   récupérés ou documentés comme manquants selon le principe « jamais inventer »). Priorité 1 de l'inventaire
   (grands codes togolais) est désormais entièrement couverte, hors les deux textes reportés (sécurité sociale,
   justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
-- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989) et la Convention sur l'élimination de la
-  discrimination raciale (CERD, ONU 1965)** sont désormais extraites intégralement (54 et 25 articles, voir
-  §1.31 et §1.32 ci-dessus) — deux premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT,
-  CERD, PIDCP, PIDESC, CIDE, CRPD). Les cinq textes restants de ce lot sont dans la même compilation officielle
-  du HCDH déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas
-  à être retéléchargée.
+- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la
+  discrimination raciale (CERD, ONU 1965) et le Pacte international relatif aux droits économiques, sociaux et
+  culturels (PIDESC, ONU 1966)** sont désormais extraits intégralement (54, 25 et 31 articles, voir §1.31 à
+  §1.33 ci-dessus) — trois premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP,
+  PIDESC, CIDE, CRPD). Les quatre textes restants (PIDCP, CEDEF, CAT, CRPD) sont dans la même compilation
+  officielle du HCDH déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui
+  n'aura donc pas à être retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés
