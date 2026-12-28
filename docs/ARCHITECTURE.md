@@ -1710,6 +1710,30 @@ contenu de l'Article 54 plutôt que supprimée (voir `meta.extraction_warnings`)
 
 **Couverture finale** : 54 articles, 3 parties, zéro trou, zéro doublon, zéro anomalie de fond.
 
+### §1.32 — CERD, Convention sur l'élimination de toutes les formes de discrimination raciale (ONU, 1965) : deuxième texte du lot « droits humains »
+
+**Deuxième texte du lot « droits humains »** après la CIDE (§1.31), extrait de la même compilation officielle
+du HCDH déjà téléchargée et vérifiée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), sans
+retéléchargement. Ratifiée par le Togo en 1972.
+
+**Même méthode d'extraction que la CIDE : repérage par ancres textuelles.** `tools/build_cerd_json.py` reprend
+le script de la CIDE presque à l'identique (même piège page-imprimée-vs-pagination-PDF évité d'emblée cette
+fois). Ancre de début : `Adoptée par l'Assemblée générale dans sa résolution 2106 A (XX)` ; ancre de fin : le
+début du bloc-titre du texte suivant dans le document (Pacte international relatif aux droits économiques,
+sociaux et culturels). Les en-têtes/pieds de page répétés propres à ce texte (« Convention internationale sur
+l'élimination de toutes » / « les formes de discrimination raciale », coupés sur deux lignes autour du numéro
+de page) sont retirés par une expression régulière adaptée de celle de la CIDE.
+
+**Structure** : Préambule (conservé dans `meta.preambule`), puis trois parties (« Première partie » : articles
+substantiels 1-7 ; « Deuxième partie » : mécanisme de suivi — Comité pour l'élimination de la discrimination
+raciale, articles 8-16 ; « Troisième partie » : clauses finales, articles 17-25). Numérotation continue de
+« premier » à 25.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 25 articles, zéro trou,
+zéro doublon, zéro anomalie de fond. Relecture manuelle de plusieurs articles répartis sur les trois parties
+(premier, 2, 5, 14, 20, 25) : contenu propre, aucune fuite d'en-tête/pied de page, aucun retour à la ligne
+littéral résiduel.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1784,18 +1808,26 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   récupérés ou documentés comme manquants selon le principe « jamais inventer »). Priorité 1 de l'inventaire
   (grands codes togolais) est désormais entièrement couverte, hors les deux textes reportés (sécurité sociale,
   justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
-- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989)** est désormais extraite intégralement
-  (54 articles, voir §1.31 ci-dessus) — premier texte du lot « droits humains » de la Priorité 2 (CEDEF, CAT,
-  CERD, PIDCP, PIDESC, CIDE, CRPD). Les six textes restants de ce lot sont dans la même compilation officielle
+- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989) et la Convention sur l'élimination de la
+  discrimination raciale (CERD, ONU 1965)** sont désormais extraites intégralement (54 et 25 articles, voir
+  §1.31 et §1.32 ci-dessus) — deux premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT,
+  CERD, PIDCP, PIDESC, CIDE, CRPD). Les cinq textes restants de ce lot sont dans la même compilation officielle
   du HCDH déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas
   à être retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés
   par priorité).
-- **La liste de sources est dupliquée** à 3 endroits (`assets/js/corpus.js`, `assets/js/search.js`,
-  `assets/partials/header.html`). Pour un projet qui grandit, centraliser cette liste dans un fichier unique
-  `assets/data/index.json` (lu par les trois) éviterait les oublis.
+- **La liste de sources est dupliquée à 2 endroits** (mise à jour depuis l'ajout de la CIDE, §1.31, qui a révélé
+  le problème en pratique) : `assets/js/sources-data.js` (`window.DPTA_SOURCES`, lu par `/sources.html`,
+  `/atelier.html`, `/espaces/etudiants.html` et par `assets/js/corpus.js`) et la constante `SOURCES` interne à
+  `assets/js/legal-search-core.js` (utilisée par `/recherche.html` et `/assistant.html`, qui ne chargent pas
+  `sources-data.js`). Une troisième copie existe en pratique dans `assets/partials/header.html` (chaque texte y
+  a sa propre ligne de navigation, non générée). **Oubli réel constaté** : la CIDE avait été ajoutée à
+  `sources-data.js` mais pas à `legal-search-core.js` — elle apparaissait dans `/sources.html` mais restait
+  introuvable par la recherche, jusqu'à ce que le test local (étape 10 du workflow du skill `corpus-contributor`)
+  le révèle. Pour un projet qui grandit, centraliser cette liste dans un fichier unique `assets/data/index.json`
+  (lu par les trois) éviterait ce genre d'oubli silencieux.
 - **L'annuaire des avocats** est un échantillon de test (5 entrées, source secondaire). Passer à la liste
   officielle du Barreau du Togo nécessitera l'accord de celui-ci.
 - **Le formulaire de contribution** ouvre un `mailto:` — fonctionnel mais fragile (dépend du client mail
