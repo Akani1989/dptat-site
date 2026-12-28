@@ -48,21 +48,29 @@ FIELD_BORDER = colors.HexColor("#aab0bb")
 FIELD_FILL = colors.HexColor("#fbfbfa")
 RULE_SOFT = colors.HexColor("#d8d5cf")
 
-FOOTER_NOTE = (
-    "Modèle fourni par Droit Pour Tous Au Togo (akani1989.github.io/dptat-site) — "
-    "pas un conseil juridique personnalisé. Clauses fondées sur les articles réels "
-    "du Code civil togolais, cités ci-dessus. En cas de litige, consultez un avocat "
-    "(annuaire sur le site)."
-)
+def _footer_note(law_name: str) -> str:
+    return (
+        "Modèle fourni par Droit Pour Tous Au Togo (akani1989.github.io/dptat-site) — "
+        "pas un conseil juridique personnalisé. Clauses fondées sur les articles réels "
+        f"du {law_name}, cités ci-dessus. En cas de litige, consultez un avocat "
+        "(annuaire sur le site)."
+    )
+
+
+# Conservé pour compatibilité (valeur par défaut utilisée par DocBuilder si
+# law_name n'est pas précisé) : ne pas renommer, d'autres scripts peuvent
+# l'importer directement.
+FOOTER_NOTE = _footer_note("Code civil togolais")
 
 
 class DocBuilder:
     """Petit assistant de mise en page pour un PDF formulaire simple, une
     colonne, avec retour à la ligne automatique et saut de page automatique."""
 
-    def __init__(self, path: str, title: str):
+    def __init__(self, path: str, title: str, law_name: str = "Code civil togolais"):
         self.path = path
         self.title = title
+        self.law_name = law_name
         self.c = canvas.Canvas(path, pagesize=A4)
         self.c.setTitle(title)
         self.c.setAuthor("Droit Pour Tous Au Togo")
@@ -105,7 +113,7 @@ class DocBuilder:
         self.c.line(MARGIN, footer_top, PAGE_W - MARGIN, footer_top)
         self.c.setFillColor(INK_SOFT)
         self.c.setFont("Helvetica-Oblique", 6.5)
-        wrapped = textwrap.wrap(FOOTER_NOTE, width=130)
+        wrapped = textwrap.wrap(_footer_note(self.law_name), width=130)
         y = footer_top - 11
         for line in wrapped:
             self.c.drawString(MARGIN, y, line)
@@ -120,7 +128,7 @@ class DocBuilder:
         self.y -= 10
         self.c.setFont("Helvetica", 8.5)
         self.c.setFillColor(INK_SOFT)
-        self.c.drawCentredString(page_center, self.y, "Droit Pour Tous Au Togo — modèle fondé sur le Code civil togolais")
+        self.c.drawCentredString(page_center, self.y, f"Droit Pour Tous Au Togo — modèle fondé sur le {self.law_name}")
         self.c.setFillColor(colors.black)
         self.y -= 12
         self.c.setStrokeColor(ACCENT)

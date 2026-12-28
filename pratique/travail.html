@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travail : contrat, démission, préavis — Droit Pour Tous Au Togo</title>
+<link rel="preload" href="/dptat-site/assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/dptat-site/assets/css/fonts.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/tokens.css">
+<link rel="stylesheet" href="/dptat-site/assets/css/main.css">
+<style>
+  .doc-card{
+    border-radius:16px; padding:24px; background:var(--glass-bg); border:1px solid var(--glass-border);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+  @supports not (backdrop-filter: blur(1px)) { .doc-card{ background: rgba(255,255,255,.95); } }
+  .warn-box{
+    border-radius:12px; padding:16px 18px; background:#fff7e6; border:1px solid #e8c468;
+    font-size:13.5px; line-height:1.6;
+  }
+  .cite{
+    font-size:12px; color:var(--color-faint); text-decoration:none; border-bottom:1px dotted var(--color-faint);
+    white-space:nowrap;
+  }
+  .cite:hover{ color:var(--color-accent); border-color:var(--color-accent); }
+  .tpl-wrap{ position:relative; }
+  .tpl-toolbar{
+    display:flex; justify-content:flex-end; margin-bottom:6px;
+  }
+  .btn-copy{
+    font-size:12.5px; padding:6px 14px; border-radius:8px;
+    border:1px solid var(--color-border-strong); background:#fff; color:var(--color-ink);
+    cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn-copy:hover{ background:var(--color-bg-soft); }
+  .btn-copy.is-copied{ border-color:#1a8f4c; color:#1a8f4c; }
+  .tpl{
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size:13.5px; line-height:1.9; white-space:pre-wrap;
+    background:#ffffff; color:#111214; border:1.5px solid var(--color-border-strong); border-radius:10px;
+    padding:20px 22px; box-shadow:var(--shadow-sm);
+  }
+  .tpl .fill{ background:#fff2d9; color:#111214; border-radius:3px; padding:0 3px; font-weight:600; }
+  @media print { .tpl-toolbar{ display:none !important; } }
+  .checklist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .checklist li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; }
+  .checklist li::before{ content:"☐"; font-size:16px; color:var(--color-accent); flex-shrink:0; margin-top:-1px; }
+  h2.doc-title{ font-size:18px; margin:0 0 4px; }
+  .preavis-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .preavis-table th, .preavis-table td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--color-border); }
+  .preavis-table th{ font-size:12px; text-transform:uppercase; letter-spacing:.02em; color:var(--color-faint); font-weight:600; }
+  .preavis-table td strong{ color:var(--color-accent); }
+  @media print {
+    #site-header, .banner, #site-footer, .no-print { display:none !important; }
+    body { background:#fff; }
+    .doc-card { border:none; background:#fff; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="section stack gap-3" style="padding-bottom:var(--space-3);">
+    <span class="eyebrow">Pratique → Travail</span>
+    <h1 style="font-size:var(--text-2xl); max-width:680px;">Contrat de travail, démission, préavis : ce que dit vraiment le Code du travail togolais.</h1>
+    <p class="text-muted" style="margin:0; max-width:640px; line-height:1.6;">
+      Les relations individuelles de travail sont régies par le <strong>Code du travail togolais</strong>
+      (loi n° 2021-012 du 18 juin 2021, 378 articles déjà dans le corpus). Les durées ci-dessous (période
+      d'essai, préavis, indemnités) sont celles fixées par la loi elle-même, pas des usages approximatifs —
+      chaque chiffre renvoie vers une vraie recherche dans le corpus, vérifiable par vous-même.
+    </p>
+  </section>
+
+  <section class="section stack gap-2 no-print" style="padding-top:0; padding-bottom:0;">
+    <div class="warn-box">
+      <strong>Ceci n'est pas un conseil juridique personnalisé.</strong> Ces modèles reprennent les règles
+      générales du Code du travail togolais tel que numérisé sur ce site ; une convention collective ou un
+      accord d'entreprise peut prévoir des dispositions plus favorables, qui priment alors sur le minimum légal
+      rappelé ici. En cas de litige (licenciement contesté, non-paiement…),
+      <a href="/dptat-site/annuaire.html">consultez un avocat</a>. Aucun article cité ici n'est reformulé : cliquez sur une
+      référence pour lire le texte exact.
+    </div>
+  </section>
+
+  <!-- ================= 1. EMBAUCHE : PÉRIODE D'ESSAI ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <h2 class="doc-title">1. À l'embauche : période d'essai et formalités</h2>
+      <p class="text-muted" style="margin:0; font-size:13.5px;">
+        Le contrat de travail peut être conclu pour une durée indéterminée (CDI, la forme « ordinaire et
+        générale ») ou déterminée (CDD, réservé à une tâche précise et temporaire)
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 43, 47, 48 ↗</a>).
+        L'employeur doit communiquer au travailleur, dès l'engagement, la durée approximative du contrat, la
+        durée de la période d'essai éventuelle et sa rémunération
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 50 ↗</a>).
+      </p>
+
+      <h3 style="font-size:15px; margin:14px 0 0;">Durée maximale de la période d'essai (sauf disposition plus favorable de la convention collective)</h3>
+      <table class="preavis-table">
+        <thead><tr><th>Catégorie</th><th>CDI</th><th>CDD</th></tr></thead>
+        <tbody>
+          <tr><td>Travailleurs payés à l'heure</td><td><strong>8 jours</strong>, renouvelable une fois</td><td rowspan="4" style="vertical-align:middle;"><strong>1 mois</strong>, non renouvelable, quelle que soit la catégorie</td></tr>
+          <tr><td>Ouvriers, employés et assimilés</td><td><strong>1 mois</strong>, renouvelable une fois</td></tr>
+          <tr><td>Agents de maîtrise, techniciens et assimilés</td><td><strong>3 mois</strong>, renouvelable une fois</td></tr>
+          <tr><td>Cadres et assimilés</td><td><strong>6 mois</strong>, non renouvelable</td></tr>
+        </tbody>
+      </table>
+      <p class="text-muted" style="margin:0; font-size:12.5px;">
+        <a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 44, Code du travail ↗</a>
+        — Pendant l'essai, chaque partie peut rompre à tout moment sans motif ni indemnité, sous réserve d'un
+        délai de prévenance de <strong>48 heures</strong>
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 73 ↗</a>).
+      </p>
+
+      <h3 style="font-size:15px; margin:18px 0 0;">Immatriculation CNSS et bulletin de salaire</h3>
+      <ul class="checklist">
+        <li>Tout travailleur doit être immatriculé à la Caisse Nationale de Sécurité Sociale (CNSS) ; c'est
+          l'<strong>employeur</strong> qui en est responsable, pas le travailleur
+          (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 210 ↗</a>).</li>
+        <li>Chaque paiement de salaire doit être constaté par un bulletin de salaire ou support équivalent
+          (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 163 ↗</a>) — gardez-les,
+          ils servent de preuve en cas de litige.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 2. MODÈLE DE CONTRAT DE TRAVAIL ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <div class="row gap-3 no-print" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
+        <h2 class="doc-title" style="margin:0;">2. Modèle de contrat de travail à durée indéterminée (CDI)</h2>
+        <div class="row gap-2">
+          <a href="/dptat-site/assets/documents/pratique/travail/contrat-travail-cdi.pdf" class="btn btn-accent" download>Télécharger le PDF à remplir ↓</a>
+          <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer ce modèle</button>
+        </div>
+      </div>
+      <p class="text-muted" style="margin:0; font-size:13px;">
+        Le CDI est la forme « ordinaire et générale » du contrat de travail
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 47 ↗</a>). Pour une
+        tâche précise et temporaire, un CDD reste possible, mais d'une durée initiale de
+        <strong>2 ans maximum</strong>, renouvellement compris dans une limite totale de <strong>4 ans</strong>
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 48 ↗</a>) — au-delà,
+        la relation se poursuit nécessairement en CDI.
+      </p>
+      <div class="tpl-wrap">
+      <div class="tpl-toolbar no-print">
+        <button type="button" class="btn-copy" onclick="copyTemplate('tpl-contrat-travail', this)">📋 Copier le texte</button>
+      </div>
+      <div class="tpl" id="tpl-contrat-travail">CONTRAT DE TRAVAIL À DURÉE INDÉTERMINÉE
+
+Entre les soussignés :
+L'employeur : <span class="fill">[raison sociale ou nom, adresse, numéro d'immatriculation CNSS employeur]</span>
+Et
+Le travailleur : <span class="fill">[nom, prénom(s), adresse]</span>
+
+Il a été convenu ce qui suit :
+
+ARTICLE 1 — NATURE DU CONTRAT
+Le présent contrat est conclu pour une durée indéterminée, conformément à l'article 47 du Code du travail.
+
+ARTICLE 2 — EMPLOI ET CLASSIFICATION
+Le travailleur est engagé en qualité de <span class="fill">[intitulé du poste]</span>,
+catégorie professionnelle <span class="fill">[ouvrier/employé — agent de maîtrise/technicien — cadre, etc.]</span>,
+pour exercer ses fonctions à <span class="fill">[lieu de travail]</span>.
+
+ARTICLE 3 — PÉRIODE D'ESSAI
+Le présent contrat comporte une période d'essai de <span class="fill">[durée — voir le tableau ci-dessus
+selon la catégorie, art. 44 du Code du travail]</span>, à compter du premier jour travaillé. Pendant cette
+période, chaque partie peut rompre le contrat sans motif ni indemnité, sous réserve d'un délai de prévenance
+de 48 heures (art. 73, Code du travail).
+
+ARTICLE 4 — DATE D'ENTRÉE EN FONCTION
+Le travailleur prend ses fonctions le <span class="fill">[date]</span>.
+
+ARTICLE 5 — RÉMUNÉRATION
+Le salaire mensuel brut est fixé à <span class="fill">[montant]</span> francs CFA, payable
+<span class="fill">[périodicité et date de paiement]</span>, constaté par bulletin de salaire (art. 163,
+Code du travail).
+
+ARTICLE 6 — DURÉE DU TRAVAIL
+Le travailleur est soumis à l'horaire de travail en vigueur dans l'entreprise, soit
+<span class="fill">[durée hebdomadaire / aménagement éventuel]</span>.
+
+ARTICLE 7 — PROTECTION SOCIALE
+L'employeur immatricule le travailleur à la Caisse Nationale de Sécurité Sociale (CNSS), conformément à
+l'article 210 du Code du travail. Numéro d'immatriculation CNSS du travailleur, une fois attribué :
+<span class="fill">[à compléter]</span>.
+
+ARTICLE 8 — RUPTURE DU CONTRAT
+Toute rupture du présent contrat à l'initiative de l'une ou l'autre des parties est soumise au préavis fixé
+par l'article 74 du Code du travail selon la catégorie professionnelle du travailleur (voir le tableau des
+préavis, section 3 de cette page), sauf faute grave ou lourde.
+
+ARTICLE 9 — DISPOSITIONS DIVERSES
+Pour tout ce qui n'est pas prévu au présent contrat, les parties se réfèrent au Code du travail togolais et,
+le cas échéant, à la convention collective applicable : <span class="fill">[nom de la convention collective,
+si applicable — laisser vide sinon]</span>.
+
+Fait à <span class="fill">[ville]</span>, le <span class="fill">[date]</span>, en deux exemplaires originaux.
+
+L'employeur                                    Le travailleur
+(signature précédée de « Lu et approuvé »)     (signature précédée de « Lu et approuvé »)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. PRÉAVIS + LETTRE DE DÉMISSION ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <div class="row gap-3 no-print" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
+        <h2 class="doc-title" style="margin:0;">3. Calcul du préavis et lettre de démission</h2>
+        <div class="row gap-2">
+          <a href="/dptat-site/assets/documents/pratique/travail/lettre-demission.pdf" class="btn btn-accent" download>PDF — lettre de démission ↓</a>
+          <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer ce modèle</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px; margin:0;">Durée minimale du préavis pour un CDI (sauf disposition plus favorable de la convention collective)</h3>
+      <table class="preavis-table">
+        <thead><tr><th>Catégorie</th><th>Préavis minimum</th></tr></thead>
+        <tbody>
+          <tr><td>Travailleurs payés à l'heure</td><td><strong>15 jours</strong></td></tr>
+          <tr><td>Ouvriers, employés et assimilés</td><td><strong>1 mois</strong></td></tr>
+          <tr><td>Agents de maîtrise, cadres et assimilés</td><td><strong>3 mois</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="text-muted" style="margin:0; font-size:12.5px;">
+        <a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 74, Code du travail ↗</a>
+        — Ce préavis s'impose aussi bien au travailleur qui démissionne qu'à l'employeur qui licencie. Pendant
+        le préavis, le travailleur licencié bénéficie d'1 jour de liberté par semaine, payé à plein salaire, pour
+        rechercher un emploi
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 81 ↗</a>). Si le préavis
+        n'est pas respecté (par l'une ou l'autre partie), la partie responsable doit une indemnité équivalente au
+        salaire que l'autre aurait perçu pendant ce délai
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 82 ↗</a>).
+      </p>
+
+      <h3 style="font-size:15px; margin:18px 0 0;">La démission, en bref</h3>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Toute rupture à l'initiative du travailleur constitue une démission, qui doit être
+        <strong>notifiée par écrit</strong> à l'employeur
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 76 ↗</a>). Une démission
+        <strong>abusive</strong> (par exemple sans respecter le préavis, dans des conditions qui causent un
+        préjudice à l'employeur) peut donner lieu à des dommages et intérêts, plafonnés à
+        <strong>3 mois de salaire brut</strong> — ce n'est jamais automatique : c'est au juge de constater l'abus
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 76 ↗</a>).
+      </p>
+
+      <div class="tpl-wrap" style="margin-top:12px;">
+      <div class="tpl-toolbar no-print">
+        <button type="button" class="btn-copy" onclick="copyTemplate('tpl-demission', this)">📋 Copier le texte</button>
+      </div>
+      <div class="tpl" id="tpl-demission"><span class="fill">[Nom, prénom du travailleur]</span>
+<span class="fill">[Adresse du travailleur]</span>
+
+À <span class="fill">[ville]</span>, le <span class="fill">[date]</span>
+
+Lettre recommandée avec accusé de réception
+(ou remise en main propre contre décharge datée et signée)
+
+À l'attention de <span class="fill">[nom de l'employeur ou du service des ressources humaines]</span>
+<span class="fill">[adresse de l'entreprise]</span>
+
+Objet : Notification de démission
+
+Madame, Monsieur,
+
+Par la présente, je vous notifie ma décision de démissionner du poste de <span class="fill">[intitulé du
+poste]</span> que j'occupe au sein de votre entreprise depuis le <span class="fill">[date d'embauche]</span>.
+
+Je respecterai un préavis de <span class="fill">[durée selon la catégorie professionnelle — voir tableau
+ci-dessus, art. 74 du Code du travail]</span>, à compter de la réception de la présente. Mon dernier jour de
+travail sera donc le <span class="fill">[date]</span>, sauf dispense de préavis que vous voudriez bien
+m'accorder.
+
+Je vous remercie de me faire parvenir, à l'issue de mon préavis, mon certificat de travail, mon solde de
+tout compte et mon reçu pour solde de tout compte, conformément à l'article 96 du Code du travail.
+
+Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+<span class="fill">[Signature]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. FIN DU CONTRAT : VOS DROITS EN BREF ================= -->
+  <section class="section stack gap-3">
+    <div class="doc-card stack gap-3">
+      <h2 class="doc-title">4. Fin du contrat : vos droits en bref</h2>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Quelle que soit la cause de la rupture, l'employeur doit remettre au travailleur, à sa demande, un
+        <strong>certificat de travail</strong> indiquant les dates d'entrée et de sortie et la nature des
+        emplois occupés
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 96 ↗</a>).
+      </p>
+      <h3 style="font-size:15px; margin:14px 0 0;">Indemnité de licenciement (CDI, hors faute grave ou lourde)</h3>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Due au travailleur licencié qui compte au moins <strong>12 mois d'ancienneté ininterrompus</strong>,
+        calculée sur le salaire global mensuel moyen des 12 derniers mois
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 97 ↗</a>) :
+      </p>
+      <table class="preavis-table">
+        <thead><tr><th>Ancienneté</th><th>Taux par année de présence</th></tr></thead>
+        <tbody>
+          <tr><td>5 premières années</td><td><strong>35 %</strong> du salaire global mensuel moyen</td></tr>
+          <tr><td>De la 6<sup>e</sup> à la 10<sup>e</sup> année incluse</td><td><strong>40 %</strong></td></tr>
+          <tr><td>Au-delà de la 10<sup>e</sup> année</td><td><strong>45 %</strong></td></tr>
+        </tbody>
+      </table>
+      <h3 style="font-size:15px; margin:14px 0 0;">Licenciement jugé abusif</h3>
+      <p style="margin:0; font-size:13.5px; line-height:1.65;">
+        Les dommages et intérêts pour licenciement abusif sont fixés par le juge, entre
+        <strong>3 et 24 mois de salaire brut</strong> selon l'ancienneté, l'âge et les circonstances — jamais un
+        montant automatique ou forfaitaire en dehors de ces bornes
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 84 ↗</a>). Ces dommages
+        et intérêts ne se confondent ni avec l'indemnité de licenciement ci-dessus, ni avec l'indemnité pour
+        préavis non respecté
+        (<a class="cite" href="/dptat-site/sources.html#travail" target="_blank" rel="noopener">art. 85 ↗</a>).
+      </p>
+      <div class="warn-box" style="background:#eef5ff; border-color:#9fc3eb; margin-top:4px;">
+        Un licenciement contesté (motif, procédure, montant des indemnités) se joue souvent devant le tribunal
+        du travail et dépend fortement des faits précis de votre dossier : ce n'est pas le terrain d'un modèle
+        générique. Si vous êtes dans cette situation, <a href="/dptat-site/annuaire.html">consultez un avocat</a>.
+      </div>
+    </div>
+  </section>
+
+  <section class="section stack gap-2 no-print" style="padding-top:0;">
+    <p class="text-muted" style="margin:0; font-size:13px;">
+      Pour lire l'intégralité du Code du travail togolais (378 articles) :
+      <a href="/dptat-site/sources.html#travail">Code du travail sur ce site ↗</a>. Pour une situation litigieuse :
+      <a href="/dptat-site/annuaire.html">annuaire des avocats ↗</a>.
+    </p>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/dptat-site/assets/js/app.js" defer></script>
+<script>
+  /**
+   * Bouton "Copier" des modèles (contrat, lettre de démission).
+   * Copie le texte EXACT affiché (y compris les champs [à remplir]) — ne
+   * génère ni ne reformule rien, c'est un simple accès au presse-papiers.
+   */
+  function copyTemplate(id, btnEl) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.innerText;
+    var done = function () {
+      var original = btnEl.textContent;
+      btnEl.textContent = '✓ Copié';
+      btnEl.classList.add('is-copied');
+      setTimeout(function () {
+        btnEl.textContent = original;
+        btnEl.classList.remove('is-copied');
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
