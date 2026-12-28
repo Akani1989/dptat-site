@@ -86,6 +86,7 @@
     { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json' },
     { id: 'pidcp', url: '/dptat-site/assets/data/pidcp.json' },
     { id: 'cedef', url: '/dptat-site/assets/data/cedef.json' },
+    { id: 'cat', url: '/dptat-site/assets/data/cat.json' },
   ];
 
   async function buildIndex() {

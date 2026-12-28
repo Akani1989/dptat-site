@@ -1835,6 +1835,34 @@ dans `meta.extraction_warnings` plutôt que silencieusement omis.
 zéro doublon. Relecture manuelle de plusieurs articles répartis sur les six parties (premier, 16, 30) : contenu
 propre, aucune fuite d'en-tête/pied de page.
 
+### §1.36 — CAT, Convention contre la torture et autres peines ou traitements cruels, inhumains ou dégradants (ONU, 1984) : sixième texte du lot « droits humains »
+
+**Sixième texte du lot « droits humains »**, extrait de la même compilation du HCDH que la CIDE (§1.31), la
+CERD (§1.32), le PIDESC (§1.33), le PIDCP (§1.34) et la CEDEF (§1.35), sans retéléchargement. Ratifiée par le
+Togo en 1987.
+
+**Pas d'ambiguïté d'ancre** : la phrase de résolution de la CAT (« résolution 39/46 du 10 décembre 1984 ») est
+unique dans le document.
+
+**En-têtes/pieds de page au format à une ligne, comme le PIDESC/PIDCP** — vérifié sur le PDF réel : « Convention
+contre la torture et autres peines ou traitements   NN ».
+
+**Structure** : Préambule, puis trois parties — « Première partie » : définition de la torture et obligations
+de fond (interdiction absolue, non-refoulement, compétence universelle, formation, réparation, articles
+premier-16) ; « Deuxième partie » : création et fonctionnement du Comité contre la torture, y compris le
+mécanisme de plainte interétatique et individuelle (articles 17-24) ; « Troisième partie » : clauses finales
+(articles 25-33).
+
+**Protocole facultatif de 2002 volontairement exclu du périmètre** : ce texte (mécanisme de visites de lieux de
+détention, Sous-comité de la prévention) suit immédiatement la Convention dans le même PDF et sert d'ancre de
+fin, mais n'est pas lui-même structuré ici — seule la Convention (33 articles) l'est, conformément au périmètre
+du lot fixé dans `references/inventaire.md` (même choix que pour les protocoles du PIDESC §1.33, du PIDCP §1.34
+et de la CEDEF §1.35). Documenté dans `meta.extraction_warnings` plutôt que silencieusement omis.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 33 articles, zéro trou,
+zéro doublon. Relecture manuelle de plusieurs articles répartis sur les trois parties (premier, 16, 33) :
+contenu propre, aucune fuite d'en-tête/pied de page.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1912,12 +1940,12 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
 - **La Convention relative aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la
   discrimination raciale (CERD, ONU 1965), le Pacte international relatif aux droits économiques, sociaux et
   culturels (PIDESC, ONU 1966), le Pacte international relatif aux droits civils et politiques (PIDCP, ONU
-  1966) et la Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF,
-  ONU 1979)** sont désormais extraits intégralement (54, 25, 31, 53 et 30 articles, voir §1.31 à §1.35
-  ci-dessus) — cinq premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP,
-  PIDESC, CIDE, CRPD). Les deux textes restants (CAT, CRPD) sont dans la même compilation officielle du HCDH
-  déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être
-  retéléchargée.
+  1966), la Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF,
+  ONU 1979) et la Convention contre la torture (CAT, ONU 1984)** sont désormais extraits intégralement (54,
+  25, 31, 53, 30 et 33 articles, voir §1.31 à §1.36 ci-dessus) — six premiers textes du lot « droits humains »
+  de la Priorité 2 (CEDEF, CAT, CERD, PIDCP, PIDESC, CIDE, CRPD). Le seul texte restant (CRPD) est dans la même
+  compilation officielle du HCDH déjà téléchargée
+  (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés

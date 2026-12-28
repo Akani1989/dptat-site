@@ -47,4 +47,5 @@ window.DPTA_SOURCES = [
   { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json', label: 'PIDESC — Pacte international relatif aux droits économiques, sociaux et culturels, ONU (1966, intégral)' },
   { id: 'pidcp', url: '/dptat-site/assets/data/pidcp.json', label: 'PIDCP — Pacte international relatif aux droits civils et politiques, ONU (1966, intégral)' },
   { id: 'cedef', url: '/dptat-site/assets/data/cedef.json', label: 'CEDEF — Convention sur l’élimination de toutes les formes de discrimination à l’égard des femmes, ONU (1979, intégral)' },
+  { id: 'cat', url: '/dptat-site/assets/data/cat.json', label: 'CAT — Convention contre la torture et autres peines ou traitements cruels, inhumains ou dégradants, ONU (1984, intégral)' },
 ];
