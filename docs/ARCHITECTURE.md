@@ -2030,6 +2030,67 @@ zéro trou, zéro doublon. Relecture manuelle de plusieurs articles (premier, 3,
 directe avec les images rendues du PDF, y compris les deux pages contenant les coquilles de typographie
 ci-dessus, confirmées comme faisant partie du document officiel.
 
+### §1.40 — CADBE, Charte africaine des droits et du bien-être de l'enfant (Union africaine, 1990) : troisième et dernier texte du lot « droits humains — Union africaine »
+
+**Troisième et dernier texte du lot**, après la Charte de Banjul (§1.38) et le Protocole de Maputo (§1.39) : la
+Charte africaine des droits et du bien-être de l'enfant (« CADBE »), adoptée par la 26e Conférence des chefs
+d'Etat et de gouvernement de l'OUA à Addis-Abeba le 11 juillet 1990 (référence OUA CAB/LEG/153/Rev.2), entrée
+en vigueur le 29 novembre 1999. Ratifiée par le Togo le 5 mai 1998 (signature 27/02/1992, dépôt 18/05/1998) —
+vérifié par deux sources indépendantes concordantes (le rapport initial du gouvernement togolais au Comité
+africain d'experts, 2010, et une liste tierce de ratifications).
+
+**Anomalie majeure découverte dans la première source repérée, et changement de source en cours de travail** :
+le premier PDF officiel de l'Union africaine trouvé pour ce texte
+(`au.int/sites/default/files/documents/30918-doc-acrwc-fr_0.pdf`, document natif Word de 2003) s'est révélé
+contenir une duplication complète et non documentée des Articles 26 à 48 : après la fin normale de la Charte
+(Article 48 suivi de la formule d'adoption), le document entier recommence à l'Article 26 et va à nouveau
+jusqu'à l'Article 48, avec cette fois une numérotation des alinéas différente et CONTINUE (ex. l'Article 26 a
+ses 6 alinéas numérotés 1-2-3 dans le premier passage et 4-5-6 dans le second). Une comparaison ligne à ligne
+des deux passages a montré que ce n'est pas un doublon identique : plusieurs phrases diffèrent réellement
+(ex. une mention de saisine par les Nations unies présente dans un passage et absente de l'autre). Une
+vérification visuelle des pages 16, 26 et 27 du PDF a confirmé que cette duplication figure bel et bien dans
+le fichier officiel lui-même, et n'est pas un artefact de `pdftotext`. Face à cette anomalie majeure et à
+l'impossibilité de déterminer avec certitude quel passage fait foi, ce PDF a été écarté (application directe
+de la règle du skill `corpus-contributor` : un écart massif et inexpliqué impose de s'arrêter plutôt que de
+choisir silencieusement la moins mauvaise moitié d'un document).
+
+**Source de remplacement, trouvée sur le site officiel de l'Union africaine lui-même** (pas une republication
+tierce) : une seconde édition du même texte, publiée par l'UA en 2016 (production Adobe InDesign, PDF propre,
+balisé, 25 pages) —
+`au.int/sites/default/files/pages/32903-file-african_charter_on_the_rights_welfare_of_the_child_french.pdf`.
+Vérifiée systématiquement par le même test au dictionnaire français que pour la Charte de Banjul et le
+Protocole de Maputo (recherche de mots coupés en fin de ligne sans trait d'union) : zéro occurrence sur
+l'ensemble du document, et chacun des 48 articles n'apparaît qu'une seule fois, dans l'ordre, sans aucune
+divergence de contenu détectée entre un éventuel double passage (il n'y en a pas).
+
+**Contenu supplémentaire que cette édition de 2016 inclut, et que l'ancien PDF de 2003 n'avait pas** : à la
+suite de l'Article 48, le texte de l'amendement officiel de l'Article 37(1) (portant la durée du mandat des
+membres du Comité africain d'experts de 2 ans renouvelable une fois à 5 ans renouvelable une fois), adopté par
+décision Assembly/AU/Dec.548(XXIV) de la Conférence des chefs d'Etat et de gouvernement de l'Union africaine.
+Ce texte est rattaché au contenu de l'Article 37 lui-même (plutôt que perdu ou mis dans un champ séparé),
+clairement délimité par la mention « [Amendement officiel ultérieur...] ». L'appel de note de bas de page
+isolé (le chiffre « 1 ») que le texte original de l'Article 37 porte pour renvoyer à cet amendement est retiré
+du corps de l'article (même traitement que l'appel de note isolé de la Charte de Banjul, §1.38), puisque le
+texte qu'il appelle est déjà repris intégralement et explicitement ailleurs dans le même article.
+
+**Hiérarchie Quatre parties / Chapitres**, structure différente des trois parties de la Charte de Banjul
+(§1.38) et de la structure plate du Protocole de Maputo (§1.39) : Première partie (droits et devoirs, avec 1
+chapitre), Deuxième partie (création du Comité, chapitre 2), Troisième partie (mandat et procédure du Comité,
+chapitre 3), Quatrième partie (dispositions diverses, chapitre 4). Chaque partie et chapitre rencontré est
+préfixé entre crochets au début du contenu du premier article qui le suit, jamais dupliqué sur les articles
+suivants du même chapitre, jamais isolé dans un niveau de nesting séparé (le schéma JSON de ce projet reste
+plat : `sections[].articles[]`, comme pour la Charte de Banjul).
+
+**Deux anomalies mineures du document officiel lui-même, conservées telles quelles** : l'Article 36 n'a, dans
+le texte officiel, aucun titre entre le numéro d'article et le texte (contrairement à tous les autres
+articles) — vérifié sur le PDF réel, jamais inventé de titre ; la coquille « la présence Charte » (au lieu de
+« la présente Charte ») apparaît deux fois (Articles 16 et 22), conservée sans correction.
+
+**Résultat obtenu dans l'édition retenue** : 48 articles, zéro trou, zéro doublon, zéro fragment de mot
+détecté par le test au dictionnaire français. Relecture manuelle étendue sur plusieurs pages (couverture,
+Articles 16, 17, 36, 37, 42, 48, et la page de colophon finale) par comparaison directe avec les images
+rendues du PDF retenu.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -2114,11 +2175,13 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   total, voir §1.31 à §1.37 ci-dessus), toutes issues de la même compilation officielle du HCDH
   (`references/onu_principaux_instruments_droits_homme_2014.pdf`), téléchargée une seule fois pour les sept
   textes.
-- **Le lot « droits humains — Union africaine » est entamé** (voir §1.38 et §1.39 ci-dessus) : la Charte
-  africaine des droits de l'homme et des peuples (« Charte de Banjul », 1981, 68 articles, source Recueil des
-  Traités des Nations Unies plutôt que le scan sans couche de texte de l'Union africaine) et le Protocole de
-  Maputo relatif aux droits des femmes en Afrique (2003, 32 articles, PDF officiel de l'UA directement
-  exploitable) sont extraits intégralement. La CADBE (droits et bien-être de l'enfant) reste à traiter — voir
+- **Le lot « droits humains — Union africaine » est complet** (voir §1.38, §1.39 et §1.40 ci-dessus) : la
+  Charte africaine des droits de l'homme et des peuples (« Charte de Banjul », 1981, 68 articles, source
+  Recueil des Traités des Nations Unies plutôt que le scan sans couche de texte de l'Union africaine), le
+  Protocole de Maputo relatif aux droits des femmes en Afrique (2003, 32 articles, PDF officiel de l'UA
+  directement exploitable) et la CADBE (droits et bien-être de l'enfant, 1990, 48 articles, après abandon d'un
+  premier PDF officiel de l'UA contenant une duplication massive des Articles 26-48 au profit d'une seconde
+  édition officielle de l'UA, propre) sont tous les trois extraits intégralement. Voir
   `references/inventaire.md`.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans

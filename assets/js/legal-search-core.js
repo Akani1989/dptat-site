@@ -90,6 +90,7 @@
     { id: 'crpd', url: '/dptat-site/assets/data/crpd.json' },
     { id: 'banjul', url: '/dptat-site/assets/data/banjul.json' },
     { id: 'maputo', url: '/dptat-site/assets/data/maputo.json' },
+    { id: 'cadbe', url: '/dptat-site/assets/data/cadbe.json' },
   ];
 
   async function buildIndex() {
