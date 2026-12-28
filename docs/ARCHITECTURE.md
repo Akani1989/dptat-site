@@ -2091,6 +2091,79 @@ détecté par le test au dictionnaire français. Relecture manuelle étendue sur
 Articles 16, 17, 36, 37, 42, 48, et la page de colophon finale) par comparaison directe avec les images
 rendues du PDF retenu.
 
+### §1.41 — OAPI, Accord de Bangui, texte de base (révision 2015) : premier texte du lot « OAPI — propriété intellectuelle »
+
+**Premier texte d'un nouveau lot thématique**, après la clôture complète du lot « droits humains — Union
+africaine » (§1.38-§1.40) : l'Accord de Bangui instituant une Organisation Africaine de la Propriété
+Intellectuelle (« OAPI »), dans sa révision du 14 décembre 2015 (Acte signé à Bamako, Mali), entrée en vigueur
+le 14 novembre 2020. Le Togo est un Etat membre fondateur de l'OAPI (nommément cité dans le Préambule,
+« Le Gouvernement de la République Togolaise ») : l'Accord de Bangui initial (2 mars 1977) est entré en
+vigueur pour le Togo le 8 février 1982 (vérifié sur la page des parties contractantes de WIPO Lex) ; la
+révision de 1999 a été ratifiée par le Togo via la Loi n° 2001-013 du 29 novembre 2001.
+
+**Portée de cette entrée : le texte de base uniquement, pas les 10 Annexes techniques.** L'Accord de Bangui
+se compose d'un texte de base (48 articles, l'objet de cette entrée) et de 10 Annexes techniques qui en font
+juridiquement partie intégrante (Art.6 : « Les Annexes au présent Accord en font partie intégrante. ») :
+Annexe I (brevets d'invention), II (modèles d'utilité), III (marques de produits ou de services), IV (dessins
+et modèles industriels), V (noms commerciaux), VI (indications géographiques), VII (propriété littéraire et
+artistique / droit d'auteur), VIII (concurrence déloyale), IX (schémas de configuration de circuits intégrés),
+X (obtentions végétales). Chaque Annexe constitue à elle seule un mini-code pouvant dépasser 80 articles
+(ex. l'Annexe I en compte 80, l'Annexe VII en compte 86) : exactement comme chaque Acte uniforme OHADA a été
+traité comme une entrée distincte du corpus, chaque Annexe de l'OAPI sera traitée comme sa propre entrée dans
+une session future (voir `references/inventaire.md` pour le suivi détaillé). Ne pas confondre l'absence
+temporaire des Annexes avec un texte incomplet : le texte de base lui-même est intégralement couvert,
+48 articles sur 48, zéro trou, zéro doublon.
+
+**Changement de source après échec du téléchargement officiel WIPO Lex** : le PDF officiel signé disponible
+sur la fiche WIPO Lex de l'Accord de Bangui
+(`wipolex-res.wipo.int/edocs/lexdocs/laws/fr/oapi/oapi004fr.pdf?...&Signature=...&Key-Pair-Id=...`) a retourné
+une erreur HTTP 403 (accès refusé par CloudFront, `x-cache: LambdaGeneratedResponse`) lors d'un téléchargement
+direct depuis cet environnement — probablement un blocage lié à l'absence de contexte de navigateur ou à
+l'user-agent/IP de la requête. Plutôt que d'abandonner le texte, une republication documentée a été utilisée à
+la place : le PDF source est celui de droit-afrique.com (mention explicite « www.droit-afrique.com » en
+en-tête de chaque page), republié par le ministère de la Justice des Comores
+(`justice.gouv.km/wp-content/uploads/2025/03/oapi-accord-bangui-revise-2015.pdf`) — une source de
+republication documentée et vérifiable, acceptée par ce projet à défaut du PDF officiel directement
+accessible (voir le skill `corpus-contributor`). Document natif Word→PDF (Producer « Adobe PDF Library
+20.4.68 », Creator « Acrobat PDFMaker 20 pour Word » — vérifié via `pdfinfo`, pas un scan), 189 pages pour
+l'ensemble Accord + 10 Annexes.
+
+**Mise en page du PDF et méthode d'extraction** : une seule colonne, texte natif, `pdftotext -layout` suffit.
+En-tête et pied de page répétés sur chacune des 189 pages (« Accord de Bangui révisé 2015 <n> » et
+« www.droit-afrique.com ... OAPI »), supprimés par une expression régulière dédiée. Les articles suivent un
+format homogène `Art.N.- Titre` (vérifié de `Art.1.-` à `Art.48.-`). Le texte de base se termine proprement
+par la formule d'adoption (« Fait à Bamako, le 14 décembre 2015... ») immédiatement suivie du début de
+l'Annexe 1 — frontière nette, confirmée par relecture visuelle de la page de transition (page 19 du PDF).
+
+**Hiérarchie à deux niveaux, Titre puis Section** (vérifiée sur le document réel, différente du système Partie/
+Chapitre de la CADBE, §1.40) : 5 Titres, eux-mêmes subdivisés en Sections pour certains d'entre eux seulement
+(Titre 1 : 3 sections ; Titre 2 : 2 sections ; Titre 3 : 3 sections ; Titre 4 : aucune section ; Titre 5 :
+2 sections). Chaque Titre et/ou Section rencontré est préfixé entre crochets au début du contenu du premier
+article qui le suit (ex. l'Article 21 ouvre à la fois le Titre 2 et sa première Section, et porte donc
+`[TITRE 2 : ...] [Section 1 : ...]`), jamais dupliqué sur les articles suivants du même niveau. Un bug de
+première implémentation a été détecté et corrigé pendant le développement du script : la prise en compte de
+l'en-tête courant (Titre/Section) se faisait à la clôture de chaque article plutôt qu'à son ouverture, ce qui
+faisait leaker l'en-tête de la Section SUIVANTE sur l'article précédent lorsque cette section commençait
+immédiatement après la fin du contenu de l'article en cours (ex. l'Article 1 récupérait à tort à la fois
+« Section 1 » et « Section 2 »). Corrigé en capturant l'en-tête courant au moment où un nouvel article
+commence, et non au moment où le précédent se termine — vérifié article par article sur l'ensemble des
+transitions Titre/Section du document (Articles 1, 2, 8, 21, 23, 25, 26, 31, 32, 35, 37, 43, 46).
+
+**Deux rejointures explicites de mots coupés en fin de ligne**, avec trait d'union visible dans le texte
+source lui-même (pas une anomalie de `pdftotext`, juste un retour à la ligne normal du traitement de texte) :
+« micro-organismes » (Préambule) et « ci-dessus » (Article 7), rejointes automatiquement par une expression
+régulière dédiée.
+
+**Résultat obtenu** : 48 articles sur 48 attendus, zéro trou, zéro doublon. Un test au dictionnaire français
+(recherche de fragments de mots issus d'une coupure non rejointe) a d'abord signalé 4 candidats, tous
+confirmés faux positifs après inspection manuelle : trois provenaient de limites du tokenizer du test lui-même
+(la ligature « œ » de « mœurs », hors de la plage Unicode testée ; les puces de liste « a) b) c) d) » de
+l'Article 27 scindant artificiellement le texte), pas d'une anomalie réelle du contenu extrait — vérifié en
+relisant le JSON final directement, qui contient bien « mœurs » et « a) ... b) ... c) ... d) » intacts.
+Relecture manuelle par comparaison directe avec les images rendues du PDF source sur la page de couverture
+(Préambule, présence du Togo), la page de transition texte de base / Annexe 1 (page 19), et plusieurs articles
+intermédiaires.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).

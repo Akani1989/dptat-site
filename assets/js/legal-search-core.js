@@ -91,6 +91,7 @@
     { id: 'banjul', url: '/dptat-site/assets/data/banjul.json' },
     { id: 'maputo', url: '/dptat-site/assets/data/maputo.json' },
     { id: 'cadbe', url: '/dptat-site/assets/data/cadbe.json' },
+    { id: 'oapi-bangui', url: '/dptat-site/assets/data/oapi_bangui.json' },
   ];
 
   async function buildIndex() {
