@@ -1986,6 +1986,50 @@ Commission africaine des droits de l'homme et des peuples, et les observations f
 Relecture manuelle étendue sur plusieurs pages réparties dans tout le document (préambule, Articles premier, 9,
 22-26, 30, 31-44, 56, 60, 68) par comparaison directe avec les images rendues du PDF.
 
+### §1.39 — Protocole de Maputo, droits des femmes en Afrique (Union africaine, 2003) : deuxième texte du lot « droits humains — Union africaine »
+
+**Deuxième texte du lot**, après la Charte de Banjul (§1.38) : le Protocole à la Charte africaine des droits de
+l'homme et des peuples relatif aux droits des femmes en Afrique (« Protocole de Maputo »), adopté à Maputo le
+11 juillet 2003, ratifié par le Togo le 12 octobre 2005 (instrument déposé le 26 octobre 2005 — la 15e
+ratification, celle qui a déclenché l'entrée en vigueur du Protocole le 25 novembre 2005). Ratification
+vérifiée par deux sources indépendantes concordantes (le traceur de ratifications de l'université de Pretoria,
+et un article d'Amnesty International de 2005 décrivant le Togo comme « le quinzième État à ratifier le
+Protocole »).
+
+**Source directement exploitable, contrairement à la Charte de Banjul** : le PDF officiel de l'Union africaine
+pour ce texte (`au.int/sites/default/files/documents/30920-doc-protocole_french.pdf`) est un document natif
+Microsoft Word exporté en PDF (Producer « Acrobat PDFWriter 5.0 for Windows NT », vérifié par `pdfinfo` — pas
+un scan), avec une couche de texte fiable dès l'extraction. Vérifié systématiquement par le même test
+automatique au dictionnaire français que pour la Charte de Banjul (recherche de mots coupés en fin de ligne
+sans trait d'union) : zéro occurrence sur l'ensemble du document — contrairement à la Charte de Banjul, aucune
+dé-césure n'a été nécessaire ici.
+
+**Deux coquilles de typographie du document officiel lui-même, conservées telles quelles et non corrigées**
+(vérifiées en comparant directement avec l'image des pages du PDF, où ces espaces sont bien présents dans le
+document original et ne sont donc pas un artefact de `pdftotext`) : le titre introductif s'intitule « LES
+ETATS  AU P RESENT PROTOCOLE : » (espace erroné au milieu de « PRESENT ») ; à l'Article 8 alinéa e), « une
+repré sentation équitable femmes dans les institutions judiciaires » porte le même type d'espace erroné au
+milieu de « représentation », et la phrase elle-même omet apparemment un mot (« équitable [des] femmes ») —
+anomalie de rédaction du texte source lui-même, jamais complétée ni reformulée.
+
+**Comme la CRPD (§1.37)**, chaque article porte un titre descriptif d'une ligne entre le numéro d'article et le
+texte numéroté (ex. « Article 8 — Accès à la justice et l'égale protection devant la loi ») — vérifié
+systématiquement sur le PDF réel, conservé tel quel au début du champ `content`.
+
+**Structure la plus simple des deux textes du lot Union africaine à ce jour** : Préambule, puis 32 articles qui
+se suivent directement sans parties ni chapitres numérotés (vérifié sur le document réel). Pas d'en-tête/pied
+de page textuel répété comme dans la Charte de Banjul — seulement un numéro de page centré par page, retiré par
+une regex simple (`^\s*\d+\s*$`).
+
+**Colophon retiré du corps des articles** : la formule de clôture (« Adopté par la 2ème session ordinaire de la
+Conférence de l'Union, Maputo, le 11 juillet 2003 ») suit immédiatement l'Article 32 sans ligne de séparation —
+retirée du corps avant le découpage en articles (déjà reprise dans `meta.version_note`).
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie structurelle à documenter : 32 articles,
+zéro trou, zéro doublon. Relecture manuelle de plusieurs articles (premier, 3, 8, 14, 32) par comparaison
+directe avec les images rendues du PDF, y compris les deux pages contenant les coquilles de typographie
+ci-dessus, confirmées comme faisant partie du document officiel.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -2070,11 +2114,12 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   total, voir §1.31 à §1.37 ci-dessus), toutes issues de la même compilation officielle du HCDH
   (`references/onu_principaux_instruments_droits_homme_2014.pdf`), téléchargée une seule fois pour les sept
   textes.
-- **Le lot « droits humains — Union africaine » est entamé** (voir §1.38 ci-dessus) : la Charte africaine des
-  droits de l'homme et des peuples (« Charte de Banjul », 1981, 68 articles) est extraite intégralement, source
-  Recueil des Traités des Nations Unies plutôt que le scan sans couche de texte de l'Union africaine. Le
-  Protocole de Maputo (droits des femmes) et la CADBE (droits et bien-être de l'enfant) restent à traiter —
-  voir `references/inventaire.md`.
+- **Le lot « droits humains — Union africaine » est entamé** (voir §1.38 et §1.39 ci-dessus) : la Charte
+  africaine des droits de l'homme et des peuples (« Charte de Banjul », 1981, 68 articles, source Recueil des
+  Traités des Nations Unies plutôt que le scan sans couche de texte de l'Union africaine) et le Protocole de
+  Maputo relatif aux droits des femmes en Afrique (2003, 32 articles, PDF officiel de l'UA directement
+  exploitable) sont extraits intégralement. La CADBE (droits et bien-être de l'enfant) reste à traiter — voir
+  `references/inventaire.md`.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés

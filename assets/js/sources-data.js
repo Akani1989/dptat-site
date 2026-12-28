@@ -50,4 +50,5 @@ window.DPTA_SOURCES = [
   { id: 'cat', url: '/dptat-site/assets/data/cat.json', label: 'CAT — Convention contre la torture et autres peines ou traitements cruels, inhumains ou dégradants, ONU (1984, intégral)' },
   { id: 'crpd', url: '/dptat-site/assets/data/crpd.json', label: 'CRPD — Convention relative aux droits des personnes handicapées, ONU (2006, intégral)' },
   { id: 'banjul', url: '/dptat-site/assets/data/banjul.json', label: 'Charte de Banjul — Charte africaine des droits de l’homme et des peuples, Union africaine (1981, intégral)' },
+  { id: 'maputo', url: '/dptat-site/assets/data/maputo.json', label: 'Protocole de Maputo — droits des femmes en Afrique, Union africaine (2003, intégral)' },
 ];
