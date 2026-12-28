@@ -129,6 +129,29 @@
   --glass-dark-border: rgba(255, 255, 255, 0.1);
 }
 
+/* =========================================================================
+   Palette "irisée" — page d'accueil (index.html) UNIQUEMENT, 28/12/2026.
+   -------------------------------------------------------------------------
+   Variante claire d'une esthétique "liquid glass" (dégradés nacrés violet →
+   corail → champagne, façon verre/métal liquide) demandée pour la refonte
+   du hero de la page d'accueil. Volontairement SÉPARÉE de --color-accent
+   (bleu institutionnel, §ci-dessus) : --color-accent reste la seule couleur
+   de marque utilisée partout ailleurs sur le site (header, boutons, liens).
+   Cette palette n'est consommée que par les styles scopés de index.html —
+   si vous l'étendez à d'autres pages, pensez à vérifier le contraste WCAG
+   AA de chaque nouvel usage de texte sur ces teintes (certaines sont claires
+   et ne conviennent qu'à des surfaces décoratives, jamais à du texte).
+   ========================================================================= */
+:root {
+  --iris-violet: #9b8de0;
+  --iris-mauve: #c48fc9;
+  --iris-coral: #e8a6b8;
+  --iris-peach: #f0b58f;
+  --iris-champagne: #f3d9a6;
+  --iris-ice: #aeb9e8;
+  --gradient-iris-text: linear-gradient(100deg, #6e5cc4 0%, #b8509a 55%, #d9754f 100%);
+}
+
 /* Espace réservé : en cas de futur mode sombre, on surchargerait les
    variables ci-dessus dans un bloc `@media (prefers-color-scheme: dark)`
    ou `[data-theme="dark"]`, sans toucher au reste du CSS. */
