@@ -84,6 +84,7 @@
     { id: 'cide', url: '/dptat-site/assets/data/cide.json' },
     { id: 'cerd', url: '/dptat-site/assets/data/cerd.json' },
     { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json' },
+    { id: 'pidcp', url: '/dptat-site/assets/data/pidcp.json' },
   ];
 
   async function buildIndex() {

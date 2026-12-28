@@ -45,4 +45,5 @@ window.DPTA_SOURCES = [
   { id: 'cide', url: '/dptat-site/assets/data/cide.json', label: 'CIDE — Convention relative aux droits de l’enfant, ONU (1989, intégral)' },
   { id: 'cerd', url: '/dptat-site/assets/data/cerd.json', label: 'CERD — Convention sur l’élimination de la discrimination raciale, ONU (1965, intégral)' },
   { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json', label: 'PIDESC — Pacte international relatif aux droits économiques, sociaux et culturels, ONU (1966, intégral)' },
+  { id: 'pidcp', url: '/dptat-site/assets/data/pidcp.json', label: 'PIDCP — Pacte international relatif aux droits civils et politiques, ONU (1966, intégral)' },
 ];

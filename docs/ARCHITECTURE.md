@@ -1769,6 +1769,40 @@ silencieusement omis.
 zéro doublon. Relecture manuelle de plusieurs articles répartis sur les cinq parties (premier, 6, 13, 31) :
 contenu propre, aucune fuite d'en-tête/pied de page.
 
+### §1.34 — PIDCP, Pacte international relatif aux droits civils et politiques (ONU, 1966) : quatrième texte du lot « droits humains »
+
+**Quatrième texte du lot « droits humains »**, extrait de la même compilation du HCDH que la CIDE (§1.31), la
+CERD (§1.32) et le PIDESC (§1.33), sans retéléchargement. Ratifié par le Togo en 1984.
+
+**Même piège d'ancre que le PIDESC, résolu dans l'autre sens** : comme annoncé au §1.33, le PIDCP partage avec
+le PIDESC la même phrase de résolution (« Adopté par l'Assemblée générale dans sa résolution 2200 A (XXI) »).
+Ici le PIDCP est le texte qui vient *après* le PIDESC et son Protocole facultatif de 2008 dans le document, donc
+le bloc-titre complet (titre du Pacte + phrase de résolution) sert d'ancre de début pour viser sans ambiguïté
+la deuxième occurrence plutôt que la première (celle du PIDESC).
+
+**En-têtes/pieds de page au même format à une ligne que le PIDESC** — vérifié sur le PDF réel : « Pacte
+international relatif aux droits civils et politiques   NN ». Expression régulière de nettoyage identique à
+celle du PIDESC, adaptée au titre du texte.
+
+**Structure** : Préambule, puis six parties (une de plus que le PIDESC) — « Première partie » : droit des
+peuples à disposer d'eux-mêmes (article premier) ; « Deuxième partie » : obligations générales des États
+(articles 2-5) ; « Troisième partie » : droits substantiels — vie, intégrité physique, liberté, procès
+équitable, vie privée, expression, réunion, famille, participation politique (articles 6-27, la plus longue) ;
+« Quatrième partie » : création et fonctionnement du Comité des droits de l'homme (articles 28-45) ; «
+Cinquième partie » : clauses d'interprétation (articles 46-47) ; « Sixième partie » : clauses finales (articles
+48-53).
+
+**Deux protocoles facultatifs volontairement exclus du périmètre** : le premier Protocole facultatif (1966,
+mécanisme de plaintes individuelles) et le Deuxième Protocole facultatif (1989, abolition de la peine de mort)
+suivent immédiatement le Pacte dans le même PDF — le premier sert d'ancre de fin — mais ne sont pas eux-mêmes
+structurés ici, seul le Pacte (53 articles) l'est, conformément au périmètre du lot fixé dans
+`references/inventaire.md` (même choix que pour le Protocole de 2008 du PIDESC, §1.33). Documenté dans
+`meta.extraction_warnings` plutôt que silencieusement omis.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 53 articles, zéro trou,
+zéro doublon. Relecture manuelle de plusieurs articles répartis sur les six parties (premier, 6, 19, 25, 40,
+53) : contenu propre, aucune fuite d'en-tête/pied de page.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1844,12 +1878,13 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   (grands codes togolais) est désormais entièrement couverte, hors les deux textes reportés (sécurité sociale,
   justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
 - **La Convention relative aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la
-  discrimination raciale (CERD, ONU 1965) et le Pacte international relatif aux droits économiques, sociaux et
-  culturels (PIDESC, ONU 1966)** sont désormais extraits intégralement (54, 25 et 31 articles, voir §1.31 à
-  §1.33 ci-dessus) — trois premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP,
-  PIDESC, CIDE, CRPD). Les quatre textes restants (PIDCP, CEDEF, CAT, CRPD) sont dans la même compilation
-  officielle du HCDH déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui
-  n'aura donc pas à être retéléchargée.
+  discrimination raciale (CERD, ONU 1965), le Pacte international relatif aux droits économiques, sociaux et
+  culturels (PIDESC, ONU 1966) et le Pacte international relatif aux droits civils et politiques (PIDCP, ONU
+  1966)** sont désormais extraits intégralement (54, 25, 31 et 53 articles, voir §1.31 à §1.34 ci-dessus) —
+  quatre premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP, PIDESC, CIDE,
+  CRPD). Les trois textes restants (CEDEF, CAT, CRPD) sont dans la même compilation officielle du HCDH déjà
+  téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être
+  retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés
