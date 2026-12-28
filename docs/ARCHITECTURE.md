@@ -1905,6 +1905,87 @@ conservés en tête de chaque `content`, aucune fuite d'en-tête/pied de page.
 (§1.32), PIDESC (§1.33), PIDCP (§1.34), CEDEF (§1.35), CAT (§1.36) et CRPD (§1.37), soit 276 articles au total
 extraits de la même compilation HCDH, zéro trou, zéro doublon sur l'ensemble des sept textes.
 
+### §1.38 — Charte de Banjul, Charte africaine des droits de l'homme et des peuples (Union africaine, 1981) : premier texte du lot « droits humains — Union africaine »
+
+**Premier texte d'un nouveau lot**, qui prolonge le lot ONU (§1.31 à §1.37) avec les instruments régionaux
+africains des droits de l'homme ratifiés par le Togo : la Charte africaine des droits de l'homme et des
+peuples, dite « Charte de Banjul » (adoptée à Nairobi le 27 juin 1981, ratifiée par le Togo le 5 novembre 1982,
+instrument déposé le 22 novembre 1982).
+
+**Changement de source par rapport au PDF officiel de l'Union africaine** : le PDF publié sur `au.int` pour ce
+texte n'est qu'un scan dactylographié sans aucune couche de texte exploitable — vérifié directement
+(`pdftotext` n'en extrait rien), puis confirmé par un test OCR (`tesseract`) sur plusieurs pages, dont le
+résultat était trop dégradé pour servir de base fiable à une transcription article par article (ex. en-tête
+courant lu « QREAUTATION DE ATRICAN UNY ORGANISATION DE CÜMATE AFRICAINE », numéros d'article scindés ou
+disparus). Plutôt que de forcer une retranscription manuelle longue et risquée à partir de ce scan dégradé, la
+source retenue est le **Recueil des Traités des Nations Unies** (UNTS, volume 1520, enregistrement I-26363) —
+l'enregistrement officiel de la Charte par l'OUA auprès de l'ONU le 28 décembre 1988, qui contient le texte
+français authentique intégral et dispose d'une véritable couche de texte, nettement plus propre. Ce choix reste
+dans l'esprit de `docs/CONTRIBUTING.md` (source officielle vérifiable) : il ne s'agit pas d'une republication
+tierce comme droit-afrique.com, mais de l'enregistrement officiel du traité par l'ONU elle-même. PDF enregistré
+dans `references/charte_africaine_banjul_untreaty_vol1520.pdf` (le scan AU initialement téléchargé a été
+supprimé après ce constat).
+
+**Qualité de cette source vérifiée manuellement, pas supposée** : plusieurs pages réparties dans tout le
+document (préambule, articles 31-38, 60-64) ont été rendues en image et comparées mot à mot au texte extrait
+par `pdftotext` — zéro écart constaté sur ces échantillons, confirmant une couche de texte fiable.
+
+**Particularité importante de ce volume du Recueil des Traités, absente des sept textes ONU déjà intégrés** :
+la couche de texte coupe très souvent un mot en fin de ligne **sans aucun trait d'union visible**, y compris
+quand le document imprimé lui-même n'en affiche pas (vérifié sur l'image de plusieurs pages, ex. « une
+Commission Afri » / « caine » p. 274 du volume — le document officiel lui-même ne met pas de tiret à cet
+endroit). Recollés en deux temps, documentés dans le script et dans `meta.extraction_warnings` :
+1. Détection automatique par dictionnaire français (`pyspellchecker`) : à chaque frontière de ligne, si le
+   premier fragment n'est pas un mot complet mais que la concaténation des deux fragments en est un, recollage
+   sans espace — jamais sur une coupure normale entre deux mots complets (ex. « l'Unité » / « Africaine »,
+   tous deux des mots complets, qui reste bien séparée par une espace).
+2. Une douzaine de coupures où cette détection automatique échoue parce que le premier fragment est, par pure
+   coïncidence, lui-même un mot français complet et courant (« amende », « uni », « con », « peu », « pré »,
+   « va », etc.) — chacune vérifiée manuellement contre le sens de la phrase (« L'amende ment doit être
+   approuvé » n'a aucun sens ; « les peuples con tinuent à lutter » non plus) et corrigée explicitement, jamais
+   par simple ressemblance. Le document entier a été repassé une seconde fois après l'étape automatique pour
+   confirmer qu'aucune autre coupure de ce type ne subsistait.
+
+**Anomalie du document source lui-même, conservée telle quelle** : le préambule contient la coquille
+« Gouvernment » (sans « e ») à la place de « Gouvernement » — confirmée en comparant directement avec l'image
+de la page imprimée, où la coupure de mot en fin de ligne « Gou-vernment » est bien celle du document officiel
+du Recueil des Traités, pas une erreur d'OCR introduite lors de la numérisation.
+
+**Anomalie éditoriale conservée telle quelle** : l'Article 23 contient, entre crochets dans le texte imprimé du
+Recueil des Traités lui-même (vérifié sur l'image de la page, pas un artefact d'OCR), l'insertion
+« [gérera les] » (« ... est réaffirmé par celle de l'Organisation de l'Unité Africaine [gérera les] rapports
+entre les Etats »), probablement une correction ou précision apportée par l'éditeur du Recueil sur un mot
+absent ou peu lisible du texte original soumis par l'OUA. Reproduite telle quelle, jamais corrigée ni
+reformulée.
+
+**Notes de bas de page bibliographiques de l'éditeur retirées** (elles ne font pas partie du texte légal de la
+Charte elle-même) : la longue note sur les dates de ratification/adhésion de tous les États membres attachée au
+titre de la Charte, le renvoi au volume 479 pour la Charte de l'OUA, le renvoi aux Documents officiels de
+l'Assemblée générale dans le préambule, et le renvoi au volume 1000 à l'Article 43. Dans un cas (la note sur les
+ratifications), la suppression de la note tombait exactement au milieu d'un mot coupé du préambule
+(« condi-/tions ») — recollé correctement malgré les lignes vides laissées par la suppression de la note et de
+l'en-tête/pied de page intercalés.
+
+**Hiérarchie Partie > Chapitre**, plus profonde que les sept textes ONU déjà intégrés (qui n'ont que des
+parties) : Première partie (droits et devoirs, avec 2 chapitres), Deuxième partie (mesures de sauvegarde, avec
+4 chapitres organisant la Commission africaine des droits de l'homme et des peuples), Troisième partie
+(dispositions diverses). Les trois parties sont les sections de ce fichier (comme pour les textes ONU) ; le
+titre de chaque chapitre est conservé tel quel, entre crochets, au début du `content` du premier article de ce
+chapitre uniquement — jamais omis, jamais dupliqué sur chaque article du chapitre.
+
+**Colophon retiré du corps des articles** : la formule de clôture (« ADOPTÉE par la dix-huitième Conférence des
+Chefs d'Etat et de Gouvernement juin 1981 Nairobi (KENYA). ») suit immédiatement l'Article 68 dans le document
+sans ligne de séparation — retirée du corps avant le découpage en articles (déjà reprise dans
+`meta.version_note`) pour ne pas apparaître comme la fin du contenu de l'Article 68.
+
+**Togo ratificateur, vérifié indépendamment par trois sources concordantes** : la liste officielle de l'Union
+africaine (signature 26/02/1982, ratification 05/11/1982, dépôt 22/11/1982), un rapport étatique à la
+Commission africaine des droits de l'homme et des peuples, et les observations finales de cette même Commission.
+
+**Résultat obtenu après correction des coupures sans trait d'union** : 68 articles, zéro trou, zéro doublon.
+Relecture manuelle étendue sur plusieurs pages réparties dans tout le document (préambule, Articles premier, 9,
+22-26, 30, 31-44, 56, 60, 68) par comparaison directe avec les images rendues du PDF.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1989,6 +2070,11 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   total, voir §1.31 à §1.37 ci-dessus), toutes issues de la même compilation officielle du HCDH
   (`references/onu_principaux_instruments_droits_homme_2014.pdf`), téléchargée une seule fois pour les sept
   textes.
+- **Le lot « droits humains — Union africaine » est entamé** (voir §1.38 ci-dessus) : la Charte africaine des
+  droits de l'homme et des peuples (« Charte de Banjul », 1981, 68 articles) est extraite intégralement, source
+  Recueil des Traités des Nations Unies plutôt que le scan sans couche de texte de l'Union africaine. Le
+  Protocole de Maputo (droits des femmes) et la CADBE (droits et bien-être de l'enfant) restent à traiter —
+  voir `references/inventaire.md`.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés

@@ -88,6 +88,7 @@
     { id: 'cedef', url: '/dptat-site/assets/data/cedef.json' },
     { id: 'cat', url: '/dptat-site/assets/data/cat.json' },
     { id: 'crpd', url: '/dptat-site/assets/data/crpd.json' },
+    { id: 'banjul', url: '/dptat-site/assets/data/banjul.json' },
   ];
 
   async function buildIndex() {
