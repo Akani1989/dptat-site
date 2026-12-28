@@ -46,4 +46,5 @@ window.DPTA_SOURCES = [
   { id: 'cerd', url: '/dptat-site/assets/data/cerd.json', label: 'CERD — Convention sur l’élimination de la discrimination raciale, ONU (1965, intégral)' },
   { id: 'pidesc', url: '/dptat-site/assets/data/pidesc.json', label: 'PIDESC — Pacte international relatif aux droits économiques, sociaux et culturels, ONU (1966, intégral)' },
   { id: 'pidcp', url: '/dptat-site/assets/data/pidcp.json', label: 'PIDCP — Pacte international relatif aux droits civils et politiques, ONU (1966, intégral)' },
+  { id: 'cedef', url: '/dptat-site/assets/data/cedef.json', label: 'CEDEF — Convention sur l’élimination de toutes les formes de discrimination à l’égard des femmes, ONU (1979, intégral)' },
 ];

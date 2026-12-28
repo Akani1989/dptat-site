@@ -1803,6 +1803,38 @@ structurés ici, seul le Pacte (53 articles) l'est, conformément au périmètre
 zéro doublon. Relecture manuelle de plusieurs articles répartis sur les six parties (premier, 6, 19, 25, 40,
 53) : contenu propre, aucune fuite d'en-tête/pied de page.
 
+### §1.35 — CEDEF, Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes (ONU, 1979) : cinquième texte du lot « droits humains »
+
+**Cinquième texte du lot « droits humains »**, extrait de la même compilation du HCDH que la CIDE (§1.31), la
+CERD (§1.32), le PIDESC (§1.33) et le PIDCP (§1.34), sans retéléchargement. Ratifiée par le Togo en 1983.
+
+**Pas d'ambiguïté d'ancre cette fois** : contrairement au PIDESC/PIDCP, la phrase de résolution de la CEDEF
+(« résolution 34/180 du 18 décembre 1979 ») est unique dans le document — `str.index()` sur cette seule phrase
+suffirait, mais le bloc-titre complet est utilisé par cohérence avec les scripts précédents.
+
+**En-têtes/pieds de page au format à deux lignes, comme la CIDE et la CERD** (et non à une ligne comme le
+PIDESC/PIDCP) — vérifié sur le PDF réel : titre courant coupé en « Convention sur l'élimination de toutes les
+formes » / numéro de page / « de discrimination à l'égard des femmes ». Expression régulière de nettoyage à
+trois alternatives, adaptée en conséquence.
+
+**Structure** : Préambule, puis six parties (comme le PIDCP) — « Première partie » : définition de la
+discrimination et obligations générales des États (articles premier-6, dont la traite des femmes) ; «
+Deuxième partie » : vie politique et publique, nationalité (articles 7-9) ; « Troisième partie » : éducation,
+emploi, santé, vie économique et sociale, femmes rurales (articles 10-14) ; « Quatrième partie » : égalité
+devant la loi, mariage et vie familiale (articles 15-16) ; « Cinquième partie » : création et fonctionnement du
+Comité pour l'élimination de la discrimination à l'égard des femmes (articles 17-22) ; « Sixième partie » :
+clauses finales (articles 23-30).
+
+**Protocole facultatif de 1999 volontairement exclu du périmètre** : ce texte (mécanisme de plaintes
+individuelles) suit immédiatement la Convention dans le même PDF et sert d'ancre de fin, mais n'est pas
+lui-même structuré ici — seule la Convention (30 articles) l'est, conformément au périmètre du lot fixé dans
+`references/inventaire.md` (même choix que pour les protocoles du PIDESC §1.33 et du PIDCP §1.34). Documenté
+dans `meta.extraction_warnings` plutôt que silencieusement omis.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 30 articles, zéro trou,
+zéro doublon. Relecture manuelle de plusieurs articles répartis sur les six parties (premier, 16, 30) : contenu
+propre, aucune fuite d'en-tête/pied de page.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1879,11 +1911,12 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
 - **La Convention relative aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la
   discrimination raciale (CERD, ONU 1965), le Pacte international relatif aux droits économiques, sociaux et
-  culturels (PIDESC, ONU 1966) et le Pacte international relatif aux droits civils et politiques (PIDCP, ONU
-  1966)** sont désormais extraits intégralement (54, 25, 31 et 53 articles, voir §1.31 à §1.34 ci-dessus) —
-  quatre premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP, PIDESC, CIDE,
-  CRPD). Les trois textes restants (CEDEF, CAT, CRPD) sont dans la même compilation officielle du HCDH déjà
-  téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être
+  culturels (PIDESC, ONU 1966), le Pacte international relatif aux droits civils et politiques (PIDCP, ONU
+  1966) et la Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF,
+  ONU 1979)** sont désormais extraits intégralement (54, 25, 31, 53 et 30 articles, voir §1.31 à §1.35
+  ci-dessus) — cinq premiers textes du lot « droits humains » de la Priorité 2 (CEDEF, CAT, CERD, PIDCP,
+  PIDESC, CIDE, CRPD). Les deux textes restants (CAT, CRPD) sont dans la même compilation officielle du HCDH
+  déjà téléchargée (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être
   retéléchargée.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
