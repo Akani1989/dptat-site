@@ -1863,6 +1863,48 @@ et de la CEDEF §1.35). Documenté dans `meta.extraction_warnings` plutôt que s
 zéro doublon. Relecture manuelle de plusieurs articles répartis sur les trois parties (premier, 16, 33) :
 contenu propre, aucune fuite d'en-tête/pied de page.
 
+### §1.37 — CRPD, Convention relative aux droits des personnes handicapées (ONU, 2006) : septième et dernier texte du lot « droits humains »
+
+**Septième et dernier texte du lot « droits humains »**, extrait de la même compilation du HCDH que la CIDE
+(§1.31), la CERD (§1.32), le PIDESC (§1.33), le PIDCP (§1.34), la CEDEF (§1.35) et la CAT (§1.36), sans
+retéléchargement. Ratifiée par le Togo en 2011. Avec ce texte, les sept conventions mères du lot sont
+désormais toutes intégrées.
+
+**Ambiguïté d'ancre analogue au PIDESC/PIDCP** : la phrase de résolution de la CRPD (« résolution 61/106 du
+13 décembre 2006 ») apparaît deux fois dans le document — pour la Convention elle-même, puis pour son propre
+Protocole facultatif qui la suit immédiatement et a été adopté par la même résolution le même jour. Le
+bloc-titre complet de la Convention (sans le mot « Protocole ») sert d'ancre de début pour viser sans
+ambiguïté la première occurrence.
+
+**Particularité propre à ce texte, jamais rencontrée dans les six précédents** : chaque article de la CRPD
+porte un titre descriptif d'une ou deux lignes entre le numéro d'article et le texte numéroté (ex. « Article 9
+— Accessibilité », « Article 15 — Droit de ne pas être soumis à la torture... »), vérifié systématiquement sur
+le PDF réel plutôt que supposé par analogie avec les textes précédents (aucun desquels n'a cette
+caractéristique). Ce titre est conservé tel quel au début du champ `content`, jamais omis ni déplacé dans un
+champ séparé — fidélité au texte officiel plutôt qu'une structure JSON plus commode mais inventée.
+
+**En-têtes/pieds de page au format à une ligne, comme le PIDESC/PIDCP/CAT** — vérifié sur le PDF réel.
+
+**Structure** : Préambule, puis 50 articles qui se suivent directement sans parties numérotées (vérifié
+indépendamment sur ce texte, jamais supposé par analogie avec la CAT qui n'en a pas non plus mais pour une
+raison distincte — chaque texte du lot a été vérifié séparément : CIDE/CERD 3 parties, PIDESC 5, PIDCP/CEDEF
+6, CAT 3, CRPD aucune).
+
+**Protocole facultatif de 2006 volontairement exclu du périmètre** : ce texte (mécanisme de plaintes
+individuelles), adopté le même jour que la Convention elle-même, suit immédiatement cette dernière dans le
+même PDF et sert d'ancre de fin, mais n'est pas lui-même structuré ici — seule la Convention (50 articles)
+l'est, conformément au périmètre du lot fixé dans `references/inventaire.md` (même choix que pour les
+protocoles du PIDESC §1.33, du PIDCP §1.34, de la CEDEF §1.35 et de la CAT §1.36). Documenté dans
+`meta.extraction_warnings` plutôt que silencieusement omis.
+
+**Résultat obtenu dès la première exécution du script**, sans anomalie à documenter : 50 articles, zéro trou,
+zéro doublon. Relecture manuelle de plusieurs articles (premier, 9, 15, 50) : titres d'article correctement
+conservés en tête de chaque `content`, aucune fuite d'en-tête/pied de page.
+
+**Avec ce texte, le lot « droits humains » de la Priorité 2 est intégralement terminé** : CIDE (§1.31), CERD
+(§1.32), PIDESC (§1.33), PIDCP (§1.34), CEDEF (§1.35), CAT (§1.36) et CRPD (§1.37), soit 276 articles au total
+extraits de la même compilation HCDH, zéro trou, zéro doublon sur l'ensemble des sept textes.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
@@ -1937,15 +1979,16 @@ Le contrat d'interface ne changerait pas : le formulaire `#search-form` / `#sear
   récupérés ou documentés comme manquants selon le principe « jamais inventer »). Priorité 1 de l'inventaire
   (grands codes togolais) est désormais entièrement couverte, hors les deux textes reportés (sécurité sociale,
   justice militaire) ; les cinq Actes uniformes OHADA de la Priorité 2 sont également tous intégrés.
-- **La Convention relative aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la
-  discrimination raciale (CERD, ONU 1965), le Pacte international relatif aux droits économiques, sociaux et
-  culturels (PIDESC, ONU 1966), le Pacte international relatif aux droits civils et politiques (PIDCP, ONU
-  1966), la Convention sur l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF,
-  ONU 1979) et la Convention contre la torture (CAT, ONU 1984)** sont désormais extraits intégralement (54,
-  25, 31, 53, 30 et 33 articles, voir §1.31 à §1.36 ci-dessus) — six premiers textes du lot « droits humains »
-  de la Priorité 2 (CEDEF, CAT, CERD, PIDCP, PIDESC, CIDE, CRPD). Le seul texte restant (CRPD) est dans la même
-  compilation officielle du HCDH déjà téléchargée
-  (`references/onu_principaux_instruments_droits_homme_2014.pdf`), qui n'aura donc pas à être retéléchargée.
+- **Le lot « droits humains » de la Priorité 2 est désormais intégralement terminé** : la Convention relative
+  aux droits de l'enfant (CIDE, ONU 1989), la Convention sur l'élimination de la discrimination raciale (CERD,
+  ONU 1965), le Pacte international relatif aux droits économiques, sociaux et culturels (PIDESC, ONU 1966),
+  le Pacte international relatif aux droits civils et politiques (PIDCP, ONU 1966), la Convention sur
+  l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF, ONU 1979), la Convention
+  contre la torture (CAT, ONU 1984) et la Convention relative aux droits des personnes handicapées (CRPD, ONU
+  2006) sont toutes extraites intégralement (54, 25, 31, 53, 30, 33 et 50 articles, soit 276 articles au
+  total, voir §1.31 à §1.37 ci-dessus), toutes issues de la même compilation officielle du HCDH
+  (`references/onu_principaux_instruments_droits_homme_2014.pdf`), téléchargée une seule fois pour les sept
+  textes.
   Les autres textes du corpus restent à intégrer selon la même démarche : PDF officiel dans `references/`,
   script d'extraction dédié si la mise en page diffère trop de la Constitution, puis JSON au même format dans
   `assets/data/`. Voir `references/inventaire.md` pour la feuille de route complète (227 textes recensés, triés
