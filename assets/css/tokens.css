@@ -130,26 +130,28 @@
 }
 
 /* =========================================================================
-   Palette "irisée" — page d'accueil (index.html) UNIQUEMENT, 28/12/2026.
+   Hero sombre "braises" — page d'accueil (index.html) UNIQUEMENT, 29/12/2026.
    -------------------------------------------------------------------------
-   Variante claire d'une esthétique "liquid glass" (dégradés nacrés violet →
-   corail → champagne, façon verre/métal liquide) demandée pour la refonte
-   du hero de la page d'accueil. Volontairement SÉPARÉE de --color-accent
-   (bleu institutionnel, §ci-dessus) : --color-accent reste la seule couleur
-   de marque utilisée partout ailleurs sur le site (header, boutons, liens).
-   Cette palette n'est consommée que par les styles scopés de index.html —
-   si vous l'étendez à d'autres pages, pensez à vérifier le contraste WCAG
-   AA de chaque nouvel usage de texte sur ces teintes (certaines sont claires
-   et ne conviennent qu'à des surfaces décoratives, jamais à du texte).
+   Remplace la palette "irisée" claire du 28/12 (hero testé puis écarté par
+   l'utilisateur au profit de cette variante sombre/cinématique, inspirée
+   d'une référence visuelle externe mais réinventée : un document ancien qui
+   se consume en braises dorées plutôt qu'une photo de fleur, qui n'avait
+   aucun sens pour un site de droit togolais). Volontairement SÉPARÉE de
+   --color-accent (bleu institutionnel, §ci-dessus) : --color-accent reste
+   la seule couleur de marque utilisée partout ailleurs sur le site (header,
+   boutons, liens) — cette palette n'est consommée que par le hero scopé de
+   index.html.
    ========================================================================= */
 :root {
-  --iris-violet: #9b8de0;
-  --iris-mauve: #c48fc9;
-  --iris-coral: #e8a6b8;
-  --iris-peach: #f0b58f;
-  --iris-champagne: #f3d9a6;
-  --iris-ice: #aeb9e8;
-  --gradient-iris-text: linear-gradient(100deg, #6e5cc4 0%, #b8509a 55%, #d9754f 100%);
+  --ember-bg-top: #0a0b0d;
+  --ember-bg-mid: #07080a;
+  --ember-bg-bottom: #050506;
+  --ember-gold: #e8cd93;
+  --ember-amber: #d6a86e;
+  --ember-copper: #c98a5a;
+  --ember-ink: #f2efe9;           /* texte clair sur fond sombre du hero */
+  --ember-ink-muted: rgba(242,239,233,0.6);
+  --gradient-ember-text: linear-gradient(100deg, #e9d3a0 0%, #d6a86e 50%, #c98a5a 100%);
 }
 
 /* Espace réservé : en cas de futur mode sombre, on surchargerait les
