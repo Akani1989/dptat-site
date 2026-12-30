@@ -94,6 +94,7 @@
     { id: 'oapi-bangui', url: '/dptat-site/assets/data/oapi_bangui.json' },
     { id: 'oapi-annexe1', url: '/dptat-site/assets/data/oapi_annexe1.json' },
     { id: 'oapi-annexe2', url: '/dptat-site/assets/data/oapi_annexe2.json' },
+    { id: 'oapi-annexe3', url: '/dptat-site/assets/data/oapi_annexe3.json' },
   ];
 
   async function buildIndex() {

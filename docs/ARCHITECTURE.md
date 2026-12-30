@@ -2208,6 +2208,24 @@ titres de Titre/Section étalés sur deux lignes physiques du PDF qu'en §1.42, 
 `references/inventaire.md` (~71 articles) exactement. Vérifié par relecture des 8 Titres et 5 Sections dans le
 JSON final, tous complets, et spot-check des Articles 1 et 71 contre le texte source.
 
+### §1.44 — OAPI, Annexe III : Des marques de produits ou de services (révision 2015) : quatrième texte du lot « OAPI — propriété intellectuelle »
+
+À partir de cette Annexe, le parseur est factorisé dans `tools/oapi_annexe_common.py` (identique au code qui
+était dupliqué dans `build_oapi_annexe1_json.py` et `build_oapi_annexe2_json.py`) : chaque
+`build_oapi_annexeN_json.py` ne fournit plus que ses marqueurs de bornage, le nombre d'articles attendu et ses
+métadonnées propres. Extraction bornée entre « Annexe 3 - Des marques de produits ou de services » et
+« Annexe 4 - Des dessins et modèles industriels ».
+
+**Hiérarchie à deux niveaux, Titre puis Section** : 8 Titres, dont les Titres 6 (3 sections) et 7 (3 sections)
+sont subdivisés. Deux Sections de Titres différents partagent le même libellé exact (« Des dispositions
+communes », Titre 6/Section 1 et Titre 7/Section 1) — un script de vérification ad hoc utilisant le texte du
+tag comme clé de dédoublonnage les avait d'abord confondues à l'affichage ; relecture directe du JSON généré
+confirmant que le contenu réel (`[TITRE 7 : ...] [Section 1 : Des dispositions communes]` sur l'Art.46) est
+correct — l'erreur était uniquement dans le script de contrôle, pas dans les données.
+
+**Résultat obtenu** : 69 articles sur 69 attendus, zéro trou, zéro doublon — confirme l'estimation de
+`references/inventaire.md` (~69 articles) exactement.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
