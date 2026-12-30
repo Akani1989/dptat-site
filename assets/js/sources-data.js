@@ -53,4 +53,5 @@ window.DPTA_SOURCES = [
   { id: 'maputo', url: '/dptat-site/assets/data/maputo.json', label: 'Protocole de Maputo — droits des femmes en Afrique, Union africaine (2003, intégral)' },
   { id: 'cadbe', url: '/dptat-site/assets/data/cadbe.json', label: 'CADBE — Charte africaine des droits et du bien-être de l’enfant, Union africaine (1990, intégral)' },
   { id: 'oapi-bangui', url: '/dptat-site/assets/data/oapi_bangui.json', label: 'OAPI — Accord de Bangui, texte de base (2015, hors annexes techniques)' },
+  { id: 'oapi-annexe1', url: '/dptat-site/assets/data/oapi_annexe1.json', label: 'OAPI — Annexe I, Brevets d’invention (2015, intégral)' },
 ];

@@ -2164,6 +2164,36 @@ Relecture manuelle par comparaison directe avec les images rendues du PDF source
 (Préambule, présence du Togo), la page de transition texte de base / Annexe 1 (page 19), et plusieurs articles
 intermédiaires.
 
+### §1.42 — OAPI, Annexe I : Des brevets d'invention (révision 2015) : deuxième texte du lot « OAPI — propriété intellectuelle »
+
+**Première des 10 Annexes techniques annoncées comme restant à faire en §1.41.** Même PDF source que le texte
+de base (republication droit-afrique.com, mirroir justice.gouv.km, SHA-256 déjà enregistré dans
+`references/README.md`) : l'Annexe I est une subdivision du même document (189 pages, Accord + 10 Annexes),
+entre les marqueurs « Annexe 1 - Des brevets d'invention » et « Annexe 2 - Des modèles d'utilité ». Aucun
+nouveau téléchargement, aucune nouvelle empreinte SHA-256 à calculer.
+
+**Numérotation d'articles propre à l'Annexe**, indépendante du texte de base et des autres Annexes : chacune
+des 10 Annexes de l'Accord de Bangui redémarre sa propre numérotation à `Art.1.-` (vérifié par `grep` sur
+l'extraction brute complète : exactement 11 occurrences de `^Art.1.-` dans tout le document — 1 pour le texte
+de base, 10 pour les Annexes — confirmant que chaque Annexe est bien un mini-code autonome). L'Annexe I compte
+80 articles (Art.1 à Art.80), extraits intégralement, zéro trou, zéro doublon.
+
+**Hiérarchie à deux niveaux, Titre puis Section** (même système que le texte de base, §1.41) : 7 Titres, dont
+les Titres 3 à 6 sont subdivisés en Sections (3 à 5 sections chacun), les Titres 1, 2 et 7 n'en ayant aucune.
+Même convention de préfixage entre crochets, capturé à l'ouverture de chaque article.
+
+**Un bug de première implémentation a été détecté et corrigé** : certains titres de Titre/Section s'étalent
+sur deux lignes physiques dans la mise en page du PDF (ex. Titre 5, Section 1 : « ...pour défaut d'exploitation
+et pour brevet de » / « dépendance » rejeté en début de ligne suivante par la justification du texte) — un
+premier passage perdait silencieusement le second fragment, tronquant le libellé affiché (le contenu légal des
+articles eux-mêmes n'était pas affecté, seulement l'étiquette de navigation). Corrigé par une fusion des lignes
+de titre wrappées avant le parsing ligne-à-ligne : toute ligne reconnue comme un début de Titre/Section absorbe
+les lignes suivantes tant qu'elles ne sont ni vides, ni un nouveau Titre/Section/Article — vérifié en relisant
+chacun des 7 Titres et 12 Sections du JSON final, tous complets.
+
+**Résultat obtenu** : 80 articles sur 80 attendus, zéro trou, zéro doublon — confirme l'estimation de
+`references/inventaire.md` (~80 articles) exactement.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).
