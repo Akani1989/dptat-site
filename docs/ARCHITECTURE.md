@@ -2194,6 +2194,20 @@ chacun des 7 Titres et 12 Sections du JSON final, tous complets.
 **Résultat obtenu** : 80 articles sur 80 attendus, zéro trou, zéro doublon — confirme l'estimation de
 `references/inventaire.md` (~80 articles) exactement.
 
+### §1.43 — OAPI, Annexe II : Des modèles d'utilité (révision 2015) : troisième texte du lot « OAPI — propriété intellectuelle »
+
+Même méthode et même source PDF que l'Annexe I (§1.42) : extraction bornée entre les marqueurs
+« Annexe 2 - Des modèles d'utilité » et « Annexe 3 - Des marques de produits ou de services » dans le même
+document de 189 pages. Numérotation d'articles propre (1 à 71), indépendante des autres entrées du lot.
+
+**Hiérarchie à deux niveaux, Titre puis Section** : 8 Titres, dont seuls les Titres 2 (3 sections) et 6
+(2 sections) sont subdivisés — les Titres 1, 3, 4, 5, 7 et 8 n'en ont aucune. Même correctif de fusion des
+titres de Titre/Section étalés sur deux lignes physiques du PDF qu'en §1.42, réutilisé tel quel.
+
+**Résultat obtenu** : 71 articles sur 71 attendus, zéro trou, zéro doublon — confirme l'estimation de
+`references/inventaire.md` (~71 articles) exactement. Vérifié par relecture des 8 Titres et 5 Sections dans le
+JSON final, tous complets, et spot-check des Articles 1 et 71 contre le texte source.
+
 ## 2. Pourquoi un site 100% statique (pas de backend) ?
 
 - **Coût d'hébergement nul ou quasi nul** (hébergeurs statiques gratuits : GitHub Pages, Netlify...).

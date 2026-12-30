@@ -93,6 +93,7 @@
     { id: 'cadbe', url: '/dptat-site/assets/data/cadbe.json' },
     { id: 'oapi-bangui', url: '/dptat-site/assets/data/oapi_bangui.json' },
     { id: 'oapi-annexe1', url: '/dptat-site/assets/data/oapi_annexe1.json' },
+    { id: 'oapi-annexe2', url: '/dptat-site/assets/data/oapi_annexe2.json' },
   ];
 
   async function buildIndex() {
